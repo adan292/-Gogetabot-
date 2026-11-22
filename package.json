@@ -1,0 +1,11 @@
+{
+  "name": "Gogeta-bot",
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "orbitx-bot": "https://ctrl.orbitxspace.com/downloads/sdk/orbitx-bot-1.2.0.tgz",
+    "axios": "^1.7.0",
+    "yt-search": "^2.10.4",
+    "fg-senna": "latest"
+  }
+}
