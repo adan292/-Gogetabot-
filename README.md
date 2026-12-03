@@ -1,4 +1,3 @@
-
 <p align="center">
   <img src="https://media.giphy.com/media/3oKIPnug8JKwYq4S4M/giphy.gif" width="500" alt="Gogeta Blue">
 </p>
