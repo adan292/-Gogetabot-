@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="https://i.imgur.com/tu-imagen-aqui.png" width="300" alt="Gogeta-Bot">
+  <img src="https://media.giphy.com/media/3oKIPnug8JKwYq4S4M/giphy.gif" width="500" alt="Gogeta Blue">
 </p>
 
 <h1 align="center">🔥 GOGETA-BOT 🔥</h1>
