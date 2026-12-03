@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://media.giphy.com/media/3oKIPnug8JKwYq4S4M/giphy.gif" width="500" alt="Gogeta Blue">
+  <img src="https://cdn.shopify.com/s/files/1/2365/2477/files/Gogeta_Dragon_Ball_Super_grande.gif?v=1550314020" width="500" alt="Gogeta Blue">
 </p>
 
 <h1 align="center">🔥 GOGETA-BOT 🔥</h1>
