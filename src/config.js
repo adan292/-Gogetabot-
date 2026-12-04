@@ -16,6 +16,6 @@ export default {
   descargas: { maxMB: 100, maxMinutosAudio: 30, maxMinutosVideo: 15, simultaneas: 3 },
   bienvenida: '👋 ¡Bienvenido/a {usuario} a *{grupo}*! Leé las reglas del grupo.',
   despedida: '🚪 {usuario} dejó el grupo.',
-  moneda: { icono: '🪙', singular: 'Ki', plural: 'ZyrixCoins' },
+  moneda: { icono: '🪙', singular: 'Ki', plural: 'Ki' },
   juegos: { topeDiario: 500, premioSemanal: [300, 150, 75], puntosMinimos: 3, rondasMax: 10 },
 }
