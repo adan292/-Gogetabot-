@@ -1,0 +1,8 @@
+import { mono } from '../../src/ui.js'
+
+export default {
+  nombres: ['id'],
+  descripcion: 'muestra los IDs',
+  categoria: 'utilidad',
+  ejecutar: (m) => m.reply(mono(`Chat: ${m.chat}\nVos:  ${m.sender}`))
+}

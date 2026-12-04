@@ -1,133 +1,106 @@
-import { OrbitxBot } from 'orbitx-bot';
+import { start, promptPhone } from '@axel-dev09/zyrix'
+import { createBot, vocabularioEs } from '@axel-dev09/zyrix/kit'
+import config from './src/config.js'
+import { banner, ok, aviso, error, info } from './src/consola.js'
+import { instalar as instalarInteractivo } from './src/interactivo.js'
+import { guardarTodo } from './src/store.js'
+import { mongoActivo, mongoCerrar } from './src/mongo.js'
+import { instalar as instalarControl } from './src/control.js'
+import { enlazar } from './src/contexto.js'
 
-// Inicializa el bot leyendo la clave desde las variables de entorno
-const bot = new OrbitxBot(process.env.ORBITX_BOT_KEY, {
-  owners: ['adanzx7'], // Reemplaza con tu @ de ORBITX
-  prefixes: ['/', '!', '.'],
-});
+process.on('unhandledRejection', (e) => error(e?.message || String(e)))
+process.on('uncaughtException', (e) => error(e?.message || String(e)))
+process.on('exit', guardarTodo)
 
-// Variables de estado para moderación
-let modoAdmin = false;
-let antienlaces = true;
+info('Iniciando Zyrix Bot...')
 
-// Sugerencias de comandos al escribir "/" en el chat
-bot.setCommands([
-  { command: 'menu', description: 'Abre el menú principal' },
-  { command: 'ping', description: 'Comprueba si el bot responde' },
-  { command: 'estado', description: 'Muestra el tiempo activo (solo owners)' },
-  { command: 'modoadmin', description: 'Restringe el bot a admins en grupos' },
-  { command: 'cerrargrupo', description: 'Cierra el chat del grupo' },
-  { command: 'abrirgrupo', description: 'Abre el chat del grupo' },
-  { command: 'kick', description: 'Expulsa a un usuario mencionado' },
-]);
+await start({
+  session: './session',
+  phoneNumber: config.numero || (() => promptPhone('Número (con código de país, sin +): ')),
+  browser: ['Ubuntu', 'Chrome', '22.04.4'],
+  autoReset: true,
+  maxRelaunches: 12,
+  relaunchWindowMs: 10 * 60 * 1000,
+  relaunchDelayMs: 3000,
+  reconnect: true,
+  maxReconnectAttempts: Infinity,
+  signals: true,
+  setup: (sock) => {
+    const bot = createBot(sock, {
+      vocabulario: vocabularioEs,
+      prefijo: config.prefijos,
+      duenos: config.duenos,
+      espera: config.cooldown,
+      leerAuto: true,
+      mensajes: {
+        soloGrupo: '👨‍👩‍👧 Este comando es solo para grupos.',
+        soloPrivado: '💬 Este comando es solo para el privado.',
+        soloAdmin: '🛡️ Solo los admins pueden usarlo.',
+        soloDueno: '👑 Solo el dueño del bot.',
+        botAdmin: '🤖 Necesito ser admin para hacer eso.',
+        espera: (s) => `⏳ Esperá ${s}s antes de repetirlo.`,
+        error: '⚠️ Algo salió mal, probá de nuevo.'
+      }
+    })
+    bot.startedAt = Date.now()
+    bot.config = config
+    let pluginsListos
+    const pluginsListosPromise = new Promise((resolve) => { pluginsListos = resolve })
+    bot.use(async (_m, next) => {
+      await pluginsListosPromise
+      return next()
+    })
+    enlazar(bot)
 
-// --- MIDDLEWARES DE GRUPO ---
+    instalarInteractivo(bot)
+    instalarControl(bot)
 
-// 1. Modo Admin: ignora mensajes de miembros comunes si está activo
-bot.use(async (ctx, next) => {
-  if (modoAdmin && ctx.isGroup && !ctx.isAdmin) return;
-  await next();
-});
+    bot.on('command', ({ m }) => m.react('✅').catch(() => {}))
+    bot.on('command.error', ({ m, command, error: e }) => {
+      error(`[${command?.names?.[0] ?? '?'}] ${e?.message || e}`)
+      m?.react?.('❌').catch(() => {})
+    })
+    bot.on('command.denied', ({ m }) => m.react('🚫').catch(() => {}))
+    bot.on('plugin.error', ({ file, error: e }) => error(`plugin ${file}: ${e?.message || e}`))
 
-// 2. Antienlaces: borra links de usuarios que no sean admin (requiere que el bot sea admin)
-bot.use(async (ctx, next) => {
-  if (antienlaces && ctx.isGroup && !ctx.isAdmin && ctx.text && /https?:\/\//i.test(ctx.text)) {
-    return ctx.delete();
+    const inicioPlugins = Date.now()
+    bot.loadPlugins('./plugins', {
+      watch: process.env.NODE_ENV !== 'production',
+      recursive: true
+    }).then(({ loaded, failed }) => {
+      ok(`Plugins: ${loaded.length} cargados${failed.length ? `, ${failed.length} con error` : ''} en ${Date.now() - inicioPlugins} ms`)
+    }).catch((e) => {
+      error(`No se pudieron cargar los plugins: ${e?.message || e}`)
+    }).finally(() => pluginsListos())
+    return () => {
+      bot.stop()
+      Promise.allSettled(guardarTodo()).finally(() => mongoCerrar())
+    }
+  },
+  on: {
+    'pairing-code': (_c, formatted) => info(`Código de vinculación: ${formatted}`),
+    open: () => {
+      banner({
+        nombre: config.nombre,
+        prefijos: config.prefijos,
+        duenos: config.duenos,
+        mongo: mongoActivo()
+      })
+      ok('Conectado a WhatsApp')
+    },
+    status: ({ state, reason, name, restart }) => {
+      if (state !== 'reconnecting') return
+      const motivo = Number(reason) === 1006 ? 'cierre anormal del WebSocket (1006)' : name || reason
+      aviso(`Reconectando (${motivo}${restart ? ', reinicio requerido' : ''})...`)
+    },
+    issue: ({ type, code, name, hostname, error: e }) => {
+      const detalle = [type, code, name, hostname].filter(Boolean).join(' · ')
+      if (type === 'dns' || type === 'network' || type === 'websocket-handshake') {
+        aviso(`Problema de conexión (${detalle})${e?.message ? `: ${e.message}` : ''}. Zyrix reintentará.`)
+        return
+      }
+      error(`Problema de conexión (${detalle})${e?.message ? `: ${e.message}` : ''}`)
+    },
+    fatal: ({ reason }) => error(`Conexión perdida: ${reason}`)
   }
-  await next();
-});
-
-// --- COMANDOS GENERALES ---
-
-const enviarMenuPrincipal = (ctx, editar = false) => {
-  const texto = '🤖 *Panel Principal*\nSelecciona una categoría para explorar:';
-  const opciones = {
-    buttons: [
-      [
-        OrbitxBot.button('🛠️ Moderación', 'menu_mod'),
-        OrbitxBot.button('ℹ️ Información', 'menu_info'),
-      ],
-      [
-        OrbitxBot.button('🌐 Web Oficial', { url: 'https://orbitxspace.com' }),
-        OrbitxBot.button('📋 Copiar ID', { copy: String(ctx.from.id) }),
-      ],
-    ],
-  };
-
-  return editar ? ctx.edit(texto, opciones) : ctx.reply(texto, opciones);
-};
-
-bot.command(['menu', 'start', 'ayuda'], (ctx) => enviarMenuPrincipal(ctx, false));
-bot.command('ping', (ctx) => ctx.reply('🏓 ¡Pong! El bot está en línea.'));
-
-// --- ACCIONES DE BOTONES ---
-
-bot.action('menu_principal', (ctx) => enviarMenuPrincipal(ctx, true));
-
-bot.action('menu_mod', (ctx) =>
-  ctx.edit(
-    '🛡️ *Comandos de Grupo (Requieren Admin)*\n\n' +
-      '• `/modoadmin` - Activa/desactiva respuestas solo para admins\n' +
-      '• `/cerrargrupo` - Solo admins pueden escribir\n' +
-      '• `/abrirgrupo` - Todos pueden escribir\n' +
-      '• `/kick @usuario` - Expulsa a alguien del grupo',
-    {
-      buttons: [[OrbitxBot.button('⬅️ Volver', 'menu_principal')]],
-    },
-  ),
-);
-
-bot.action('menu_info', (ctx) =>
-  ctx.edit(
-    `👤 *Tu perfil*\nUsuario: ${ctx.from.handle || 'Sin handle'}\nID: ${ctx.from.id}\nRol actual: ${ctx.from.role || 'Privado'}`,
-    {
-      buttons: [[OrbitxBot.button('⬅️ Volver', 'menu_principal')]],
-    },
-  ),
-);
-
-// --- COMANDOS DE OWNER ---
-
-bot.command('estado', async (ctx) => {
-  if (!ctx.isOwner) return ctx.reply('⛔ Este comando es exclusivo para los dueños del bot.');
-  const minutos = Math.round(process.uptime() / 60);
-  await ctx.reply(`📊 *Estado del sistema*\nActivo desde hace: ${minutos} minuto(s).`);
-});
-
-// --- COMANDOS DE ADMINISTRACIÓN DE GRUPOS ---
-
-bot.command('modoadmin', async (ctx) => {
-  if (!ctx.isGroup) return ctx.reply('Este comando solo funciona en grupos.');
-  if (!ctx.isAdmin) return ctx.reply('⛔ Solo los administradores pueden usar esto.');
-  modoAdmin = !modoAdmin;
-  await ctx.reply(modoAdmin ? '🔒 Modo admin activado.' : '🔓 Modo admin desactivado.');
-});
-
-bot.command('cerrargrupo', async (ctx) => {
-  if (!ctx.isGroup || !ctx.isAdmin) return;
-  await ctx.closeGroup();
-  await ctx.reply('🔒 Grupo cerrado. Solo los administradores pueden enviar mensajes.');
-});
-
-bot.command('abrirgrupo', async (ctx) => {
-  if (!ctx.isGroup || !ctx.isAdmin) return;
-  await ctx.openGroup();
-  await ctx.reply('🔓 Grupo abierto. Todos pueden participar.');
-});
-
-bot.command('kick', async (ctx) => {
-  if (!ctx.isGroup || !ctx.isAdmin) return;
-  const [usuarioId] = ctx.message.mentions || [];
-  if (!usuarioId) return ctx.reply('Menciona al usuario que deseas expulsar. Ejemplo: `/kick @usuario`');
-  await ctx.kick(usuarioId);
-  await ctx.reply('👢 Usuario expulsado del grupo.');
-});
-
-// --- EVENTOS DE ENTRADA Y SALIDA ---
-
-bot.on('join', (ctx) => ctx.reply('👋 ¡Bienvenido al grupo! Usa `/menu` para ver mis funciones.'));
-bot.on('leave', (ctx) => ctx.reply('👋 Un miembro ha salido del grupo.'));
-
-// Inicia el bot
-bot.start();
-console.log('Bot ORBITX iniciado correctamente...');
+})

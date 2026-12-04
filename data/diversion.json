@@ -1,0 +1,648 @@
+{
+  "verdades": [
+    "¿Cuál fue tu mayor vergüenza en público?",
+    "¿Qué es lo más raro que buscaste en internet?",
+    "¿Cuál es tu mayor miedo irracional?",
+    "¿Qué mensaje enviaste y te arrepentiste enseguida?",
+    "¿Cuál es el hábito más raro que tenés?",
+    "¿A quién del grupo le pedirías un consejo importante?",
+    "¿Qué es lo más loco que hiciste por una apuesta?",
+    "¿Cuál fue tu peor cita o salida?",
+    "¿Qué es lo más caro que rompiste sin querer?",
+    "¿Qué mentira piadosa dijiste más veces?",
+    "¿Qué canción escuchás a escondidas porque te da vergüenza?",
+    "¿Cuál es la excusa más floja que usaste para no ir a algún lado?",
+    "¿A quién stalkeaste en redes la última vez?",
+    "¿Qué apodo odiabas de chico?",
+    "¿Qué talento oculto te gustaría tener?",
+    "¿Cuál fue la última mentira que dijiste?",
+    "¿Qué cosa infantil todavía disfrutás?",
+    "¿Qué serie podrías volver a ver mil veces?",
+    "¿Qué decisión cambiarías si pudieras?",
+    "¿Qué fue lo más valiente que hiciste?",
+    "¿Qué palabra usás demasiado?",
+    "¿Qué te pone de buen humor al instante?",
+    "¿Cuál es tu peor hábito con el celular?",
+    "¿Qué lugar querés conocer algún día?",
+    "¿Qué secreto inocente nunca contaste?",
+    "¿Qué comida no compartirías jamás?",
+    "¿Qué fue lo más vergonzoso que te pasó en clase o trabajo?",
+    "¿Qué apodo le pondrías a quien está a tu derecha?",
+    "¿Qué harías si fueras invisible por un día?",
+    "¿A quién del grupo le sacarías una foto vergonzosa?",
+    "¿Qué serie o película te hizo llorar?",
+    "¿Qué es lo más loco que hiciste por un/a crush?",
+    "¿Qué app usás más y te da vergüenza admitirlo?",
+    "¿Qué habilidad inútil tenés?",
+    "¿Cuál fue tu peor corte de pelo?",
+    "¿Qué le contás a tu mejor amigo/a que no le contás a nadie más?",
+    "¿Qué canción escuchás a escondidas?",
+    "¿Cuál es el apodo más raro que te pusieron?",
+    "¿A quién del grupo le prestarías plata sin dudar?",
+    "¿Qué harías si fueras invisible un día?",
+    "¿Cuál fue tu mayor papelón en una clase o en el trabajo?"
+  ],
+  "retos": [
+    "Mandá un audio cantando el estribillo de tu canción favorita.",
+    "Cambiá tu foto de perfil por una de un animal durante una hora.",
+    "Escribí tu próximo mensaje usando solo emojis.",
+    "Contá un chiste y que el grupo lo puntúe del 1 al 10.",
+    "Mandá un audio imitando a un animal.",
+    "Escribí un poema de cuatro versos sobre el último que habló en el chat.",
+    "Dejá el estado de WhatsApp con \"me gustan las empanadas de pasas\" por una hora.",
+    "Mandá tu mejor sticker en los próximos 30 segundos.",
+    "Escribí tu próximo mensaje al revés.",
+    "Mandá una selfie con la cara más rara que puedas.",
+    "Describí tu día usando solo tres emojis.",
+    "Mandá un audio diciendo un trabalenguas sin trabarte.",
+    "Contá la última cosa que compraste y cuánto salió.",
+    "Hablá como pirata durante los próximos tres mensajes.",
+    "Mandá un audio diciendo una frase con acento de otro país.",
+    "Usá solo gifs o stickers durante los próximos cinco minutos.",
+    "Inventá un comercial de diez segundos para una cuchara.",
+    "Escribí una historia de tres líneas con las palabras gato, pizza y planeta.",
+    "Hacé una pose de estatua durante treinta segundos y contalo.",
+    "Mandá una foto de algo azul que tengas cerca.",
+    "Decí tres cosas buenas de la persona que escribió antes.",
+    "Escribí un mensaje usando únicamente palabras que empiecen con la misma letra.",
+    "Inventá un nombre de superhéroe para cada participante.",
+    "Contá una anécdota graciosa sin usar la letra A.",
+    "Mandá un audio riéndote como villano de película.",
+    "Elegí una canción y describila sin decir su nombre.",
+    "Escribí un trabalenguas y desafía a alguien a repetirlo.",
+    "Durante tres mensajes terminá todo con “señor juez”.",
+    "Hacé una predicción absurda sobre el grupo.",
+    "Mandá un sticker que describa cómo te sentís hoy.",
+    "Escribí un mensaje de buenos días al último chat que tengas abierto.",
+    "Hablá solo con emojis durante las próximas tres rondas.",
+    "Contá tu chiste más malo y que el grupo lo califique.",
+    "Cambiá tu estado de WhatsApp por una frase que elija el grupo.",
+    "Mandá una selfie con la cara más graciosa que puedas.",
+    "Decí un trabalenguas sin equivocarte en un audio.",
+    "Escribí un piropo para la persona que el grupo elija.",
+    "Mandá la última foto que sacaste con el celular.",
+    "Escribí tu nombre con el codo en el chat y mandá una captura.",
+    "Contá un secreto inofensivo que nadie sepa de vos.",
+    "Cantá el estribillo de una canción que elija el grupo en un audio.",
+    "Mandá un audio hablando como un locutor deportivo.",
+    "Hacé 10 sentadillas y mandá un video corto."
+  ],
+  "datos": [
+    "Las abejas pueden reconocer rostros humanos.",
+    "Los pulpos tienen tres corazones.",
+    "La miel no se vence: se encontró miel comestible en tumbas egipcias.",
+    "Un día en Venus dura más que un año en Venus.",
+    "Los koalas tienen huellas dactilares casi idénticas a las humanas.",
+    "El corazón de una ballena azul es tan grande como un auto chico.",
+    "Las jirafas tienen la misma cantidad de vértebras en el cuello que los humanos: siete.",
+    "Los tiburones existen desde antes que los árboles.",
+    "Las nutrias se agarran de la mano mientras duermen para no separarse.",
+    "La Torre Eiffel crece unos 15 cm en verano por la dilatación del metal.",
+    "Los flamencos nacen con plumas grises; el rosa viene de su alimentación.",
+    "Los caracoles pueden dormir hasta tres años seguidos.",
+    "Los cuervos pueden recordar rostros humanos y resolver problemas.",
+    "La Universidad de Oxford es más antigua que el Imperio azteca.",
+    "El corazón de un camarón está en su cabeza.",
+    "Los plátanos son bayas, pero las frutillas no lo son botánicamente.",
+    "Los relámpagos pueden ser más calientes que la superficie del Sol.",
+    "La sangre representa cerca del ocho por ciento del peso corporal.",
+    "Los wombats producen excrementos con forma de cubo.",
+    "El sonido viaja más rápido en el agua que en el aire.",
+    "Saturno flotaría en agua si existiera un recipiente suficientemente grande.",
+    "Las mariposas saborean usando sus patas.",
+    "La Antártida es el desierto más grande del planeta.",
+    "El vidrio es un sólido amorfo, no un líquido que fluye lentamente.",
+    "Los dientes son la parte más dura del cuerpo humano.",
+    "Algunas tortugas pueden respirar parcialmente por la piel.",
+    "Un rayo puede caer varias veces en el mismo lugar.",
+    "Los flamencos nacen con plumas grises y se vuelven rosados por su alimentación.",
+    "Las mariposas saborean con las patas.",
+    "La miel bien conservada prácticamente no se echa a perder.",
+    "Las jirafas tienen siete vértebras en el cuello, igual que los humanos.",
+    "Los delfines duermen con la mitad del cerebro despierta.",
+    "El Aconcagua es la montaña más alta fuera de Asia.",
+    "Las bananas son técnicamente bayas y las frutillas no.",
+    "El Sol concentra el 99,8 % de la masa del sistema solar.",
+    "Los gatos duermen entre 12 y 16 horas por día.",
+    "Las hormigas no tienen pulmones: respiran por pequeños orificios en el cuerpo.",
+    "El corazón de un camarón está ubicado en su cabeza.",
+    "Los guaraníes ya tomaban mate antes de la llegada de los españoles.",
+    "La Gran Muralla china no se ve a simple vista desde el espacio.",
+    "Los cuervos pueden reconocer y recordar rostros humanos.",
+    "Las vacas suelen tener mejores amigas y se estresan si las separan."
+  ],
+  "piropos": [
+    "Si fueras una fruta serías una fina-manzana.",
+    "¿Tenés mapa? Porque me perdí en tu mirada.",
+    "Si cada beso fuera una estrella, te regalaría la vía láctea.",
+    "No sos Wi-Fi pero igual siento conexión.",
+    "Sos tan lindo/a que el espejo te pide una selfie.",
+    "¿Te duele algo? Porque te caíste del cielo y yo te vi.",
+    "Si fueras un comando, serías el que nunca falla.",
+    "Si fueras una notificación, nunca te silenciaría.",
+    "Sos la actualización que mi día necesitaba.",
+    "No sos mapa, pero encontré mi lugar en tu sonrisa.",
+    "Si fueras emoji, serías mi favorito.",
+    "Tu mirada tiene mejor señal que cualquier Wi-Fi.",
+    "No necesito horóscopo: ya tuve suerte al conocerte.",
+    "Sos como una canción pegadiza: no puedo sacarte de mi cabeza.",
+    "Hasta el autocorrector sabe que sos increíble.",
+    "Con vos hasta un lunes parece feriado.",
+    "Si fueras contraseña, jamás te olvidaría.",
+    "Tenés más brillo que la pantalla con el modo nocturno apagado.",
+    "No sos café, pero me despertaste el interés.",
+    "Si la belleza fuera un delito, vos tendrías cadena perpetua.",
+    "No soy fotógrafo, pero puedo imaginarnos juntos.",
+    "¿Eres Wi-Fi? Porque siento una conexión.",
+    "Te regalaría mi corazón, pero lo necesito para quererte.",
+    "Si fueras una canción, te pondría en repetir.",
+    "Con vos hasta el lunes tiene onda.",
+    "Si me das tu número, prometo no llamarte… hasta dentro de cinco minutos."
+  ],
+  "adivinanzas": [
+    {
+      "p": "Blanca por dentro, verde por fuera. Si querés que te lo diga, esperá. ¿Qué es?",
+      "r": [
+        "pera"
+      ]
+    },
+    {
+      "p": "Tiene agujas pero no pincha, tiene números pero no cuenta. ¿Qué es?",
+      "r": [
+        "reloj",
+        "el reloj"
+      ]
+    },
+    {
+      "p": "Cuanto más le quitás, más grande se hace. ¿Qué es?",
+      "r": [
+        "agujero",
+        "un agujero",
+        "el agujero",
+        "hoyo",
+        "un hoyo"
+      ]
+    },
+    {
+      "p": "Vuela sin alas, llora sin ojos. ¿Qué es?",
+      "r": [
+        "nube",
+        "la nube",
+        "una nube"
+      ]
+    },
+    {
+      "p": "Oro parece, plata no es. ¿Qué es?",
+      "r": [
+        "platano",
+        "banana",
+        "el platano",
+        "la banana"
+      ]
+    },
+    {
+      "p": "Tengo ciudades pero no casas, montañas pero no árboles, agua pero no peces. ¿Qué soy?",
+      "r": [
+        "mapa",
+        "un mapa",
+        "el mapa"
+      ]
+    },
+    {
+      "p": "Siempre viene pero nunca llega. ¿Qué es?",
+      "r": [
+        "mañana",
+        "el mañana",
+        "manana",
+        "el manana"
+      ]
+    },
+    {
+      "p": "Tiene cuello pero no cabeza, y tiene cuerpo pero no brazos. ¿Qué es?",
+      "r": [
+        "botella",
+        "una botella",
+        "la botella"
+      ]
+    },
+    {
+      "p": "Tiene hojas pero no es árbol, tiene lomo pero no es animal. ¿Qué es?",
+      "r": [
+        "libro",
+        "un libro",
+        "el libro"
+      ]
+    },
+    {
+      "p": "Cuatro patas tiene y no puede caminar. ¿Qué es?",
+      "r": [
+        "mesa",
+        "una mesa",
+        "la mesa"
+      ]
+    },
+    {
+      "p": "Sube y baja pero siempre está en el mismo lugar. ¿Qué es?",
+      "r": [
+        "escalera",
+        "una escalera",
+        "la escalera"
+      ]
+    },
+    {
+      "p": "Me rompes sin tocarme y me nombras sin verme. ¿Qué soy?",
+      "r": [
+        "promesa",
+        "una promesa",
+        "la promesa"
+      ]
+    },
+    {
+      "p": "Tiene dientes y no come. ¿Qué es?",
+      "r": [
+        "peine",
+        "un peine",
+        "el peine"
+      ]
+    },
+    {
+      "p": "Agua pasa por mi casa, cate de mi corazón. ¿Qué es?",
+      "r": [
+        "aguacate",
+        "palta"
+      ]
+    },
+    {
+      "p": "Vuelo de noche, duermo de día y nunca verás plumas en mi ala mía. ¿Qué soy?",
+      "r": [
+        "murcielago"
+      ]
+    },
+    {
+      "p": "Tengo dientes pero no muerdo, me usan para ordenar el pelo. ¿Qué soy?",
+      "r": [
+        "peine",
+        "el peine"
+      ]
+    },
+    {
+      "p": "Tiene cuatro patas pero no camina; tiene respaldo pero no habla. ¿Qué es?",
+      "r": [
+        "silla",
+        "la silla"
+      ]
+    },
+    {
+      "p": "Cuanto más grande soy, menos se ve de mí. ¿Qué soy?",
+      "r": [
+        "oscuridad",
+        "la oscuridad",
+        "la noche",
+        "noche"
+      ]
+    },
+    {
+      "p": "Si me nombrás, desaparezco. ¿Qué soy?",
+      "r": [
+        "silencio",
+        "el silencio"
+      ]
+    },
+    {
+      "p": "Tengo ciudades pero no casas, ríos pero no agua y montañas pero no árboles. ¿Qué soy?",
+      "r": [
+        "mapa",
+        "un mapa",
+        "el mapa"
+      ]
+    },
+    {
+      "p": "Subo y bajo pero siempre estoy en el mismo lugar. ¿Qué soy?",
+      "r": [
+        "escalera",
+        "la escalera"
+      ]
+    },
+    {
+      "p": "Tiene ojos y no ve, tiene agua y no la bebés. ¿Qué es?",
+      "r": [
+        "coco",
+        "el coco"
+      ]
+    },
+    {
+      "p": "Cuanto más le sacás, más grande se hace. ¿Qué es?",
+      "r": [
+        "agujero",
+        "hoyo",
+        "pozo",
+        "un agujero",
+        "un pozo"
+      ]
+    },
+    {
+      "p": "Chiquita como un ratón y guarda la casa como un león. ¿Qué es?",
+      "r": [
+        "llave",
+        "la llave"
+      ]
+    },
+    {
+      "p": "Vuela sin alas, silba sin boca y no se ve. ¿Qué es?",
+      "r": [
+        "viento",
+        "el viento"
+      ]
+    },
+    {
+      "p": "Tiene patas pero no anda, sostiene la comida pero no come. ¿Qué es?",
+      "r": [
+        "mesa",
+        "la mesa"
+      ]
+    },
+    {
+      "p": "Absorbe el agua y está llena de agujeros. ¿Qué es?",
+      "r": [
+        "esponja",
+        "la esponja"
+      ]
+    },
+    {
+      "p": "Habla sin boca y oye sin orejas; sólo responde lo que le dicen. ¿Qué es?",
+      "r": [
+        "eco",
+        "el eco"
+      ]
+    },
+    {
+      "p": "Tiene agujas pero no sabe coser, tiene números pero no sabe leer. ¿Qué es?",
+      "r": [
+        "reloj",
+        "el reloj"
+      ]
+    },
+    {
+      "p": "Cuanto más se lava, más sucia queda. ¿Qué es?",
+      "r": [
+        "agua",
+        "el agua"
+      ]
+    },
+    {
+      "p": "Anda con la casa a cuestas y deja un camino de baba. ¿Qué es?",
+      "r": [
+        "caracol",
+        "el caracol"
+      ]
+    },
+    {
+      "p": "Tiene corona sin ser rey y escamas sin ser pez. ¿Qué es?",
+      "r": [
+        "ananá",
+        "ana",
+        "anana",
+        "piña",
+        "pina"
+      ]
+    },
+    {
+      "p": "Se moja al secar y seca mojándose. ¿Qué es?",
+      "r": [
+        "toalla",
+        "la toalla"
+      ]
+    },
+    {
+      "p": "Sube cuando la lluvia baja. ¿Qué es?",
+      "r": [
+        "paraguas",
+        "el paraguas"
+      ]
+    },
+    {
+      "p": "Tiene cabeza y dientes pero no es persona ni animal. ¿Qué es?",
+      "r": [
+        "ajo",
+        "el ajo"
+      ]
+    },
+    {
+      "p": "Es tuyo, pero los demás lo usan más que vos. ¿Qué es?",
+      "r": [
+        "nombre",
+        "tu nombre",
+        "el nombre"
+      ]
+    },
+    {
+      "p": "Tiene cuello y brazos pero no cabeza ni manos. ¿Qué es?",
+      "r": [
+        "camisa",
+        "la camisa",
+        "remera"
+      ]
+    },
+    {
+      "p": "Tiene teclas pero no abre puertas, tiene espacio pero no es una habitación. ¿Qué es?",
+      "r": [
+        "teclado",
+        "el teclado"
+      ]
+    },
+    {
+      "p": "Llora sin ojos y se va flotando por el cielo. ¿Qué es?",
+      "r": [
+        "nube",
+        "la nube"
+      ]
+    },
+    {
+      "p": "Salgo de noche, cambio de forma y alumbro sin ser sol. ¿Qué soy?",
+      "r": [
+        "luna",
+        "la luna"
+      ]
+    },
+    {
+      "p": "Se pone en la cabeza, tiene visera y protege del sol. ¿Qué es?",
+      "r": [
+        "gorra",
+        "la gorra"
+      ]
+    },
+    {
+      "p": "Tengo dientes y no muerdo, ayudo a abrir lo que está cerrado. ¿Qué soy?",
+      "r": [
+        "cremallera",
+        "cierre",
+        "el cierre"
+      ]
+    },
+    {
+      "p": "Siempre va hacia adelante y jamás vuelve atrás. ¿Qué es?",
+      "r": [
+        "tiempo",
+        "el tiempo"
+      ]
+    },
+    {
+      "p": "Blanca por fuera, amarilla por dentro; si querés comerla, hay que romperla primero. ¿Qué es?",
+      "r": [
+        "huevo",
+        "el huevo"
+      ]
+    },
+    {
+      "p": "Con una pata y un solo ojo, cose y no tiene dedos. ¿Qué es?",
+      "r": [
+        "aguja",
+        "la aguja"
+      ]
+    }
+  ],
+  "chistes": [
+    "¿Qué hace una abeja en el gimnasio? ¡Zum-ba!",
+    "¿Por qué los pájaros vuelan al sur? Porque caminando tardarían mucho.",
+    "¿Cómo se despiden los químicos? Ácido un placer.",
+    "¿Qué le dice un 0 a un 8? Lindo cinturón.",
+    "¿Cuál es el café más peligroso del mundo? El ex-preso.",
+    "¿Qué le dice una iguana a su hermana gemela? Somos iguanitas.",
+    "¿Por qué el libro de matemáticas estaba triste? Porque tenía muchos problemas.",
+    "¿Qué hace un perro con un taladro? ¡Taladrando!",
+    "¿Qué le dice un semáforo a otro? No me mires que me pongo rojo.",
+    "¿Cómo se llama el campeón de buceo japonés? Tokofondo. ¿Y el subcampeón? Kasitoko.",
+    "¿Qué hace una vaca en un terremoto? Leche agitada.",
+    "¿Por qué los esqueletos no pelean entre ellos? Porque no tienen agallas.",
+    "¿Cuál es el colmo de un electricista? Que su esposa se llame Luz y lo deje sin corriente.",
+    "¿Qué le dice un jardinero a otro? Disfrutemos mientras podamos.",
+    "¿Qué hace una computadora cuando tiene frío? ¡Cierra Windows!",
+    "¿Cuál es el animal más antiguo? La cebra, porque está en blanco y negro.",
+    "¿Qué le dijo una pared a otra? Nos vemos en la esquina.",
+    "¿Por qué la escoba está feliz? Porque va barriendo con todo.",
+    "¿Qué hace un pez mago? Nada por aquí, nada por allá.",
+    "¿Cómo se llama el primo vegano de Bruce Lee? Broco Lee.",
+    "¿Qué le dijo el techo al piso? Techo de menos.",
+    "¿Cuál es el colmo de un fotógrafo? Que se le revele todo.",
+    "¿Qué hace una abeja en el baño? ¡Zum-ba!",
+    "¿Qué le dijo el sushi al arroz? Qué rollo contigo.",
+    "¿Por qué el tomate se puso rojo? Porque vio la ensalada desnuda.",
+    "¿Qué hace un lápiz sin punta? No tiene sentido.",
+    "¿Qué le dice un jardinero a otro? ¡Qué planta!",
+    "¿Por qué los esqueletos no pelean? Porque no tienen agallas.",
+    "¿Qué le dice un cero a otro cero? No valemos nada.",
+    "¿Qué hace un pez en el agua? ¡Nada!",
+    "¿Por qué la computadora fue al médico? Porque tenía un virus.",
+    "¿Qué es un punto verde en una esquina? Una arveja castigada.",
+    "¿Por qué el tomate no puede dormir? Porque la ensalada lo aliña."
+  ],
+  "frases": [
+    "El que no arriesga, no gana.",
+    "Lo importante no es caer, sino levantarse.",
+    "Todo se ve imposible hasta que se hace.",
+    "Lo mejor está por venir.",
+    "Un paso por día también es avanzar.",
+    "La constancia le gana al talento cuando el talento no es constante.",
+    "Si te caés siete veces, levantate ocho.",
+    "No esperes el momento perfecto: hacelo y que sea perfecto.",
+    "Lo que hoy te cuesta, mañana te lo agradecés.",
+    "Los grandes cambios empiezan con pequeñas decisiones.",
+    "La paciencia también es una forma de avanzar.",
+    "No hace falta correr para llegar lejos.",
+    "Cada intento te enseña algo que el resultado no explica.",
+    "Tu versión de mañana empieza con una decisión de hoy.",
+    "Lo simple también puede ser extraordinario.",
+    "Ninguna tormenta dura para siempre.",
+    "La disciplina convierte planes en resultados.",
+    "No compares tu capítulo uno con el capítulo veinte de otra persona.",
+    "A veces descansar también es progreso.",
+    "Lo que sembrás con constancia termina apareciendo.",
+    "Un error es información, no identidad.",
+    "Elegí avanzar aunque sea despacio.",
+    "Nada es imposible para quien no tiene que hacerlo.",
+    "Hoy es un buen día para empezar algo nuevo.",
+    "Los grandes cambios empiezan con pequeños pasos.",
+    "Si no es ahora, ¿cuándo?",
+    "La constancia le gana al talento cuando el talento no se esfuerza.",
+    "Cada error es una lección con otro nombre.",
+    "No esperes la oportunidad perfecta: creala.",
+    "Lo difícil tarda un poco; lo imposible, un poco más.",
+    "El que la sigue, la consigue.",
+    "Ser feliz no es tener todo; es disfrutar lo que hay.",
+    "Un día a la vez.",
+    "Caerse es parte del camino; levantarse es la decisión."
+  ],
+  "tops": [
+    "más gracioso",
+    "más dormilón",
+    "más misterioso",
+    "más buena onda",
+    "más colgado",
+    "más gamer",
+    "más creativo",
+    "más probable que llegue tarde",
+    "más competitivo",
+    "más dormido",
+    "más dramático",
+    "más probable que sobreviva a un apocalipsis",
+    "más fan de los memes",
+    "más ordenado",
+    "más probable que se haga famoso",
+    "más chef del grupo",
+    "más comilón",
+    "más puntual",
+    "más bromista",
+    "más celoso",
+    "más fiestero",
+    "más soñador",
+    "más charlatán",
+    "más romántico",
+    "más ahorrativo",
+    "más despistado",
+    "más estudioso",
+    "más vago",
+    "más cabeza dura",
+    "más tranquilo"
+  ],
+  "tipeo": [
+    "el que madruga dios lo ayuda",
+    "a caballo regalado no se le miran los dientes",
+    "mas vale pajaro en mano que cien volando",
+    "camaron que se duerme se lo lleva la corriente",
+    "no hay mal que por bien no venga",
+    "en casa de herrero cuchillo de palo",
+    "quien mucho abarca poco aprieta",
+    "perro que ladra no muerde",
+    "al mal tiempo buena cara",
+    "el pez grande se come al chico",
+    "dime con quien andas y te dire quien eres",
+    "cada cabeza es un mundo",
+    "la práctica hace al maestro",
+    "todo llega para quien sabe esperar",
+    "más vale tarde que nunca",
+    "el saber no ocupa lugar",
+    "a palabras necias oídos sordos",
+    "cría fama y échate a dormir",
+    "del dicho al hecho hay mucho trecho",
+    "lo barato sale caro",
+    "no por mucho madrugar amanece más temprano",
+    "cuando hay ganas todo se puede",
+    "la unión hace la fuerza",
+    "la curiosidad mató al gato",
+    "camarón que se duerme se lo lleva la corriente",
+    "más vale pájaro en mano que cien volando",
+    "a mal tiempo buena cara",
+    "dime con quién andas y te diré quién eres",
+    "ojos que no ven corazón que no siente",
+    "en boca cerrada no entran moscas",
+    "cada loco con su tema",
+    "de tal palo tal astilla",
+    "tres tristes tigres tragaban trigo en un trigal",
+    "pablito clavó un clavito en la calva de un calvito",
+    "el cielo está enladrillado quién lo desenladrillará",
+    "erre con erre cigarro erre con erre barril",
+    "el que se fue a sevilla perdió su silla",
+    "al mal paso darle prisa",
+    "zapatero a tus zapatos"
+  ]
+}

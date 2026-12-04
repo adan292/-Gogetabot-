@@ -1,0 +1,11 @@
+import { rec, temporizadores, programar } from './_herramientas.js'
+
+export default {
+  preparar: () => {
+    for (const r of rec.lista) programar(r, true)
+  },
+  limpiar: () => {
+    for (const t of temporizadores.values()) clearTimeout(t)
+    temporizadores.clear()
+  }
+}

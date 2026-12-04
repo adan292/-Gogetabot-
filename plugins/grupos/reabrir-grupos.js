@@ -1,0 +1,21 @@
+import { cambiar, todos } from '../../src/settings.js'
+import { bot, sock, g } from '../../src/contexto.js'
+
+const noop = () => {}
+
+let barrido
+
+export default {
+  preparar: () => {
+    barrido = setInterval(async () => {
+      const ahora = Date.now()
+      for (const [jid, a] of todos()) {
+        if (!a.reabrir || a.reabrir > ahora) continue
+        cambiar(jid, 'reabrir', undefined)
+        await g.everyoneTalks(jid).then(() => sock.sendText(jid, '🔓 Se cumplió el tiempo: el grupo se abrió de nuevo.')).catch(noop)
+      }
+    }, bot.config.barridoMs ?? 15000)
+    barrido.unref?.()
+  },
+  limpiar: () => clearInterval(barrido)
+}

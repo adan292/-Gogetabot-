@@ -1,0 +1,10 @@
+import { azar } from '../../src/util.js'
+import { negrita, chica, fuenteTitulo } from '../../src/ui.js'
+import { datos } from './_retos.js'
+
+export default {
+  nombres: ['reto', 'dare'],
+  descripcion: 'un reto para cumplir',
+  categoria: 'diversion',
+  ejecutar: (m) => m.reply(`😈 ${negrita(fuenteTitulo('Reto'))}\n${chica(azar(datos.retos))}`)
+}

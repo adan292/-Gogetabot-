@@ -1,0 +1,30 @@
+import { tarjeta } from '../../src/ui.js'
+import { objetivo, identidad } from '../../src/util.js'
+import { total, dinero } from '../../src/economia.js'
+import { grupo } from '../../src/settings.js'
+import { bot } from '../../src/contexto.js'
+
+export default {
+  nombres: ['perfil'],
+  descripcion: 'datos de un usuario',
+  uso: 'perfil [@user]',
+  categoria: 'utilidad',
+  ejecutar: async (m) => {
+    const quien = objetivo(m) || m.sender
+    const id = identidad(bot.sock, quien)
+    const num = id || quien.split('@')[0].split(':')[0]
+    const lineas = [`📱 Número: ${num}`]
+    if (quien === m.sender && m.pushName) lineas.unshift(`👤 Nombre: ${m.pushName}`)
+    if (m.isGroup) {
+      const p = await bot.sock.groups.participant(m.chat, quien).catch(() => null)
+      if (p) lineas.push(`🛡️ Rol: ${p.isSuperAdmin || p.isOwner ? 'creador' : p.isAdmin ? 'admin' : 'miembro'}`)
+      const claveWarn = String(p?.id || quien).replace(/:\d+@/, '@')
+      const warns = grupo(m.chat).warns?.[claveWarn]
+      if (warns) lineas.push(`⚠️ Advertencias: ${warns}/${grupo(m.chat).maxWarns || bot.config.advertenciasMax}`)
+    }
+    const plata = total(id)
+    if (plata) lineas.push(`💰 Monedas: ${dinero(plata)}`)
+    if (bot.config.duenos.includes(num)) lineas.push('👑 Dueño del bot')
+    await m.reply(tarjeta('Perfil', lineas))
+  }
+}
