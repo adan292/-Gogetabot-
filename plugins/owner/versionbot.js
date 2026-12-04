@@ -7,7 +7,7 @@ export default {
   ...OWNER,
   descripcion: 'muestra la versión del runtime',
   ejecutar: (m) => m.reply(tarjeta('Runtime', [
-    `🤖 ${cfg.nombre || 'Zyrix Bot'}`,
+    `🤖 ${cfg.nombre || 'Gogeta Bot'}`,
     `🟢 Node.js ${process.version}`,
     `💻 ${process.platform} ${process.arch}`,
     `🕒 Uptime: ${duracion(process.uptime() * 1000)}`
