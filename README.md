@@ -45,7 +45,7 @@ Creado para hacer tus grupos más divertidos, seguros y activos, con comandos r�
 📦 Instalación
 
 1. Clona el repositorio
-```bash
+
 git clone https://github.com/adánzx7/Gogeta-Bot.git
 cd Gogeta-Bot
 2. Instala las dependencias
@@ -73,7 +73,7 @@ Escanea el código QR que aparece en la terminal con tu WhatsApp:
 
 Únete para recibir actualizaciones, nuevos comandos y soporte:
 
-👉 *https://whatsapp.com/channel/tu-link-aqui*
+👉 *https://whatsapp.com/channel/0029Vb7OVMwJf05bKntqZx1G*
 
 ---
 
