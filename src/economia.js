@@ -6,8 +6,8 @@ const almacen = crearStore(rutaDatabase('usuarios.json'))
 const datos = almacen.datos
 
 export const MONEDA = config.moneda?.icono || '🪙'
-export const MONEDA_SINGULAR = config.moneda?.singular || 'ZyrixCoin'
-export const MONEDA_PLURAL = config.moneda?.plural || 'ZyrixCoins'
+export const MONEDA_SINGULAR = config.moneda?.singular || 'Ki'
+export const MONEDA_PLURAL = config.moneda?.plural || 'Ki'
 export const HORA_BANCO_MS = 3600000
 export const COSTO_BANCO_HORA = 15
 export const fichas = datos
