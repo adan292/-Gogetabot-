@@ -5,7 +5,7 @@ import { ffmpeg, mimetype, esVideo, esImagen, conArchivo, adjunto } from './_mul
 
 const crearExif = (packname, author) => {
   const json = Buffer.from(JSON.stringify({
-    'sticker-pack-id': 'zyrix-bot',
+    'sticker-pack-id': 'Gogeta-bot',
     'sticker-pack-name': packname,
     'sticker-pack-publisher': author,
     emojis: ['✨']
