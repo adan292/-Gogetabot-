@@ -30,7 +30,7 @@ async function prepararAudio(entrada, salida) {
     '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=index',
     '-of', 'csv=p=0', entrada
   ], { timeout: 6000 })
-  if (!pistas.trim()) throw new Error('El archivo no tiene pista de audio. Adjuntá un audio o elegí un video con sonido.')
+  if (!pistas.trim()) return null
 
   for (const bitrate of [64, 48, 32, 24]) {
     await ffmpeg([
@@ -114,7 +114,7 @@ export default {
       return m.reply(borrado ? 'Borré tu audio guardado.' : 'No tenés un audio guardado.')
     }
 
-    const guardado = audio ? undefined : audiosGuardados.get(usuario)
+    let guardado = audio ? undefined : audiosGuardados.get(usuario)
     if (!audio && (!visual || !guardado)) {
       return m.reply('Respondé a una nota de voz o audio con sa y después a una imagen o sticker con sa. También podés responder a un video con sonido.')
     }
@@ -133,6 +133,19 @@ export default {
         const datosAudio = await bajar(audio)
         await writeFile(entradaAudio, datosAudio)
         sonido = await prepararAudio(entradaAudio, path.join(carpeta, 'sonido.ogg'))
+        if (!sonido) {
+          guardado = audio === visual ? audiosGuardados.get(usuario) : undefined
+          if (!guardado || guardado.expira <= Date.now()) {
+            guardado = undefined
+            throw new Error('El archivo no tiene pista de audio. Adjuntá un audio o elegí un video con sonido.')
+          }
+          if (guardado.enUso) {
+            guardado = undefined
+            return await m.reply('Tu audio guardado ya se está usando en otro sticker.')
+          }
+          guardado.enUso = true
+          sonido = guardado.sonido
+        }
         if (!visual) {
           audiosGuardados.delete(usuario)
           if (audiosGuardados.size >= MAX_AUDIOS_GUARDADOS) {
@@ -152,7 +165,7 @@ export default {
         datos = await bajar(visual)
         await writeFile(entrada, datos)
       }
-      const duracion = audio === visual ? MAX_DURACION : sonido.audioSeconds
+      const duracion = audio === visual && !guardado ? MAX_DURACION : sonido.audioSeconds
       const sticker = await prepararSticker(datos, entrada, path.join(carpeta, 'sticker.webp'), animado, duracion)
       await enviarStickerAudio(m, sticker, sonido)
       if (guardado && audiosGuardados.get(usuario) === guardado) audiosGuardados.delete(usuario)
