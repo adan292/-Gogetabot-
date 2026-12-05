@@ -5,7 +5,7 @@ const canal = 'https://whatsapp.com/channel/0029Vb7OVMwJf05bKntqZx1G'
 
 export default {
   nombre: 'Gogeta Bot',
-  canal,
+  canal: 'https://whatsapp.com/channel/0029Vb7OVMwJf05bKntqZx1G'
   numero,
   duenos,
   prefijos: ['%'],
