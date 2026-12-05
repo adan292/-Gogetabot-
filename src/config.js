@@ -1,7 +1,7 @@
 const duenos = ['+639559603767']
 
 const numero = ''
-const canal = ''
+const canal = 'https://whatsapp.com/channel/0029Vb7OVMwJf05bKntqZx1G'
 
 export default {
   nombre: 'Gogeta Bot',
