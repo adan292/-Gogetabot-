@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { identidad } from '../../src/util.js'
 import { arroba, negrita, barra } from '../../src/ui.js'
 import { sock } from '../../src/contexto.js'

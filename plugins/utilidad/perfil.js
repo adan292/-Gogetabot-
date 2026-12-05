@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { tarjeta } from '../../src/ui.js'
 import { objetivo, identidad } from '../../src/util.js'
 import { total, dinero } from '../../src/economia.js'

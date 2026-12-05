@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import axios from 'axios';
 import * as cheerio from 'cheerio';
 
@@ -79,70 +80,6 @@ async function fetchFromEmbed(shortcode, isVideoExpected = false) {
     } catch {}
   }
   return null;
-}
-
-async function fetchFromSaveIg(targetUrl) {
-  try {
-    const { data } = await axios.post(
-      'https://saveig.app/api/ajaxSearch',
-      new URLSearchParams({ q: targetUrl, t: 'media', lang: 'es' }),
-      {
-        headers: {
-          'User-Agent': UA,
-          'Content-Type': 'application/x-www-form-urlencoded',
-          'X-Requested-With': 'XMLHttpRequest',
-          'Referer': 'https://saveig.app/es',
-          'Origin': 'https://saveig.app'
-        },
-        timeout: 10000,
-        validateStatus: () => true
-      }
-    );
-
-    if (data?.status !== 'ok' || !data?.data) return null;
-
-    const $ = cheerio.load(data.data);
-    const items = [];
-    const seen = new Set();
-
-    $('.download-items, .media-item').each((_, el) => {
-      const $el = $(el);
-      const downloadBtn = $el.find('a[href*="cdninstagram"], a[href*="download"], a.btn-download');
-      const href = downloadBtn.attr('href') || '';
-      const text = downloadBtn.text().trim();
-
-      if (href && !seen.has(href)) {
-        seen.add(href);
-        const isVideo = href.includes('.mp4') || /video/i.test(text);
-        const resMatch = text.match(/\d+p/i);
-        items.push({
-          type: isVideo ? 'video' : 'image',
-          url: href.replace(/&amp;/g, '&'),
-          quality: resMatch ? resMatch[0].toUpperCase() : 'HD',
-          label: isVideo ? 'video' : 'image'
-        });
-      }
-    });
-
-    if (!items.length) {
-      $('a[href*="cdninstagram"], a[href*="fbcdn"]').each((_, a) => {
-        const href = $(a).attr('href');
-        if (href && !seen.has(href)) {
-          seen.add(href);
-          const isVideo = href.includes('.mp4');
-          items.push({ 
-            type: isVideo ? 'video' : 'image', 
-            url: href.replace(/&amp;/g, '&'), 
-            quality: 'HD', 
-            label: isVideo ? 'video' : 'image' 
-          });
-        }
-      });
-    }
-    return items.length > 0 ? items : null;
-  } catch {
-    return null;
-  }
 }
 
 async function fetchFromIgSnap(targetUrl) {
@@ -232,11 +169,6 @@ export async function igDownload(url) {
     if (embedResult && embedResult.length > 0) {
       return { type, items: embedResult };
     }
-  }
-
-  const saveIgResult = await fetchFromSaveIg(cleanUrl);
-  if (saveIgResult && saveIgResult.length > 0) {
-    return { type, items: saveIgResult };
   }
 
   const igSnapResult = await fetchFromIgSnap(cleanUrl);

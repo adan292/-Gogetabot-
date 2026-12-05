@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { sumar, espera, total, dinero } from '../../src/economia.js'
 import { CAT, HORA, yo, hallazgo, enfriamiento, titulo, ticket } from './_economia.js'
 

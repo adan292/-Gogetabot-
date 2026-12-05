@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { CAT } from './_codigos.js'
 
 const aBinario = (t) => [...Buffer.from(t)].map((b) => b.toString(2).padStart(8, '0')).join(' ')

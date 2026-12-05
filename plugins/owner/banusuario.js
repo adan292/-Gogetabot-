@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { ajustes, marcar } from '../../src/global.js'
 import { objetivo, esBot } from '../../src/util.js'
 import { arroba } from '../../src/ui.js'

@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { recortar, duracion } from '../../src/ui.js'
 import { tiempo } from '../../src/util.js'
 import { almacen, rec, programar, propios } from './_herramientas.js'

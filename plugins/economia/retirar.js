@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { saldo, banco, mover, dinero } from '../../src/economia.js'
 import { cantidad } from '../../src/util.js'
 import { chica } from '../../src/ui.js'

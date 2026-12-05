@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { ficha, marcar } from '../../src/economia.js'
 import { duracion } from '../../src/ui.js'
 import { identidad } from '../../src/util.js'

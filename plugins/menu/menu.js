@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { cfg } from '../../src/contexto.js'
 import { normalizar } from '../../src/util.js'
 import { categorias, buscarComando } from './_catalogo.js'
@@ -19,8 +20,7 @@ export default {
     const cat = lista.find((c) => c.clave === pedido)
     if (cat) {
       if (extra.includes('lista')) return enviarLista(m, cat, p)
-      const pagina = extra.find((x) => /^\d+$/.test(x)) || 1
-      return enviarCategoria(m, cat, p, Number(pagina))
+      return enviarCategoria(m, cat, p)
     }
     if (buscarComando(m, pedido)) return detalleComando(m, pedido)
     return enviarTexto(m, `No encontré «${pedido}» 🤔\nProbá ${p}menu o ${p}buscar ${pedido}`)

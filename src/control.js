@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { ajustes, marcar } from './global.js'
 import { usuario, identidad } from './util.js'
 

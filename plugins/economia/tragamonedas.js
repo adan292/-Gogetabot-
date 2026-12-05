@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { dinero, sumar } from '../../src/economia.js'
 import { azar } from '../../src/util.js'
 import { CAT, apuesta, titulo } from './_economia.js'

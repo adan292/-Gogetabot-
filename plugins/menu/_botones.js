@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { recortar, chica, fuenteTitulo } from '../../src/ui.js'
 import { plural } from './_catalogo.js'
 
@@ -39,15 +40,9 @@ export const seccionesComandos = (cat, items, p) =>
     }
   })
 
-export const botonesCategoria = ({ cat, actual = 1, paginas = 1, p }) => {
-  const inicio = botonRespuesta(`🏠 ${fuenteTitulo('Inicio')}`, `${p}menu`)
-  if (cat.indice) return [inicio]
-  if (paginas <= 1) return [botonRespuesta(`📋 ${fuenteTitulo('Elegir comando')}`, `${p}menu ${cat.clave} lista`), inicio]
-  const navegacion = []
-  if (actual > 1) navegacion.push(botonRespuesta(`‹ ${actual - 1}`, `${p}menu ${cat.clave} ${actual - 1}`))
-  if (actual < paginas) navegacion.push(botonRespuesta(`${actual + 1} ›`, `${p}menu ${cat.clave} ${actual + 1}`))
-  return [...navegacion, inicio]
-}
+export const botonesCategoria = ({ p }) => [
+  botonRespuesta(`🏠 ${fuenteTitulo('Inicio')}`, `${p}menu`)
+]
 
 export const botonesDirectorio = ({ p, canal }) => [
   ...(canal ? [botonUrl(`📢 ${fuenteTitulo('Canal')}`, canal)] : []),

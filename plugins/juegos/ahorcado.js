@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { readFileSync } from 'node:fs'
 import { dinero } from '../../src/economia.js'
 import { premiar } from '../../src/juegos.js'

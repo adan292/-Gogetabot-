@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { grupo } from '../../src/settings.js'
 import { tarjeta, cursiva } from '../../src/ui.js'
 import { SOLO_GRUPO } from './_gestion.js'

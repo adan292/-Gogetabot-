@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import fs from 'node:fs'
 import path from 'node:path'
 import { mongoActivo, mongoGuardar, mongoHidratar } from './mongo.js'
@@ -58,7 +59,7 @@ export const crearStore = (archivo, { espera = 2000 } = {}) => {
   }
 
   const agendarMongo = () => {
-    if (!mongoLista || !mongoPendiente) return
+    if (!mongoActivo() || !mongoLista || !mongoPendiente) return
     mongoPendiente = false
     const tarea = mongoGuardar(claveMongo, datos)
       .catch((error) => {

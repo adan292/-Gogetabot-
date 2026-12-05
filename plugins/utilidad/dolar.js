@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { tarjeta, negrita } from '../../src/ui.js'
 import { pedirJson } from '../../src/util.js'
 import { plata } from './_internet.js'

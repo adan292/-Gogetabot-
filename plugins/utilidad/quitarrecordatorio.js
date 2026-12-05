@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { almacen, rec, temporizadores, propios } from './_herramientas.js'
 
 export default {

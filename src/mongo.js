@@ -1,7 +1,11 @@
-import { MongoClient } from 'mongodb'
+// Zyrix Bot © Axelix09
+let MongoClient = null
+try {
+  ({ MongoClient } = await import('mongodb'))
+} catch {}
 
 const uri = (process.env.MONGODB_URI || process.env.ZYRIX_MONGODB_URI || '').trim()
-const esValida = /^mongodb(\+srv)?:\/\//.test(uri)
+const esValida = /^mongodb(\+srv)?:\/\//.test(uri) && typeof MongoClient === 'function'
 
 let promesaDb = null
 let cliente = null

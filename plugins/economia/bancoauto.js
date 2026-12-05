@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { ficha, marcar, dinero, COSTO_BANCO_HORA } from '../../src/economia.js'
 import { negrita, chica } from '../../src/ui.js'
 import { normalizar } from '../../src/util.js'

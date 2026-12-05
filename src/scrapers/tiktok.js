@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import axios from 'axios';
 
 const UA = 'Mozilla/5.0 (Linux; Android 11; Redmi Note 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';

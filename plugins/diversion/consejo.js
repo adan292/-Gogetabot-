@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { azar } from '../../src/util.js'
 
 const CONSEJOS = [

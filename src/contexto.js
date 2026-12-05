@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 export let bot
 export let sock
 export let cfg

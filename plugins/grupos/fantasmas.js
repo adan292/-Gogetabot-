@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { actividad } from '../../src/actividad.js'
 import { arroba, negrita, cursiva, chica, fuenteTitulo } from '../../src/ui.js'
 import { SOLO_ADMIN, jidLimpio, esBot } from './_moderacion.js'

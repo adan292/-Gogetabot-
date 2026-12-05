@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { grupo } from '../../src/settings.js'
 import { arroba } from '../../src/ui.js'
 import { esBot, usuario } from '../../src/util.js'

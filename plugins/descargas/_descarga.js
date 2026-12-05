@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { cfg, sock } from '../../src/contexto.js'
 import { saldo, cobrar, dinero } from '../../src/economia.js'
 import { identidad } from '../../src/util.js'
@@ -69,6 +70,11 @@ export const tarea = async (m, { plataforma, entrada, scraper, obtener, enviar, 
     const modulo = await fuentes.cargar(scraper)
     const resultado = await obtener(modulo, dato)
     const resp = await enviar(m, resultado, { entrada: dato, modulo })
+    if (resp?.status === 'unconfirmed') {
+      await m.react('⚠️').catch(() => {})
+      await m.reply('⚠️ WhatsApp no confirmó la entrega del archivo, así que no te cobré nada. Probá de nuevo en unos minutos.').catch(() => {})
+      return
+    }
     await m.react('✅').catch(() => {})
     if (precio > 0 && resp?.cobro !== false && cobrar(id, precio)) {
       await m.reply(`✅ *DESCARGA LISTA*

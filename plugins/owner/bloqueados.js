@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { tarjeta } from '../../src/ui.js'
 import { sock } from '../../src/contexto.js'
 import { OWNER } from './_control.js'

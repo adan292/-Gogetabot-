@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { actividad } from '../../src/actividad.js'
 import { sock } from '../../src/contexto.js'
 import { arroba, negrita, duracion, chica } from '../../src/ui.js'

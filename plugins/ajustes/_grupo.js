@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { grupo, cambiar } from '../../src/settings.js'
 import { chica } from '../../src/ui.js'
 

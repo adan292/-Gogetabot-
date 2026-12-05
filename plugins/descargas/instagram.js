@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { PLATAFORMAS, ficha } from './_ficha.js'
 import { tarea, entradaUrl } from './_descarga.js'
 import { enviarVideo, enviarAlbum } from './_medios.js'

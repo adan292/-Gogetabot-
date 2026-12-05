@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { objetivo } from '../../src/util.js'
 import { bot } from '../../src/contexto.js'
 

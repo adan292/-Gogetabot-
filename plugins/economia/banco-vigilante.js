@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { fichas, sincronizarBanco, dinero } from '../../src/economia.js'
 import { arroba, chica } from '../../src/ui.js'
 import { sock } from '../../src/contexto.js'

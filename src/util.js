@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 export const azar = (lista) => lista[Math.floor(Math.random() * lista.length)]
 
 export const mezclar = (lista) => {

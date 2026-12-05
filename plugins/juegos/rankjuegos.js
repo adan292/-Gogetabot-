@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { arroba, chica, negrita, fuenteTitulo } from '../../src/ui.js'
 import { dinero } from '../../src/economia.js'
 import { limites, tablaSemana, tablaGlobal, semanaDe, diasParaCerrar } from '../../src/juegos.js'

@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { ajustes, marcar } from '../../src/global.js'
 import { negrita } from '../../src/ui.js'
 import { OWNER, entradaDe } from './_sistema.js'

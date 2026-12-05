@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { cfg } from '../../src/contexto.js'
 import { negrita, barra, cursiva, chica, fuenteTitulo } from '../../src/ui.js'
 import { normalizar, hoyLocal } from '../../src/util.js'

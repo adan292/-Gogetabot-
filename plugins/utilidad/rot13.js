@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { texto } from './_herramientas.js'
 
 export default texto('rot13', [], 'cifra o descifra con ROT13', (t) =>

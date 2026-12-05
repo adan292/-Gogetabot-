@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { bot } from '../../src/contexto.js'
 import { OWNER } from './_sistema.js'
 

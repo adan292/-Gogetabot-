@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { dinero } from '../../src/economia.js'
 import { premiar } from '../../src/juegos.js'
 import { entero, identidad, normalizar } from '../../src/util.js'

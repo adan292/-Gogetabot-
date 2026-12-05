@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { readFileSync } from 'node:fs'
 import { rutaDatabase } from '../../src/rutas.js'
 import { sock } from '../../src/contexto.js'

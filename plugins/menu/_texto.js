@@ -1,5 +1,6 @@
+// Zyrix Bot © Axelix09
 import { negrita, cursiva, chica, fuenteTitulo } from '../../src/ui.js'
-import { plural, infoCat, paginar } from './_catalogo.js'
+import { plural, infoCat } from './_catalogo.js'
 
 const codigo = (texto) => `\`${texto}\``
 
@@ -9,7 +10,7 @@ export const corto = (texto, largo) => {
   return `${texto.slice(0, corte > largo * 0.6 ? corte : largo - 1).replace(/[\s.,;:(]+$/, '')}…`
 }
 
-export const lineaComando = (c, p, largo = 52) => `▸ ${negrita(`${p}${c.names[0]}`)}${c.description ? ` — ${chica(corto(c.description, largo))}` : ''}`
+export const lineaComando = (c, p, largo = 52) => `▸ ${negrita(`${p}${c.names[0]}`)}${c.description && largo > 0 ? ` — ${chica(corto(c.description, largo))}` : ''}`
 
 export const porInicial = (comandos, p) => {
   const grupos = new Map()
@@ -20,7 +21,7 @@ export const porInicial = (comandos, p) => {
   return [...grupos].map(([letra, nombres]) => `${negrita(letra)}  ${nombres.join('  ·  ')}`).join('\n')
 }
 
-const cabeza = (cat) => `${cat.emoji} ${negrita(cat.titulo)}\n${cursiva(cat.resumen)}  ·  ${chica(plural(cat.comandos.length, 'comando'))}`
+export const cabeza = (cat) => `${cat.emoji} ${negrita(cat.titulo)}\n${cursiva(cat.resumen)}  ·  ${chica(plural(cat.comandos.length, 'comando'))}`
 
 export const principal = ({ usuario, nombre, comandos, prefijos, activo, dueno }) =>
   [
@@ -44,19 +45,15 @@ export const directorio = ({ comandos, categorias, p }) =>
     cursiva(`${chica('buscá con')} ${p}buscar <palabra>  ·  ${chica('detalle:')} ${p}menu <comando>`)
   ].join('\n\n')
 
-export const paginaCategoria = ({ cat, pagina = 1, p }) => {
-  if (cat.indice) {
-    return [cabeza(cat), porInicial(cat.comandos, p), cursiva(cat.ayuda ? cat.ayuda(p) : `${chica('detalle de uno:')} ${p}menu <comando>`)].join('\n\n')
-  }
-  const paginaActual = paginar(cat.comandos, pagina)
-  const lista = paginaActual.items.map((c) => lineaComando(c, p)).join('\n')
-  const navegacion = paginaActual.paginas > 1 ? `\n\nPágina ${paginaActual.actual}/${paginaActual.paginas}` : ''
-  return [
-    cabeza(cat),
-    lista + navegacion,
-    cursiva(`${chica('detalle de uno:')} ${p}menu <comando>`)
-  ].join('\n\n')
+export const listaCategoria = ({ cat, p, largo = 52 }) => {
+  const lista = cat.indice
+    ? porInicial(cat.comandos, p)
+    : cat.comandos.map((c) => lineaComando(c, p, largo)).join('\n')
+  return [lista, cursiva(cat.ayuda && cat.indice ? cat.ayuda(p) : `${chica('detalle de uno:')} ${p}menu <comando>`)].join('\n\n')
 }
+
+export const paginaCategoria = ({ cat, p, largo = 52 }) =>
+  [cabeza(cat), listaCategoria({ cat, p, largo })].join('\n\n')
 
 export const detalle = ({ entrada, p, espera }) => {
   const categoria = infoCat(entrada.category || 'otros')
@@ -93,7 +90,7 @@ export const resultadosBusqueda = ({ consulta, encontrados, p, maximo = 12 }) =>
     encontrados.length > maximo ? cursiva(chica(`…y ${encontrados.length - maximo} más. Probá con una palabra más específica.`)) : null
   ].filter(Boolean).join('\n\n')
 
-export const partir = (texto, limite = 3500) => {
+export const partir = (texto, limite = 60000) => {
   const partes = []
   let actual = ''
   const agregar = (bloque, separador) => {

@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { readFileSync } from 'node:fs'
 import { negrita } from '../../src/ui.js'
 import { jugar } from './_motor.js'

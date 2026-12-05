@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { sumar, espera } from '../../src/economia.js'
 import { cursiva } from '../../src/ui.js'
 import { entero } from '../../src/util.js'

@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { guardarTodo } from '../../src/store.js'
 import { OWNER } from './_avanzado.js'
 

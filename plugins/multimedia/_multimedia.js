@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'

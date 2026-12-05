@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { cambiar } from '../../src/settings.js'
 import { negrita } from '../../src/ui.js'
 import { SOLO_ADMIN } from './_moderacion.js'

@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { bot } from '../../src/contexto.js'
 
 export default {

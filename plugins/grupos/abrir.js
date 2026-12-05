@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { cambiar } from '../../src/settings.js'
 import { g } from '../../src/contexto.js'
 import { ADMIN } from './_admin.js'

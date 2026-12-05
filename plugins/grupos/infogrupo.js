@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { tarjeta, recortar } from '../../src/ui.js'
 import { grupo } from '../../src/settings.js'
 import { SOLO_GRUPO } from './_info.js'

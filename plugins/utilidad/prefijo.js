@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { cfg } from '../../src/contexto.js'
 import { negrita } from '../../src/ui.js'
 import { CAT } from './_codigos.js'

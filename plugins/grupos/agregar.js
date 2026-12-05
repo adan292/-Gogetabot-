@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { g, cfg } from '../../src/contexto.js'
 import { ADMIN } from './_moderacion.js'
 

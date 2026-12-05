@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { tarjeta, cursiva } from '../../src/ui.js'
 import { usuario } from '../../src/util.js'
 import { g } from '../../src/contexto.js'

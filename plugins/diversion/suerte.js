@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { identidad, hoyLocal } from '../../src/util.js'
 import { negrita, barra, chica, fuenteTitulo } from '../../src/ui.js'
 import { sock, cfg } from '../../src/contexto.js'

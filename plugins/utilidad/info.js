@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import os from 'node:os'
 import { tarjeta, duracion } from '../../src/ui.js'
 import { bot } from '../../src/contexto.js'

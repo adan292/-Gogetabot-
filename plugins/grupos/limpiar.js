@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { arroba } from '../../src/ui.js'
 import { objetivo, mismo, dormir } from '../../src/util.js'
 import { sock, cfg } from '../../src/contexto.js'

@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { saldo, banco, bancoHasta, mover, cobrar, extenderBanco, ficha, dinero, COSTO_BANCO_HORA } from '../../src/economia.js'
 import { cantidad } from '../../src/util.js'
 import { cursiva, duracion, chica } from '../../src/ui.js'

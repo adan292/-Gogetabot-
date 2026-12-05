@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { readFileSync } from 'node:fs'
 import { jugar } from './_motor.js'
 import { mascara } from './_juegos.js'

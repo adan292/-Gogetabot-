@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 const MAYUSCULAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 const MINUSCULAS = 'abcdefghijklmnopqrstuvwxyz'
 const desdeRango = (base) => Object.fromEntries([
@@ -22,6 +23,11 @@ export const arroba = (jid) => `@${String(jid).split('@')[0].split(':')[0]}`
 export const recortar = (t, n) => (String(t).length > n ? `${String(t).slice(0, n - 1)}…` : String(t))
 
 const PROTEGIDOS = /https?:\/\/\S+|`[^`]*`|@\d[\d:.-]*|(?:^|\s)[%!/$][\w-]+/g
+const aCita = (linea) =>
+  linea.includes('_')
+    ? linea.replace(/_(.+?)_/g, (__, dentro, offset) => (offset === 0 ? `> ${dentro}` : dentro))
+    : linea
+
 export const conLetras = (texto) => {
   if (texto === undefined || texto === null) return texto
   const reservas = []
@@ -29,6 +35,7 @@ export const conLetras = (texto) => {
   const restaurar = (_, indice) => reservas[Number(indice)] ?? ''
   return String(texto)
     .replace(PROTEGIDOS, protegido)
+    .split('\n').map(aCita).join('\n')
     .replace(/\*([^*\n]+)\*/g, (_, dentro) => `*${mapear(dentro, CHICA_NEGRA)}*`)
     .replace(/[A-Za-zÀ-ÿ]+/g, (palabra) => chica(palabra))
     .replace(/\u0000(\d+)\u0000/g, restaurar)

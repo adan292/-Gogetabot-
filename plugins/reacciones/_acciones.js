@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 const con = (nombres, emoji, titulo, cosa, descripcion, frases, yo) => ({ modo: 'con', nombres, emoji, titulo, cosa, descripcion, con: frases, yo })
 
 const opcional = (nombres, emoji, titulo, cosa, descripcion, solo, frases) => ({ modo: 'opcional', nombres, emoji, titulo, cosa, descripcion, solo, con: frases })

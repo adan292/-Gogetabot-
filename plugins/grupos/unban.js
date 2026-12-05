@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { grupo, cambiar } from '../../src/settings.js'
 import { SOLO_ADMIN } from './_moderacion.js'
 

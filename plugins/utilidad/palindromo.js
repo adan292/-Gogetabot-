@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { negrita } from '../../src/ui.js'
 import { normalizar } from '../../src/util.js'
 import { CAT } from './_codigos.js'

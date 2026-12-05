@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { fichas } from '../../src/economia.js'
 
 export const CAT = { categoria: 'utilidad' }

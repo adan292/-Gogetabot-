@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { arroba } from '../../src/ui.js'
 import { azar, objetivo } from '../../src/util.js'
 

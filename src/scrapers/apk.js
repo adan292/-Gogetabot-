@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import axios from 'axios';
 import * as cheerio from 'cheerio';
 

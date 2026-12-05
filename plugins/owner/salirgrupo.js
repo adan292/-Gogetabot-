@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { listaGrupos } from '../../src/util.js'
 import { recortar, negrita } from '../../src/ui.js'
 import { sock } from '../../src/contexto.js'

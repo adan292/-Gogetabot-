@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { azar } from '../../src/util.js'
 import { negrita, chica, fuenteTitulo } from '../../src/ui.js'
 import { datos } from './_retos.js'

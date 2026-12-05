@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { mono } from '../../src/ui.js'
 
 export default {

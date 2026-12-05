@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { cambiar, todos } from '../../src/settings.js'
 import { bot, sock, g } from '../../src/contexto.js'
 

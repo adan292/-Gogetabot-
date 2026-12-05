@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { VENTANA, rafagas } from './_moderacion.js'
 
 let barrido

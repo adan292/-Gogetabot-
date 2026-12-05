@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { entero } from '../../src/util.js'
 import { arroba, chica } from '../../src/ui.js'
 import { dinero } from '../../src/economia.js'

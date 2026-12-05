@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { grupo } from '../../src/settings.js'
 import { actividad } from '../../src/actividad.js'
 import { usuario, normalizar } from '../../src/util.js'

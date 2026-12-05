@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { arroba, negrita, chica, fuenteTitulo } from '../../src/ui.js'
 
 export default {

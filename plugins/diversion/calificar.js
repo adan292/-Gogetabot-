@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { entero } from '../../src/util.js'
 import { negrita, cursiva } from '../../src/ui.js'
 

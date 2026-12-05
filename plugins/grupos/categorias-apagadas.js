@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { grupo } from '../../src/settings.js'
 import { bot } from '../../src/contexto.js'
 import { noop } from './_gestion.js'

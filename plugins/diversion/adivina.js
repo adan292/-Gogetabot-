@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { entero, identidad } from '../../src/util.js'
 import { negrita } from '../../src/ui.js'
 import { dinero } from '../../src/economia.js'

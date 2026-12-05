@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { sumar, saldo, dinero } from '../../src/economia.js'
 import { mezclar, identidad, mismo, cantidad } from '../../src/util.js'
 import { negrita, mono, cursiva } from '../../src/ui.js'

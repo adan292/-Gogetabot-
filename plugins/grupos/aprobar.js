@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { ADMIN, solicitudes } from './_moderacion.js'
 
 export default {

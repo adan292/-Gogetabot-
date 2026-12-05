@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { sock } from '../../src/contexto.js'
 import { OWNER } from './_control.js'
 

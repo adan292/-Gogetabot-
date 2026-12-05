@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { inspect } from 'node:util'
 import { bot, sock } from '../../src/contexto.js'
 import { OWNER, salida } from './_avanzado.js'

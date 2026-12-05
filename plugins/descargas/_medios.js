@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { createWriteStream } from 'node:fs'
 import { mkdir, readdir, readFile, rm, stat } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
@@ -6,6 +7,7 @@ import { join } from 'node:path'
 import { Readable, Transform } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { sock, cfg } from '../../src/contexto.js'
+import { ffmpeg } from '../multimedia/_multimedia.js'
 
 const MB = 1024 * 1024
 
@@ -141,8 +143,42 @@ export const enviarVideo = (m, url, caption, headers) =>
 export const enviarImagen = (m, url, caption, headers) =>
   conTmp(url, (media) => sock.sendImage(m.chat, media, { caption, quoted: m.event }), { headers, ext: extensionDe(url, null, 'jpg'), maxMB: 25 })
 
-export const enviarAudio = (m, url, opciones = {}) =>
-  conTmp(url, (media) => sock.sendAudio(m.chat, media, { mimetype: 'audio/mpeg', quoted: m.event, ...opciones }), { ext: extensionDe(url, opciones.fileName, 'mp3') })
+const mimetypeDeAudio = (datos) => {
+  if (!datos || datos.length < 12) return null
+  if (datos.subarray(0, 4).toString('hex') === '1a45dfa3') return 'audio/webm; codecs=opus'
+  if (datos.subarray(4, 8).toString('latin1') === 'ftyp') return 'audio/mp4'
+  if (datos.subarray(0, 4).toString('latin1') === 'OggS') return 'audio/ogg; codecs=opus'
+  if (datos.subarray(0, 3).toString('latin1') === 'ID3' || (datos[0] === 0xff && (datos[1] & 0xe0) === 0xe0)) return 'audio/mpeg'
+  return null
+}
+
+export const enviarAudio = async (m, url, opciones = {}) => {
+  const archivo = await descargarTmp(url, { ext: extensionDe(url, opciones.fileName, 'mp3') })
+  const convertida = join(CARPETA, `${randomUUID()}.mp3`)
+  try {
+    const datos = await readFile(archivo)
+    const original = mimetypeDeAudio(datos) || opciones.mimetype || 'audio/mpeg'
+    let ruta = archivo
+    let mimetype = original
+    if (original !== 'audio/mpeg') {
+      try {
+        await ffmpeg(['-i', archivo, '-vn', '-ac', '2', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '128k', convertida])
+        ruta = convertida
+        mimetype = 'audio/mpeg'
+      } catch (error) {
+        if (original.startsWith('audio/webm')) throw new Error('El audio llegó en un formato que WhatsApp no reproduce y no pude convertirlo.')
+      }
+    }
+    try {
+      return await sock.sendAudio(m.chat, { path: ruta }, { quoted: m.event, ...opciones, mimetype })
+    } catch {
+      const finales = await readFile(ruta)
+      return await sock.sendAudio(m.chat, finales, { quoted: m.event, ...opciones, mimetype })
+    }
+  } finally {
+    await borrar(archivo, convertida)
+  }
+}
 
 export const enviarDocumento = (m, url, { fileName, mimetype = mimeDe(fileName), caption, headers } = {}) =>
   conTmp(url, (media) => sock.sendDocument(m.chat, media, { fileName, mimetype, caption, quoted: m.event }), { headers, ext: extensionDe(url, fileName, 'bin'), maxMB: limiteMB() })

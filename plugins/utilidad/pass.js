@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { randomInt } from 'node:crypto'
 import { negrita, fuenteTitulo } from '../../src/ui.js'
 import { CAT } from './_extras.js'

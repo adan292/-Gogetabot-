@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { cfg } from '../../src/contexto.js'
 import { PLATAFORMAS, ficha, segundos } from './_ficha.js'
 import { enviarAudio, enviarImagen, enviarVideo } from './_medios.js'

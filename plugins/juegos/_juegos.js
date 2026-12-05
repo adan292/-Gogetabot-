@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { arroba, negrita, chica, fuenteTitulo } from '../../src/ui.js'
 import { dinero, saldo, sumar } from '../../src/economia.js'
 import { azar, normalizar, mismo, identidad } from '../../src/util.js'

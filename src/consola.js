@@ -1,12 +1,13 @@
+// Zyrix Bot © Axelix09
 import fs from 'node:fs'
 
 const ARTE = [
-  '███████╗██╗   ██╗██████╗ ██╗  ██╗██╗  ██╗',
-  '╚══███╔╝╚██╗ ██╔╝██╔══██╗╚██╗██╔╝╚██╗██╔╝',
-  '  ███╔╝  ╚████╔╝ ██████╔╝ ╚███╔╝  ╚███╔╝',
-  ' ███╔╝    ╚██╔╝  ██╔══██╗ ██╔██╗  ██╔██╗',
-  '███████╗   ██║   ██║  ██║██╔╝ ██╗██╔╝ ██╗',
-  '╚═════╝    ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝'
+  '███████╗██╗   ██╗██████╗ ██╗██╗  ██╗',
+  '╚══███╔╝╚██╗ ██╔╝██╔══██╗██║╚██╗██╔╝',
+  '  ███╔╝  ╚████╔╝ ██████╔╝██║ ╚███╔╝ ',
+  ' ███╔╝    ╚██╔╝  ██╔══██╗██║ ██╔██╗ ',
+  '███████╗   ██║   ██║  ██║██║██╔╝ ██╗',
+  '╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝╚═╝  ╚═╝'
 ]
 
 const PALETA = [
@@ -87,10 +88,19 @@ export const banner = ({ nombre, prefijos, duenos, mongo }) => {
   ].join('\n'))
 }
 
-export const ok = (texto) => console.log(`${c(92, '  ✔')} ${c(97, texto)}`)
+export const ok = (texto) => console.log(`${c(92, '  ✔')} ${c(92, texto)}`)
 
 export const aviso = (texto) => console.log(`${c(93, '  ⚠')} ${c(93, texto)}`)
 
-export const error = (texto) => console.log(`${c(91, '  ✖')} ${c(97, texto)}`)
+export const error = (texto) => console.log(`${c(91, '  ✖')} ${c(91, texto)}`)
 
-export const info = (texto) => console.log(`${c(96, '  ℹ')} ${c(97, texto)}`)
+export const info = (texto) => console.log(`${c(96, '  ℹ')} ${c(96, texto)}`)
+
+export const cmd = ({ comando, usuario, grupo }) =>
+  console.log([
+    c(90, '  ›'),
+    c(96, comando),
+    c(90, '·'),
+    c(97, usuario),
+    grupo ? `${c(90, '·')} ${c(93, grupo)}` : ''
+  ].filter(Boolean).join(' '))

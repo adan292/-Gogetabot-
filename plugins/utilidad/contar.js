@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { tarjeta } from '../../src/ui.js'
 import { CAT } from './_codigos.js'
 

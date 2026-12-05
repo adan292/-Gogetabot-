@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { dinero, ranking } from '../../src/economia.js'
 import { arroba } from '../../src/ui.js'
 import { CAT, titulo, pista } from './_economia.js'

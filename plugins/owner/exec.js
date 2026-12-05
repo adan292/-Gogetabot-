@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { exec as ejecutarShell } from 'node:child_process'
 import { promisify } from 'node:util'
 import { OWNER, LIMITE_SALIDA, salida } from './_avanzado.js'

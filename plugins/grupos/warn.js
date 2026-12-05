@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { SOLO_ADMIN, destino, sancionar } from './_moderacion.js'
 
 const motivoDe = (m) => {

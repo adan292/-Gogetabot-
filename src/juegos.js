@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import config from './config.js'
 import { rutaDatabase } from './rutas.js'
 import { crearStore } from './store.js'

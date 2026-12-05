@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { fichas } from '../../src/economia.js'
 import { duracion } from '../../src/ui.js'
 import { CAT, DIA, HORA, yo, libro, titulo } from './_economia.js'

@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { negrita } from '../../src/ui.js'
 
 const FUNCIONES = { sqrt: Math.sqrt, raiz: Math.sqrt, abs: Math.abs, round: Math.round, floor: Math.floor, ceil: Math.ceil, sin: Math.sin, cos: Math.cos, tan: Math.tan, log: Math.log10, ln: Math.log, exp: Math.exp }

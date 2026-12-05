@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { objetivo } from '../../src/util.js'
 
 export const ADMIN = { soloGrupo: true, soloAdmin: true, botAdmin: true, categoria: 'grupos' }

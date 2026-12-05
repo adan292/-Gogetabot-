@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import path from 'node:path'
 import { sock } from '../../src/contexto.js'
 import { ejecutar, ffmpeg, mimetype, esVideo, esAudio, conArchivo, adjunto } from './_multimedia.js'

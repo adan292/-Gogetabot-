@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { negrita, recortar, duracion, chica, fuenteTitulo } from '../../src/ui.js'
 import { propios } from './_herramientas.js'
 

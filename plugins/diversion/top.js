@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { azar, mezclar, humanos } from '../../src/util.js'
 import { arroba, negrita, chica, fuenteTitulo } from '../../src/ui.js'
 import { bot } from '../../src/contexto.js'

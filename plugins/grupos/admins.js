@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { arroba, negrita, fuenteTitulo } from '../../src/ui.js'
 import { SOLO_GRUPO } from './_info.js'
 

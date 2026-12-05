@@ -1,7 +1,8 @@
+// Zyrix Bot © Axelix09
 import { start, promptPhone } from '@axel-dev09/zyrix'
 import { createBot, vocabularioEs } from '@axel-dev09/zyrix/kit'
 import config from './src/config.js'
-import { banner, ok, aviso, error, info } from './src/consola.js'
+import { banner, ok, aviso, error, info, cmd } from './src/consola.js'
 import { instalar as instalarInteractivo } from './src/interactivo.js'
 import { guardarTodo } from './src/store.js'
 import { mongoActivo, mongoCerrar } from './src/mongo.js'
@@ -13,6 +14,8 @@ process.on('uncaughtException', (e) => error(e?.message || String(e)))
 process.on('exit', guardarTodo)
 
 info('Iniciando Zyrix Bot...')
+
+if (!mongoActivo()) aviso('MongoDB no está configurado: los datos se guardan en JSON local')
 
 await start({
   session: './session',
@@ -55,7 +58,32 @@ await start({
     instalarInteractivo(bot)
     instalarControl(bot)
 
-    bot.on('command', ({ m }) => m.react('✅').catch(() => {}))
+    const nombresGrupos = new Map()
+    const nombreGrupo = async (chat) => {
+      const cacheado = nombresGrupos.get(chat)
+      if (cacheado !== undefined) return cacheado
+      let nombre = null
+      try {
+        nombre = (await sock.groupMetadata(chat))?.subject || null
+      } catch {}
+      if (nombre) nombresGrupos.set(chat, nombre)
+      return nombre
+    }
+
+    bot.on('command', ({ m, command }) => {
+      m.react('✅').catch(() => {})
+      const nombre = command?.names?.[0] || m.command || '?'
+      const usuario = m.pushName || m.number || m.sender
+      if (m.isGroup) {
+        nombreGrupo(m.chat).then((grupo) => cmd({
+          comando: `${m.prefix}${nombre}`,
+          usuario,
+          grupo: grupo || m.chat
+        })).catch(() => {})
+      } else {
+        cmd({ comando: `${m.prefix}${nombre}`, usuario })
+      }
+    })
     bot.on('command.error', ({ m, command, error: e }) => {
       error(`[${command?.names?.[0] ?? '?'}] ${e?.message || e}`)
       m?.react?.('❌').catch(() => {})

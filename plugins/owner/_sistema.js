@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { usuario, identidad } from '../../src/util.js'
 import { bot, sock, cfg } from '../../src/contexto.js'
 

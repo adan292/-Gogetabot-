@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { dormir } from '../../src/util.js'
 import { negrita } from '../../src/ui.js'
 import { sock } from '../../src/contexto.js'

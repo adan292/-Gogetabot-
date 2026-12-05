@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { content } from '@axel-dev09/zyrix'
 import { conLetras } from './ui.js'
 

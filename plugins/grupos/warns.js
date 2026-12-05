@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { grupo } from '../../src/settings.js'
 import { arroba, tarjeta, negrita } from '../../src/ui.js'
 import { objetivo, miembro } from '../../src/util.js'

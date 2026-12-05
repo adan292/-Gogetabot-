@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { texto } from './_herramientas.js'
 
 const TABLA = { a: '4', e: '3', i: '1', o: '0', s: '5', t: '7' }

@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { normalizar } from '../../src/util.js'
 import { detalleComando } from './_pantallas.js'
 

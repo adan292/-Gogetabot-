@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { OWNER } from './_control.js'
 
 export default {

@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { createHash } from 'node:crypto'
 import { negrita, mono } from '../../src/ui.js'
 import { CAT } from './_codigos.js'

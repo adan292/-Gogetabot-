@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { negrita, recortar, chica, fuenteTitulo } from '../../src/ui.js'
 import { sock, cfg } from '../../src/contexto.js'
 import { CAT, noop } from './_extras.js'

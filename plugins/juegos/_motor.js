@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { sock } from '../../src/contexto.js'
 import { identidad, normalizar, dormir } from '../../src/util.js'
 import { arroba, negrita, chica } from '../../src/ui.js'

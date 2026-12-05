@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { grupo } from '../../src/settings.js'
 import { tarjeta, chica } from '../../src/ui.js'
 import { cfg } from '../../src/contexto.js'

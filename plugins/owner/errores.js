@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { errores } from '../../src/control.js'
 import { tarjeta, duracion, cursiva } from '../../src/ui.js'
 import { OWNER } from './_sistema.js'

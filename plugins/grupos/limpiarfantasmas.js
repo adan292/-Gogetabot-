@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { actividad } from '../../src/actividad.js'
 import { negrita } from '../../src/ui.js'
 import { esBot, dormir } from '../../src/util.js'

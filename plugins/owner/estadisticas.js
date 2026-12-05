@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import os from 'node:os'
 import { ajustes } from '../../src/global.js'
 import { fichas } from '../../src/economia.js'

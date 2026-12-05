@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { jugar } from '../juegos/_motor.js'
 import { mascara } from '../juegos/_juegos.js'
 import { datos } from './_extras.js'

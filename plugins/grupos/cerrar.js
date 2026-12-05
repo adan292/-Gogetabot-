@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { tiempo } from '../../src/util.js'
 import { cambiar } from '../../src/settings.js'
 import { duracion } from '../../src/ui.js'

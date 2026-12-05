@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { SOLO_ADMIN } from './_moderacion.js'
 
 export default {

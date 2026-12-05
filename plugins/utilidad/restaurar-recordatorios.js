@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { rec, temporizadores, programar } from './_herramientas.js'
 
 export default {

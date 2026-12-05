@@ -1,18 +1,18 @@
 {
-  "name": "Gogeta-bot",
+  "name": "zyrix-bot",
   "version": "4.5.0",
   "description": "Bot de WhatsApp moderno hecho con Zyrix",
   "type": "module",
   "main": "index.js",
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=18.17"
   },
   "scripts": {
     "start": "node index.js",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "@axel-dev09/zyrix": "latest",
+    "@axel-dev09/zyrix": "github:Axelix09/zyrix",
     "axios": "^1.7.7",
     "cheerio": "^1.0.0",
     "mongodb": "^6.9.0",

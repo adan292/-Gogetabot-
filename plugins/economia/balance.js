@@ -1,3 +1,4 @@
+// Zyrix Bot © Axelix09
 import { saldo, banco, bancoHasta, ficha } from '../../src/economia.js'
 import { arroba, negrita, duracion, chica } from '../../src/ui.js'
 import { identidad, objetivo } from '../../src/util.js'
