@@ -1,5 +1,5 @@
 // Zyrix Bot © Axelix09
-const duenos = []
+const duenos = [+639559603767]
 
 const numero = ''
 const canal = ''
