@@ -5,7 +5,7 @@ const numero = ''
 const canal = ''
 
 export default {
-  nombre: 'Zyrix Bot',
+  nombre: '🐉🔵Gogeta-Bot🔵🐉',
   canal,
   numero,
   duenos,
