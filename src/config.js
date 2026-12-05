@@ -1,6 +1,6 @@
 const duenos = ['+639559603767']
 
-const numero = ''
+const numero = '+639559603767'
 const canal = 'https://whatsapp.com/channel/0029Vb7OVMwJf05bKntqZx1G'
 
 export default {
