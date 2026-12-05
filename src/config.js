@@ -1,4 +1,4 @@
-const duenos = ["+639559603767"]
+const duenos = ['+639559603767']
 
 const numero = ''
 const canal = ''
