@@ -5,14 +5,14 @@
   "type": "module",
   "main": "index.js",
   "engines": {
-    "node": ">=18.17"
+    "node": ">=20.19.0"
   },
   "scripts": {
     "start": "node index.js",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "@axel-dev09/zyrix": "git+https://github.com/Axelix09/zyrix.git",
+    "@axel-dev09/zyrix": "latest",
     "axios": "^1.7.7",
     "cheerio": "^1.0.0",
     "mongodb": "^6.9.0",
