@@ -1,5 +1,6 @@
 // Zyrix Bot © Axelix09
 import axios from 'axios';
+import { lux } from './_lux.js';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
@@ -72,18 +73,10 @@ async function buscarPines(query, pageSize, scope = 'pins') {
 }
 
 export async function pinsearch(query, limit = 50) {
-  const results = await buscarPines(query, Math.max(limit, 25));
-  const items = [];
-  const seen = new Set();
-  for (const pin of results) {
-    if (items.length >= limit) break;
-    if (!pin?.id || seen.has(pin.id)) continue;
-    const image = pin.images?.orig?.url || pin.images?.['736x']?.url || pin.images?.['564x']?.url;
-    if (!image) continue;
-    seen.add(pin.id);
-    items.push({ id: pin.id, pinId: pin.id, image, url: `https://www.pinterest.com/pin/${pin.id}/` });
-  }
-  if (!items.length) throw new Error('Sin resultados en Pinterest.');
+  if (!query || typeof query !== 'string' || !query.trim()) throw new Error('Debes indicar una búsqueda.');
+  const count = Math.min(Math.max(Number(limit) || 50, 1), 50);
+  const items = await lux('/api/search/pinterest', { query: query.trim(), limit: count });
+  if (!Array.isArray(items) || !items.length) throw new Error('Sin resultados en Pinterest.');
   return items;
 }
 

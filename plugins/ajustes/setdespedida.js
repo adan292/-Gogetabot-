@@ -8,7 +8,7 @@ export default {
   descripcion: 'texto de despedida',
   uso: 'setdespedida Chau {usuario}',
   ejecutar: (m) => {
-    if (!m.argText) return m.reply('Uso: setdespedida Chau {usuario}\n_Usá "setdespedida reset" para volver al texto por defecto._')
+    if (!m.argText) return m.reply('Uso: setdespedida Chau {usuario}\n> Usá "setdespedida reset" para volver al texto por defecto.')
     cambiar(m.chat, 'textoDespedida', m.argText === 'reset' ? undefined : m.argText)
     return m.reply('✅ Texto de despedida actualizado.')
   }

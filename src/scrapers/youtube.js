@@ -2,6 +2,7 @@
 
 import fetch from 'node-fetch';
 import ytSearch from 'yt-search';
+import { lux } from './_lux.js';
 
 const SNAPYT_BASE = process.env.SNAPYT_BASE || 'https://www.snapyt.app';
 const SNAPYT_TIMEOUT_MS = Number(process.env.YT_TIMEOUT_MS) || 20000;
@@ -560,9 +561,34 @@ export async function snapyt(query) {
   return promise;
 }
 
+async function luxYt(query, requestedType) {
+  const d = await lux('/api/youtube', { query: String(query || '').trim(), type: requestedType });
+  if (!d?.selected?.url) throw new Error('LuxInfinity no devolvió enlace de descarga.');
+  return {
+    status: 'ready',
+    provider: d.provider || 'LuxInfinity',
+    source: 'lux',
+    title: d.media?.title,
+    author: d.media?.author,
+    duration: d.media?.duration,
+    thumbnail: d.media?.thumbnail,
+    type: requestedType,
+    quality: d.selected?.quality || d.media?.quality,
+    label: d.selected?.label,
+    filename: d.media?.filename,
+    url: d.selected?.url,
+    downloadUrl: d.selected?.url,
+    formats: Array.isArray(d.qualities) ? d.qualities : []
+  };
+}
+
 export async function ytDownload(query, type = 'video') {
-  const result = await snapyt(query);
   const requestedType = type === 'audio' ? 'audio' : 'video';
+  try {
+    return await luxYt(query, requestedType);
+  } catch {}
+
+  const result = await snapyt(query);
   const selected = result.formats.find((format) => format.type === requestedType);
 
   if (!selected) {

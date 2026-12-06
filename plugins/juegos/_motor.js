@@ -4,7 +4,7 @@ import { identidad, normalizar, dormir } from '../../src/util.js'
 import { arroba, negrita, chica } from '../../src/ui.js'
 import { dinero } from '../../src/economia.js'
 import { limites, premiar } from '../../src/juegos.js'
-import { cabecera, estrellas, seg, elegir, limpiar, variantes, casi, notaTope, mensajeCierre } from './_juegos.js'
+import { cabecera, estrellas, seg, elegir, limpiar, variantes, casi, notaTope, mensajeCierre, mensajeCierreMes } from './_juegos.js'
 
 const NIVELES = { facil: 1, medio: 2, dificil: 3 }
 const NOMBRE_NIVEL = { 1: 'fácil', 2: 'medio', 3: 'difícil' }
@@ -40,6 +40,8 @@ export const analizar = (args = []) => {
 export const anunciarCierre = async (chat, res) => {
   const c = mensajeCierre(res?.cierre)
   if (c) await sock.sendText(chat, c.texto, { mentions: c.mentions })
+  const cm = mensajeCierreMes(res?.cierreMes)
+  if (cm) await sock.sendText(chat, cm.texto, { mentions: cm.mentions })
 }
 
 const plural = (n, uno, varios) => (n === 1 ? uno : varios)
@@ -112,7 +114,7 @@ const ronda = async (m, spec, arg, pool, i, total) => {
   const bonoRacha = Math.min(0.5, 0.1 * (n - 1))
   const conPistas = Math.round(base * MULT_PISTA[Math.min(reveladas, 3)] * (1 + bonoRacha))
   const bonoVel = gastado < 5000 ? Math.round(base * 0.25) : gastado < 10000 ? Math.round(base * 0.12) : 0
-  const res = premiar(m.chat, quien, spec.id, conPistas + bonoVel, { puntos: 1 })
+  const res = premiar(m.chat, quien, spec.id, conPistas + bonoVel, { puntos: 1, mult: dif })
 
   const etiquetas = []
   if (bonoVel) etiquetas.push(`⚡ +${bonoVel} por rapidez`)

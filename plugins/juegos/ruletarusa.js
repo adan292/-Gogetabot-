@@ -1,7 +1,9 @@
 // Zyrix Bot © Axelix09
 import { sumar, cobrar, saldo, dinero } from '../../src/economia.js'
 import { identidad, entero, mezclar, dormir, cantidad } from '../../src/util.js'
-import { arroba, negrita, cursiva } from '../../src/ui.js'
+
+const COSTO_CHALECO = 200
+import { arroba, negrita, cursiva, chica } from '../../src/ui.js'
 import { sock, cfg } from '../../src/contexto.js'
 import { cabecera } from './_juegos.js'
 
@@ -32,19 +34,30 @@ export default {
 
     activos.add(m.chat)
     const jugadores = new Map()
+    const chalecos = new Set()
     let liquidado = false
     try {
       if (!cobrar(yo, entrada)) return m.reply(`No te alcanza. Tenés ${dinero(saldo(yo))}.`)
       jugadores.set(yo, m.sender)
-      await m.say(`${cabecera('🔫', 'Ruleta rusa', `entrada ${dinero(entrada)}`, `${CAMARAS} cámaras`)}\n> Escribí *yo* para sumarte (máx. ${MAX_JUGADORES} · ${Math.round((cfg.lobbyMs ?? 20000) / 1000)} s)\n> Una sola bala: quien la recibe paga, los demás se reparten el pozo.\n\n🪑 Mesa ▸ ${arroba(m.sender)}`, { mentions: [m.sender] })
+      await m.say(`${cabecera('🔫', 'Ruleta rusa', `entrada ${dinero(entrada)}`, `${CAMARAS} cámaras`)}\n> Escribí *yo* para sumarte (máx. ${MAX_JUGADORES} · ${Math.round((cfg.lobbyMs ?? 20000) / 1000)} s)\n> Una sola bala: quien la recibe paga, los demás se reparten el pozo.\n> Escribí *chaleco* para comprar uno (${dinero(COSTO_CHALECO)}): absorbe la bala.\n\n🪑 Mesa ▸ ${arroba(m.sender)}`, { mentions: [m.sender] })
 
       const limite = Date.now() + (cfg.lobbyMs ?? 20000)
       while (jugadores.size < MAX_JUGADORES) {
         const falta = limite - Date.now()
         if (falta <= 0) break
-        const r = await sock.waitForMessage((x) => x.chat === m.chat && !x.fromMe && /^yo$/i.test((x.text || '').trim()), falta)
+        const r = await sock.waitForMessage((x) => x.chat === m.chat && !x.fromMe && /^(yo|chaleco)$/i.test((x.text || '').trim()), falta)
         if (!r) break
         const id = identidad(sock, r.sender)
+        if (/^chaleco$/i.test((r.text || '').trim())) {
+          if (!jugadores.has(id) || chalecos.has(id)) continue
+          if (!cobrar(id, COSTO_CHALECO)) {
+            await m.say(`${arroba(r.sender)} no tiene ${dinero(COSTO_CHALECO)} para el chaleco.`, { mentions: [r.sender] })
+            continue
+          }
+          chalecos.add(id)
+          await m.say(`🦺 ${arroba(r.sender)} compró un chaleco antibalas.`, { mentions: [r.sender] })
+          continue
+        }
         if (jugadores.has(id)) continue
         if (!cobrar(id, entrada)) {
           await m.say(`${arroba(r.sender)} no tiene ${dinero(entrada)} para entrar.`, { mentions: [r.sender] })
@@ -62,10 +75,15 @@ export default {
       await m.say(`${cabecera('🔫', 'Ruleta rusa', `pozo ${dinero(pozo)}`)}\n${cursiva(`Orden de tiro: ${orden.map(([, jid]) => arroba(jid)).join(' → ')}`)}`, { mentions: orden.map(([, jid]) => jid) })
 
       let perdedor
-      for (let tiro = 1; ; tiro++) {
+      for (let tiro = 1; tiro <= CAMARAS; tiro++) {
         const [id, jid] = orden[(tiro - 1) % orden.length]
         await dormir(pausa)
         if (tiro === bala) {
+          if (chalecos.has(id)) {
+            chalecos.delete(id)
+            await m.say(`${tambor(tiro, true)}\n💥 ${arroba(jid)} aprieta el gatillo... ${negrita('¡BANG!')} 🦺 ${chica('el chaleco lo salvó!')}`, { mentions: [jid] })
+            continue
+          }
           perdedor = { id, jid }
           await m.say(`${tambor(tiro, true)}\n💥 ${arroba(jid)} aprieta el gatillo... ${negrita('¡BANG!')} 💀`, { mentions: [jid] })
           break

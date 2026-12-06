@@ -1,35 +1,24 @@
 // Zyrix Bot © Axelix09
-import axios from 'axios';
+import { lux } from './_lux.js'
 
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
-const DEEZER_API = 'https://api.deezer.com';
-
+const aSegundos = (valor) => {
+  if (Number.isFinite(Number(valor))) return Number(valor)
+  return String(valor || '').split(':').reduce((total, parte) => total * 60 + (Number(parte) || 0), 0)
+}
 
 export async function deezerSearch(query, limit = 10) {
-  if (!query || typeof query !== 'string' || !query.trim()) {
-    throw new Error('Se requiere una búsqueda válida.');
-  }
-  
-  const count = Math.min(Math.max(Number(limit) || 10, 1), 50);
-  
-  const { data } = await axios.get(`${DEEZER_API}/search`, {
-    params: { q: query.trim(), limit: count },
-    headers: { 'User-Agent': UA, Accept: 'application/json' },
-    timeout: 12000,
-  });
-  
-  if (!Array.isArray(data?.data)) {
-    throw new Error('La API de Deezer no devolvió resultados.');
-  }
-  
-  return data.data.slice(0, count).map(t => ({
+  if (!query || typeof query !== 'string' || !query.trim()) throw new Error('Se requiere una búsqueda válida.')
+  const count = Math.min(Math.max(Number(limit) || 10, 1), 50)
+  const tracks = await lux('/api/search/deezer', { query: query.trim(), type: 'track', limit: count })
+  if (!Array.isArray(tracks) || !tracks.length) throw new Error('La API de Deezer no devolvió resultados.')
+  return tracks.slice(0, count).map((t) => ({
     id: t.id,
     title: t.title,
-    duration: t.duration,
+    duration: aSegundos(t.duration),
     preview: t.preview,
-    explicit: Boolean(t.explicit_lyrics),
+    explicit: false,
     link: t.link,
-    artist: { id: t.artist?.id, name: t.artist?.name, picture: t.artist?.picture_medium },
-    album: { id: t.album?.id, title: t.album?.title, cover: t.album?.cover_medium, cover_xl: t.album?.cover_xl },
-  }));
+    artist: { id: t.artistId, name: t.artist, picture: '' },
+    album: { id: t.albumId, title: t.album, cover: t.cover, cover_xl: t.coverHd }
+  }))
 }

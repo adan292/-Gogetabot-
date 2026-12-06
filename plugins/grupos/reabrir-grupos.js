@@ -8,6 +8,7 @@ let barrido
 
 export default {
   preparar: () => {
+    if (!sock.zyrixPrincipal) return
     barrido = setInterval(async () => {
       const ahora = Date.now()
       for (const [jid, a] of todos()) {

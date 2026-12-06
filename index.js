@@ -1,4 +1,6 @@
 // Zyrix Bot © Axelix09
+import fs from 'node:fs'
+import path from 'node:path'
 import { start, promptPhone } from '@axel-dev09/zyrix'
 import { createBot, vocabularioEs } from '@axel-dev09/zyrix/kit'
 import config from './src/config.js'
@@ -7,7 +9,10 @@ import { instalar as instalarInteractivo } from './src/interactivo.js'
 import { guardarTodo } from './src/store.js'
 import { mongoActivo, mongoCerrar } from './src/mongo.js'
 import { instalar as instalarControl } from './src/control.js'
-import { enlazar } from './src/contexto.js'
+import { enlazar, conContexto } from './src/contexto.js'
+import { debeIgnorar } from './src/subbot-policy.js'
+import { definirSocketPrincipal } from './src/subbot-registry.js'
+import { arranqueAutomatico } from './src/subbots.js'
 
 process.on('unhandledRejection', (e) => error(e?.message || String(e)))
 process.on('uncaughtException', (e) => error(e?.message || String(e)))
@@ -17,8 +22,20 @@ info('Iniciando Zyrix Bot...')
 
 if (!mongoActivo()) aviso('MongoDB no está configurado: los datos se guardan en JSON local')
 
+const sesionNueva = path.resolve('sesiones', 'main')
+if (fs.existsSync(path.resolve('session')) && !fs.existsSync(path.join(sesionNueva, 'state.json'))) {
+  fs.mkdirSync(path.dirname(sesionNueva), { recursive: true })
+  try {
+    fs.renameSync(path.resolve('session'), sesionNueva)
+  } catch {
+    fs.cpSync(path.resolve('session'), sesionNueva, { recursive: true })
+    fs.rmSync(path.resolve('session'), { recursive: true, force: true })
+  }
+  aviso('Sesión principal migrada a sesiones/main')
+}
+
 await start({
-  session: './session',
+  session: './sesiones/main',
   phoneNumber: config.numero || (() => promptPhone('Número (con código de país, sin +): ')),
   browser: ['Ubuntu', 'Chrome', '22.04.4'],
   autoReset: true,
@@ -54,6 +71,16 @@ await start({
       return next()
     })
     enlazar(bot)
+    definirSocketPrincipal(sock)
+
+    const originalHandler = bot.handler
+    const handlerConContexto = (m) => conContexto(bot, sock, async () => {
+      if (await debeIgnorar(sock, m.chat)) return
+      await originalHandler(m)
+    })
+    sock.off('message', originalHandler)
+    sock.on('message', handlerConContexto)
+    bot.handler = handlerConContexto
 
     instalarInteractivo(bot)
     instalarControl(bot)
@@ -115,6 +142,7 @@ await start({
         mongo: mongoActivo()
       })
       ok('Conectado a WhatsApp')
+      arranqueAutomatico().catch((e) => error(`[subbots] arranque automático falló: ${e?.message || e}`))
     },
     status: ({ state, reason, name, restart }) => {
       if (state !== 'reconnecting') return

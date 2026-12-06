@@ -75,6 +75,10 @@ export const esBot = (sock, jid) => {
 
 export const humanos = (sock, meta) => meta.participants.filter((p) => !esBot(sock, p.id))
 
+export const FOTO_DEFECTO = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png'
+
+export const fotoPerfil = async (sock, jid) => (await sock.profilePictureUrl(jid, 'image').catch(() => null)) || FOTO_DEFECTO
+
 export const tiempo = (texto) => {
   const f = /^(\d+)(s|m|h|d)$/i.exec(String(texto || '').trim())
   return f ? Number(f[1]) * { s: 1000, m: 60000, h: 3600000, d: 86400000 }[f[2].toLowerCase()] : 0

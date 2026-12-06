@@ -101,6 +101,14 @@ export const notaTope = (res, juego) => {
     : `> 🧢 ${chica('Ya cobraste el tope diario de')} ${juego}${chica('. Igual sumás puntos al ranking')}`
 }
 
+export const mensajeCierreMes = (cierre) => {
+  if (!cierre) return null
+  const medallas = ['\ud83e\udd47', '\ud83e\udd48', '\ud83e\udd49']
+  const jids = cierre.filas.map((f) => `${f.id}@s.whatsapp.net`)
+  const filas = cierre.filas.map((f, i) => `${medallas[i] || `${i + 1}.`} ${arroba(jids[i])}  ${chica(`${f.puntos} pts`)}  \u25b2 ${dinero(f.premio)}`)
+  return { texto: `\ud83c\udfc6 ${negrita(fuenteTitulo('Cierre de temporada'))}\n${chica(`Mes de ${cierre.mes}`)}\n\n${filas.join('\n')}`, mentions: jids }
+}
+
 export const mensajeCierre = (cierre) => {
   if (!cierre) return null
   const medallas = ['🥇', '🥈', '🥉']

@@ -1,7 +1,7 @@
 // Zyrix Bot © Axelix09
 import { grupo } from '../../src/settings.js'
 import { arroba } from '../../src/ui.js'
-import { esBot, usuario } from '../../src/util.js'
+import { esBot, usuario, fotoPerfil } from '../../src/util.js'
 import { sock, cfg } from '../../src/contexto.js'
 
 const esBloqueadoAlEntrar = (a, p) => {
@@ -18,8 +18,10 @@ const esBloqueadoAlEntrar = (a, p) => {
 }
 
 const alCambiar = async ({ id, action, participants, participantsInfo }) => {
+  if (!['add', 'remove', 'leave'].includes(action)) return
   const a = grupo(id)
-  if (!a.bienvenida || !['add', 'remove', 'leave'].includes(action)) return
+  const activa = action === 'add' ? a.bienvenida : a.despedida ?? a.bienvenida
+  if (!activa) return
   let elegibles = (participants || []).filter((jid) => !esBot(sock, jid))
   if (action === 'add' && participantsInfo?.length) {
     const bloqueados = new Set(participantsInfo.filter((p) => esBloqueadoAlEntrar(a, p)).map((p) => p.id))
@@ -32,7 +34,10 @@ const alCambiar = async ({ id, action, participants, participantsInfo }) => {
     .replaceAll('{usuario}', elegibles.map(arroba).join(', '))
     .replaceAll('{grupo}', meta?.subject || 'el grupo')
     .replaceAll('{total}', String(meta?.participants?.length ?? '?'))
-  await sock.sendText(id, texto, { mentions: elegibles }).catch(() => {})
+  const foto = await fotoPerfil(sock, elegibles[0])
+  await sock.sendImage(id, { url: foto }, { caption: texto, mentions: elegibles }).catch(async () => {
+    await sock.sendText(id, texto, { mentions: elegibles }).catch(() => {})
+  })
 }
 
 export default {

@@ -1,13 +1,13 @@
 // Zyrix Bot © Axelix09
 import { tarjeta } from '../../src/ui.js'
-import { objetivo, identidad } from '../../src/util.js'
+import { objetivo, identidad, fotoPerfil, FOTO_DEFECTO } from '../../src/util.js'
 import { total, dinero } from '../../src/economia.js'
 import { grupo } from '../../src/settings.js'
 import { bot } from '../../src/contexto.js'
 
 export default {
   nombres: ['perfil'],
-  descripcion: 'datos de un usuario',
+  descripcion: 'datos y foto de un usuario',
   uso: 'perfil [@user]',
   categoria: 'utilidad',
   ejecutar: async (m) => {
@@ -23,9 +23,14 @@ export default {
       const warns = grupo(m.chat).warns?.[claveWarn]
       if (warns) lineas.push(`⚠️ Advertencias: ${warns}/${grupo(m.chat).maxWarns || bot.config.advertenciasMax}`)
     }
+    const bio = await bot.sock.fetchStatus(quien).catch(() => null)
+    if (bio?.status) lineas.push(`📜 Bio: ${String(bio.status).slice(0, 80)}`)
     const plata = total(id)
     if (plata) lineas.push(`💰 Monedas: ${dinero(plata)}`)
     if (bot.config.duenos.includes(num)) lineas.push('👑 Dueño del bot')
-    await m.reply(tarjeta('Perfil', lineas))
+    const url = await fotoPerfil(bot.sock, quien)
+    const texto = tarjeta('Perfil', lineas)
+    const caption = url === FOTO_DEFECTO ? `${texto}\n\n> sin foto de perfil, va la clásica` : texto
+    await bot.sock.sendImage(m.chat, { url }, { caption, quoted: m.event }).catch(() => m.reply(texto))
   }
 }

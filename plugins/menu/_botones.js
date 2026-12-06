@@ -8,18 +8,21 @@ export const botonUrl = (texto, url) => ({ name: 'cta_url', params: { display_te
 
 export const botonLista = (texto, secciones) => ({ name: 'single_select', params: { title: texto, sections: secciones } })
 
+export const filaCategoria = (c, p) => ({
+  id: `${p}menu ${c.clave}`,
+  title: `${c.emoji} ${c.titulo}`,
+  description: `${chica(plural(c.comandos.length, 'comando'))} · ${c.resumen}`
+})
+
 export const seccionesCategorias = (categorias, p) => [
   {
     title: fuenteTitulo('Categorías'),
-    rows: categorias.slice(0, 10).map((c) => ({
-      id: `${p}menu ${c.clave}`,
-      title: `${c.emoji} ${c.titulo}`,
-      description: `${chica(plural(c.comandos.length, 'comando'))} · ${c.resumen}`
-    }))
+    rows: categorias.slice(0, 10).map((c) => filaCategoria(c, p))
   },
   {
     title: fuenteTitulo('Más'),
     rows: [
+      ...categorias.slice(10).map((c) => filaCategoria(c, p)),
       { id: `${p}menu completo`, title: `📚 ${fuenteTitulo('Directorio')}`, description: chica('todas las categorías') }
     ]
   }

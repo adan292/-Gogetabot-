@@ -14,6 +14,7 @@ export const CATEGORIAS = {
   grupos: { emoji: '👥', titulo: 'Grupos', resumen: 'herramientas para tu grupo' },
   moderacion: { emoji: '🛡️', titulo: 'Moderación', resumen: 'orden y convivencia' },
   ajustes: { emoji: '⚙️', titulo: 'Ajustes', resumen: 'configuración del grupo' },
+  subbots: { emoji: '🛰️', titulo: 'Sub-Bots', resumen: 'bots secundarios del principal' },
   owner: { emoji: '👑', titulo: 'Dueño', resumen: 'acciones del propietario' }
 }
 
