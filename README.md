@@ -44,6 +44,8 @@ Creado para hacer tus grupos más divertidos, seguros y activos, con comandos r�
 
 📦 Instalación
 
+```bash
+
 1. Clona el repositorio
 
 git clone https://github.com/adánzx7/Gogeta-Bot.git
