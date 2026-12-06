@@ -25,7 +25,7 @@ export const cabeza = (cat) => `${cat.emoji} ${negrita(cat.titulo)}\n${cursiva(c
 
 export const principal = ({ usuario, nombre, comandos, prefijos, activo, dueno }) =>
   [
-    negrita(`┏━━•❈ 🤖 ${nombre} ❈•━━┓`),
+    negrita(`┏━━•❈ 🐉 ${nombre} ❈•━━┓`),
     `> 👋 ${negrita(`Hola, ${usuario}`)}`,
     '',
     `『 📊 ${fuenteTitulo('Estadísticas')} 』`,
