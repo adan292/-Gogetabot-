@@ -3,7 +3,7 @@ import { bot, cfg } from '../../src/contexto.js'
 import { duracion, chica } from '../../src/ui.js'
 import { totalComandos, buscarComando } from './_catalogo.js'
 import { principal, directorio, paginaCategoria, detalle, todoEnTexto } from './_texto.js'
-import { botonLista, seccionesCategorias, seccionesComandos, botonesCategoria, botonesDirectorio } from './_botones.js'
+import { botonLista, seccionesCategorias, seccionesComandos, botonesDirectorio } from './_botones.js'
 import { IMAGENES, imagenCategoria, enviarTexto, enviarInteractivo, enviarImagenConTexto, conRespaldo } from './_envio.js'
 
 const urlCanal = () => {

@@ -17,7 +17,7 @@ export const tarjeta = (r, tipo) =>
     plataforma: P,
     tipo: tipo === 'audio' ? 'audio' : `video ${r.quality || ''}`.trim(),
     titulo: r.title,
-    detalles: [r.author && `👤 ${r.author}`, `⏱ ${r.duration}${tipo === 'audio' || !r.quality ? '' : ` · ${r.quality}`}`]
+    detalles: [r.author && `👤 ${r.author}`, `⏱ ${r.duration}${r.quality ? ` · ${r.quality}` : ''}`]
   })
 
 export const entregarAudio = async (m, r) => {

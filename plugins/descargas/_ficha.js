@@ -10,6 +10,8 @@ export const PLATAFORMAS = {
   threads: { icono: '🧵', nombre: 'Threads' },
   pinterest: { icono: '📌', nombre: 'Pinterest' },
   youtube: { icono: '▶️', nombre: 'YouTube' },
+  soundcloud: { icono: '🔊', nombre: 'SoundCloud' },
+  gdrive: { icono: '📂', nombre: 'Google Drive' },
   mediafire: { icono: '🔥', nombre: 'MediaFire' },
   apk: { icono: '🤖', nombre: 'APK' },
   an1: { icono: '🎮', nombre: 'AN1' },

@@ -1,7 +1,7 @@
 // Zyrix Bot © Axelix09
 import path from 'node:path'
 import { sock } from '../../src/contexto.js'
-import { ejecutar, ffmpeg, esVideo, esImagen, conArchivo, adjunto } from './_multimedia.js'
+import { ffmpeg, esVideo, esImagen, conArchivo, adjunto } from './_multimedia.js'
 
 export default {
   nombres: ['sticker', 'stiker', 's'],

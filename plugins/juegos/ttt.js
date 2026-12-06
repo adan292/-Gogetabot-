@@ -1,5 +1,6 @@
 // Zyrix Bot © Axelix09
 import { dinero, saldo } from '../../src/economia.js'
+import { premiar } from '../../src/juegos.js'
 import { objetivo, mismo, identidad, esBot, azar, normalizar } from '../../src/util.js'
 import { arroba, negrita, chica } from '../../src/ui.js'
 import { sock } from '../../src/contexto.js'

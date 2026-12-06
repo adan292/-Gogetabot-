@@ -1,5 +1,5 @@
 // Zyrix Bot © Axelix09
-import { subbotsHabilitados, pausarTodos, arranqueAutomatico, totalActivos } from '../../src/subbots.js'
+import { subbotsHabilitados, pausarTodos, arranqueAutomatico, totalActivos, limiteActivos } from '../../src/subbots.js'
 import { ajustes, marcar } from '../../src/subbot-datos.js'
 import { SUB } from './_control.js'
 
@@ -24,14 +24,14 @@ export default {
 
     if (accion === 'on') {
       if (subbotsHabilitados()) {
-        return m.reply(`✅ *SUB-BOTS ACTIVOS*\n\n> El sistema ya está encendido con *${totalActivos()}/${ajustes.maximo}* instancias en uso.`)
+        return m.reply(`✅ *SUB-BOTS ACTIVOS*\n\n> El sistema ya está encendido con *${totalActivos()}/${limiteActivos()}* instancias en uso.`)
       }
       ajustes.activado = true
       marcar()
       await arranqueAutomatico()
-      return m.reply(`✅ *SUB-BOTS ACTIVADOS*\n\n> El sistema quedó encendido con tope de *${ajustes.maximo}* instancias.\n> Tus usuarios ya pueden usar *%bot on*.`)
+      return m.reply(`✅ *SUB-BOTS ACTIVADOS*\n\n> El sistema quedó encendido con tope de *${limiteActivos()}* instancias.\n> Tus usuarios ya pueden usar *%code*.`)
     }
 
-    return m.reply(`⚙️ *SISTEMA DE SUB-BOTS*\n\n> Estado: *${subbotsHabilitados() ? 'activado' : 'desactivado'}*\n> Tope de instancias: *${ajustes.maximo}*\n> Activos ahora: *${totalActivos()}*\n\n> *%subbots on* — encender todo\n> *%subbots off* — apagar todo y bloquear nuevos`)
+    return m.reply(`⚙️ *SISTEMA DE SUB-BOTS*\n\n> Estado: *${subbotsHabilitados() ? 'activado' : 'desactivado'}*\n> Tope de instancias: *${limiteActivos()}*\n> Activos ahora: *${totalActivos()}*\n\n> *%subbots on* — encender todo\n> *%subbots off* — apagar todo y bloquear nuevos`)
   }
 }

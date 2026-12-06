@@ -1,6 +1,6 @@
 // Zyrix Bot © Axelix09
 import { readFileSync } from 'node:fs'
-import { azar, mezclar } from '../../src/util.js'
+import { mezclar } from '../../src/util.js'
 import { negrita } from '../../src/ui.js'
 import { jugar } from './_motor.js'
 import { mascara } from './_juegos.js'

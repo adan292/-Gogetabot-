@@ -16,19 +16,21 @@ export default {
     const num = id || quien.split('@')[0].split(':')[0]
     const lineas = [`📱 Número: ${num}`]
     if (quien === m.sender && m.pushName) lineas.unshift(`👤 Nombre: ${m.pushName}`)
-    if (m.isGroup) {
-      const p = await bot.sock.groups.participant(m.chat, quien).catch(() => null)
-      if (p) lineas.push(`🛡️ Rol: ${p.isSuperAdmin || p.isOwner ? 'creador' : p.isAdmin ? 'admin' : 'miembro'}`)
+    const [p, bio, url] = await Promise.all([
+      m.isGroup ? bot.sock.groups.participant(m.chat, quien).catch(() => null) : Promise.resolve(null),
+      bot.sock.fetchStatus(quien).catch(() => null),
+      fotoPerfil(bot.sock, quien, [id && `${id}@s.whatsapp.net`])
+    ])
+    if (p) {
+      lineas.push(`🛡️ Rol: ${p.isSuperAdmin || p.isOwner ? 'creador' : p.isAdmin ? 'admin' : 'miembro'}`)
       const claveWarn = String(p?.id || quien).replace(/:\d+@/, '@')
       const warns = grupo(m.chat).warns?.[claveWarn]
       if (warns) lineas.push(`⚠️ Advertencias: ${warns}/${grupo(m.chat).maxWarns || bot.config.advertenciasMax}`)
     }
-    const bio = await bot.sock.fetchStatus(quien).catch(() => null)
     if (bio?.status) lineas.push(`📜 Bio: ${String(bio.status).slice(0, 80)}`)
     const plata = total(id)
     if (plata) lineas.push(`💰 Monedas: ${dinero(plata)}`)
     if (bot.config.duenos.includes(num)) lineas.push('👑 Dueño del bot')
-    const url = await fotoPerfil(bot.sock, quien)
     const texto = tarjeta('Perfil', lineas)
     const caption = url === FOTO_DEFECTO ? `${texto}\n\n> sin foto de perfil, va la clásica` : texto
     await bot.sock.sendImage(m.chat, { url }, { caption, quoted: m.event }).catch(() => m.reply(texto))

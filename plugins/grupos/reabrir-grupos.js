@@ -13,8 +13,10 @@ export default {
       const ahora = Date.now()
       for (const [jid, a] of todos()) {
         if (!a.reabrir || a.reabrir > ahora) continue
+        const ok = await g.everyoneTalks(jid).then(() => true).catch(() => false)
+        if (!ok) continue
         cambiar(jid, 'reabrir', undefined)
-        await g.everyoneTalks(jid).then(() => sock.sendText(jid, '🔓 Se cumplió el tiempo: el grupo se abrió de nuevo.')).catch(noop)
+        await sock.sendText(jid, '🔓 Se cumplió el tiempo: el grupo se abrió de nuevo.').catch(noop)
       }
     }, bot.config.barridoMs ?? 15000)
     barrido.unref?.()

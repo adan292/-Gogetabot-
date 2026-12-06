@@ -77,7 +77,16 @@ export const humanos = (sock, meta) => meta.participants.filter((p) => !esBot(so
 
 export const FOTO_DEFECTO = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png'
 
-export const fotoPerfil = async (sock, jid) => (await sock.profilePictureUrl(jid, 'image').catch(() => null)) || FOTO_DEFECTO
+export const fotoPerfil = async (sock, jid, candidatos = []) => {
+  const objetivos = [...new Set([jid, ...candidatos].filter(Boolean))]
+  for (const objetivo of objetivos) {
+    for (const tipo of ['image', 'preview']) {
+      const url = await sock.profilePictureUrl(objetivo, tipo).catch(() => null)
+      if (url) return url
+    }
+  }
+  return FOTO_DEFECTO
+}
 
 export const tiempo = (texto) => {
   const f = /^(\d+)(s|m|h|d)$/i.exec(String(texto || '').trim())

@@ -63,15 +63,23 @@ export const sancionar = async (chat, jid, motivo) => {
 
 export const rafagas = new Map()
 
+const jidSolicitud = (r) => r.jid || r.phone_number
+
+const verbo = (accion) => (accion === 'approve' ? 'aprobar' : 'rechazar')
+
 export const solicitudes = (accion, texto) => async (m) => {
-  const lista = await g.requests(m.chat)
+  const lista = await g.requests(m.chat).catch(() => [])
   if (!lista.length) return m.reply('No hay solicitudes pendientes 🎉')
   const pedido = (m.args[0] || '').toLowerCase()
   const n = pedido.replace(/\D/g, '')
-  const elegidas = pedido === 'todas' ? lista : n.length >= 8 ? lista.filter((r) => usuario(r.jid) === n) : []
+  const elegidas = pedido === 'todas' ? lista : n.length >= 8 ? lista.filter((r) => usuario(jidSolicitud(r)) === n) : []
   if (!elegidas.length) return m.reply(`Uso: ${m.command} todas | ${m.command} 5491122334455`)
-  await g[accion](m.chat, elegidas.map((r) => r.jid))
-  return m.reply(`${texto} ${elegidas.length} solicitud${elegidas.length > 1 ? 'es' : ''}.`)
+  const res = await g[accion](m.chat, elegidas.map(jidSolicitud).filter(Boolean)).catch(() => [])
+  const ok = res.filter((r) => String(r.status) === '200')
+  const fallaron = elegidas.length - ok.length
+  if (!ok.length) return m.reply(`❌ No pude ${verbo(accion)} ninguna solicitud. Confirmá que soy admin del grupo y que siguen pendientes.`)
+  const aviso = fallaron ? `\n⚠️ ${fallaron} no se ${fallaron > 1 ? 'procesaron' : 'procesó'} (ya no ${fallaron > 1 ? 'están' : 'está'} pendiente${fallaron > 1 ? 's' : ''}).` : ''
+  return m.reply(`${texto} ${ok.length} solicitud${ok.length > 1 ? 'es' : ''}.${aviso}`)
 }
 
 export const modoGrupo = (nombre, descripcion, uso, valores, accion) => ({

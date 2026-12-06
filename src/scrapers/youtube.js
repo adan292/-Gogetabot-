@@ -61,10 +61,6 @@ const resultCache = new Map();
 const inflight = new Map();
 let proxyAgentPromise = null;
 
-function pickProfile() {
-  return PROFILES[Math.floor(Math.random() * PROFILES.length)];
-}
-
 function isYouTubeUrl(input) {
   return /^(https?:\/\/)?((www|m|music)\.)?(youtube\.com|youtu\.be)\//i.test(input);
 }
@@ -276,11 +272,29 @@ async function getYouTubeMetadata(url, signal, searchResult = null) {
 
 function safeFilename(title, type) {
   const base = String(title || 'youtube-video')
-    .replace(/[\/:*?"<>|]/g, ' ')
+    .replace(/[\\/:*?"<>|]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 120) || 'youtube-video';
   return `${base}.${type === 'audio' ? 'mp3' : 'mp4'}`;
+}
+
+function normalizarResultado(v) {
+  const url = v.url || (v.id ? `https://www.youtube.com/watch?v=${v.id}` : '');
+  const autor = v.author?.name || (typeof v.author === 'string' && v.author) || 'Desconocido';
+  const duracionTexto = v.duration?.text || v.timestamp || '0:00';
+  const duracionSegundos = Number.isFinite(v.duration?.seconds) ? v.duration.seconds : (v.seconds || 0);
+  return {
+    title: v.title || 'Sin título',
+    url,
+    id: v.id || extractVideoId(url) || '',
+    thumbnail: v.thumb || v.thumbnail || '',
+    duration: duracionTexto,
+    seconds: duracionSegundos,
+    views: v.views || '',
+    author: autor,
+    isLive: !!v.isLive || !!v.live
+  };
 }
 
 function entryDeItag(itag) {
@@ -611,6 +625,20 @@ export async function ytDownload(query, type = 'video') {
     downloadUrl: selected.url,
     formats: result.formats
   };
+}
+
+export async function ytsearch(query, limit = 8) {
+  const texto = String(query || '').trim();
+  if (!texto) throw new Error('Debes escribir qué buscar en YouTube.');
+  try {
+    const data = await lux('/api/search/youtube', { query: texto });
+    const items = (Array.isArray(data) ? data : []).map(normalizarResultado).filter((v) => v.url && v.title).slice(0, limit);
+    if (items.length) return items;
+    throw new Error('sin resultados');
+  } catch {
+    const res = await ytSearch(texto);
+    return (res.videos || []).slice(0, limit).map(normalizarResultado).filter((v) => v.url && v.title);
+  }
 }
 
 export async function yta(query) {

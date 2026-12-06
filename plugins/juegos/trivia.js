@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { cobrar, sumar, saldo, dinero } from '../../src/economia.js'
 import { premiar } from '../../src/juegos.js'
-import { identidad, mismo, normalizar, esBot, dormir } from '../../src/util.js'
+import { identidad, normalizar, esBot, dormir } from '../../src/util.js'
 import { arroba, negrita, chica } from '../../src/ui.js'
 import { bot, sock } from '../../src/contexto.js'
 import { cabecera, variantes, elegir, notaTope } from './_juegos.js'

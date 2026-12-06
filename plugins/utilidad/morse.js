@@ -1,6 +1,5 @@
 // Zyrix Bot © Axelix09
 import { normalizar } from '../../src/util.js'
-import { g } from '../../src/contexto.js'
 import { CAT } from './_codigos.js'
 
 const MORSE = {

@@ -82,7 +82,7 @@ export default {
           await m.say(`💀 ${chica('Nadie reaccionó a tiempo... gana la casa 🎩')}`)
           return
         }
-        for (const [id, j] of eliminados) {
+        for (const [, j] of eliminados) {
           j.vivo = false
           await sock.sendText(chat, `💀 ${arroba(j.jid)} ${chica('quedó afuera.')}`, { mentions: [j.jid] })
         }

@@ -32,7 +32,7 @@ const global = () => {
 const temporada = () => {
   const filas = tablaTemporada(10).map(([id, p]) => ({ id, valor: p.puntos, detalle: `${p.puntos} pts · ${p.aciertos} aciertos · ${p.victorias} victorias` }))
   if (!filas.length) return 'La temporada recién arranca. Juega con dificultad para sumar más puntos 🎯'
-  const { jids, texto } = tabla(filas)
+  const { texto } = tabla(filas)
   const premios = limites().premioMensual.map((p, i) => `${MEDALLAS[i]} ${dinero(p)}`).join('  ·  ')
   const dias = diasParaCerrarMes()
   return `🏆 ${negrita(fuenteTitulo('Temporada mensual de juegos'))}\n${chica(`mes ${mesDe()}  ·  cierra en ${dias} ${dias === 1 ? 'día' : 'días'}`)}\n${chica('fácil suma 1 punto · medio 2 · difícil 3')}\n\n${texto}\n\n🎁 ${chica('Premio al cerrar el mes')} ▸ ${premios}`

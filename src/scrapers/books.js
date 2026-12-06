@@ -34,7 +34,6 @@ async function resolveAntUpload(url) {
 }
 
 async function fetchLectulandia(endpoint) {
-  let lastError = null;
   
   for (const base of DOMAINS) {
     const targetUrl = endpoint.startsWith('http') ? endpoint : `${base}${endpoint}`;
@@ -48,8 +47,7 @@ async function fetchLectulandia(endpoint) {
       if (res.status === 200 && res.data && res.data.length > 1000) {
         return { data: res.data, base };
       }
-    } catch (e) {
-      lastError = e;
+    } catch {
     }
     
     try {

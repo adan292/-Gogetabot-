@@ -62,7 +62,7 @@ export default {
     try {
       carpeta = await mkdtemp(path.join(tmpdir(), 'zyrix-sa-'))
 
-      let tipoVisual = tipoDe(visual)
+      const tipoVisual = tipoDe(visual)
       let stickerBuf = await bajar(visual)
 
       let audioBruto

@@ -7,7 +7,7 @@ import { yta } from '../../src/scrapers/youtube.js'
 import { ffmpeg } from '../multimedia/_multimedia.js'
 import { dinero } from '../../src/economia.js'
 import { premiar } from '../../src/juegos.js'
-import { identidad, mismo, normalizar, esBot } from '../../src/util.js'
+import { identidad, normalizar, esBot } from '../../src/util.js'
 import { negrita, chica, arroba } from '../../src/ui.js'
 import { bot, sock } from '../../src/contexto.js'
 import { cabecera, elegir, variantes, casi, notaTope } from './_juegos.js'
@@ -179,7 +179,6 @@ export default {
   espera: 20,
   ejecutar: async (m) => {
     if (!tomar(m, 'Adiviná la canción')) return
-    const id = identidad(sock, m.sender)
     const chat = m.chat
     let archivo = null
     let recorte = null
