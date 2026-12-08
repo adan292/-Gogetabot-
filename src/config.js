@@ -7,7 +7,7 @@ const comunidad = 'https://chat.whatsapp.com/BJehh2GnpR68bTeJXAq7hE'
 
 export default {
   nombre: 'Gogeta Bot',
-  nombreDueno: 'adanzx7'',
+  nombreDueno: 'adanzx7',
   canal,
   comunidad,
   numero,

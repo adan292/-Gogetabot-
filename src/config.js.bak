@@ -1,7 +1,7 @@
 // Zyrix Bot © Axelix09
 const duenos = [639559603767]
 
-const numero = '+639559603767'
+const numero = ''
 const canal = 'https://whatsapp.com/channel/0029Vb7OVMwJf05bKntqZx1G'
 const comunidad = 'https://chat.whatsapp.com/BJehh2GnpR68bTeJXAq7hE'
 
