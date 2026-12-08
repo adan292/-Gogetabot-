@@ -6,6 +6,7 @@ import { OWNER } from './_control.js'
 
 export default {
   nombres: ['salirgrupo'],
+  reaccion: '🚪',
   ...OWNER,
   descripcion: 'sale de un grupo por su número de la lista',
   uso: 'salirgrupo 3',

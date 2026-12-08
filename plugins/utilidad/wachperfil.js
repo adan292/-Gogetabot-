@@ -6,6 +6,7 @@ const P = PLATAFORMAS.whatsapp
 
 export default crearStalk({
   nombres: ['wachperfil', 'canalperfil'],
+  reaccion: '📺',
   plataforma: P,
   tipo: 'canal de WhatsApp',
   endpoint: 'whatsapp',

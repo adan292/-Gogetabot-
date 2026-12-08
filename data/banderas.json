@@ -1,0 +1,2390 @@
+[
+ {
+  "code": "AF",
+  "name": "Afganistán",
+  "emoji": "🇦🇫",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "afghanistan"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "AL",
+  "name": "Albania",
+  "emoji": "🇦🇱",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "AD",
+  "name": "Andorra",
+  "emoji": "🇦🇩",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "AO",
+  "name": "Angola",
+  "emoji": "🇦🇴",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "AG",
+  "name": "Antigua y Barbuda",
+  "emoji": "🇦🇬",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Caribe",
+  "aliases": [
+   "antigua",
+   "antigua and barbuda"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "AR",
+  "name": "Argentina",
+  "emoji": "🇦🇷",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Sudamérica",
+  "dif": 1
+ },
+ {
+  "code": "AM",
+  "name": "Armenia",
+  "emoji": "🇦🇲",
+  "continente": "Asia",
+  "continentes": [
+   "Asia",
+   "Europa"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "AU",
+  "name": "Australia",
+  "emoji": "🇦🇺",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "AT",
+  "name": "Austria",
+  "emoji": "🇦🇹",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "AZ",
+  "name": "Azerbaiyán",
+  "emoji": "🇦🇿",
+  "continente": "Asia",
+  "continentes": [
+   "Asia",
+   "Europa"
+  ],
+  "aliases": [
+   "azerbaijan"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "BS",
+  "name": "Bahamas",
+  "emoji": "🇧🇸",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Caribe",
+  "dif": 2
+ },
+ {
+  "code": "BH",
+  "name": "Baréin",
+  "emoji": "🇧🇭",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "bahrain"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "BD",
+  "name": "Bangladés",
+  "emoji": "🇧🇩",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "bangladesh"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "BB",
+  "name": "Barbados",
+  "emoji": "🇧🇧",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Caribe",
+  "dif": 3
+ },
+ {
+  "code": "BY",
+  "name": "Bielorrusia",
+  "emoji": "🇧🇾",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "belarus"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "BE",
+  "name": "Bélgica",
+  "emoji": "🇧🇪",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "belgium"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "BZ",
+  "name": "Belice",
+  "emoji": "🇧🇿",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Centroamérica",
+  "aliases": [
+   "belize"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "BJ",
+  "name": "Benín",
+  "emoji": "🇧🇯",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "BT",
+  "name": "Bután",
+  "emoji": "🇧🇹",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "bhutan"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "BO",
+  "name": "Bolivia",
+  "emoji": "🇧🇴",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Sudamérica",
+  "dif": 1
+ },
+ {
+  "code": "BA",
+  "name": "Bosnia y Herzegovina",
+  "emoji": "🇧🇦",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "bosnia",
+   "bosnia and herzegovina",
+   "bosniaherzegovina"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "BW",
+  "name": "Botsuana",
+  "emoji": "🇧🇼",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "botswana"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "BR",
+  "name": "Brasil",
+  "emoji": "🇧🇷",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Sudamérica",
+  "aliases": [
+   "brazil"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "BN",
+  "name": "Brunéi",
+  "emoji": "🇧🇳",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "BG",
+  "name": "Bulgaria",
+  "emoji": "🇧🇬",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "BF",
+  "name": "Burkina Faso",
+  "emoji": "🇧🇫",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "burkina"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "BI",
+  "name": "Burundi",
+  "emoji": "🇧🇮",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "CV",
+  "name": "Cabo Verde",
+  "emoji": "🇨🇻",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "caboverde"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "KH",
+  "name": "Camboya",
+  "emoji": "🇰🇭",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "cambodia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "CM",
+  "name": "Camerún",
+  "emoji": "🇨🇲",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "cameroon"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "CA",
+  "name": "Canadá",
+  "emoji": "🇨🇦",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Norteamérica",
+  "dif": 1
+ },
+ {
+  "code": "CF",
+  "name": "República Centroafricana",
+  "emoji": "🇨🇫",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "central african republic",
+   "centroafricana"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "TD",
+  "name": "Chad",
+  "emoji": "🇹🇩",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "CL",
+  "name": "Chile",
+  "emoji": "🇨🇱",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Sudamérica",
+  "dif": 1
+ },
+ {
+  "code": "CN",
+  "name": "China",
+  "emoji": "🇨🇳",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "CO",
+  "name": "Colombia",
+  "emoji": "🇨🇴",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Sudamérica",
+  "dif": 1
+ },
+ {
+  "code": "KM",
+  "name": "Comoras",
+  "emoji": "🇰🇲",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "comoros"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "CG",
+  "name": "República del Congo",
+  "emoji": "🇨🇬",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "congo",
+   "congo brazzaville"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "CD",
+  "name": "República Democrática del Congo",
+  "emoji": "🇨🇩",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "congo kinshasa",
+   "congodc"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "CR",
+  "name": "Costa Rica",
+  "emoji": "🇨🇷",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Centroamérica",
+  "aliases": [
+   "costarica"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "HR",
+  "name": "Croacia",
+  "emoji": "🇭🇷",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "croatia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "CU",
+  "name": "Cuba",
+  "emoji": "🇨🇺",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Caribe",
+  "dif": 1
+ },
+ {
+  "code": "CY",
+  "name": "Chipre",
+  "emoji": "🇨🇾",
+  "continente": "Europa",
+  "continentes": [
+   "Europa",
+   "Asia"
+  ],
+  "aliases": [
+   "cyprus"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "CZ",
+  "name": "Chequia",
+  "emoji": "🇨🇿",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "czechia",
+   "republicacheca"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "CI",
+  "name": "Costa de Marfil",
+  "emoji": "🇨🇮",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "costademarfil",
+   "cote d ivoire"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "DK",
+  "name": "Dinamarca",
+  "emoji": "🇩🇰",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "denmark"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "DJ",
+  "name": "Yibuti",
+  "emoji": "🇩🇯",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "djibouti"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "DM",
+  "name": "Dominica",
+  "emoji": "🇩🇲",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Caribe",
+  "dif": 3
+ },
+ {
+  "code": "DO",
+  "name": "República Dominicana",
+  "emoji": "🇩🇴",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Caribe",
+  "aliases": [
+   "dominican republic",
+   "republicadominicana"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "EC",
+  "name": "Ecuador",
+  "emoji": "🇪🇨",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Sudamérica",
+  "dif": 1
+ },
+ {
+  "code": "EG",
+  "name": "Egipto",
+  "emoji": "🇪🇬",
+  "continente": "África",
+  "continentes": [
+   "África",
+   "Asia"
+  ],
+  "aliases": [
+   "egypt"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "SV",
+  "name": "El Salvador",
+  "emoji": "🇸🇻",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Centroamérica",
+  "aliases": [
+   "elsalvador"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "GQ",
+  "name": "Guinea Ecuatorial",
+  "emoji": "🇬🇶",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "equatorial guinea",
+   "guineaecuatorial"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "ER",
+  "name": "Eritrea",
+  "emoji": "🇪🇷",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "EE",
+  "name": "Estonia",
+  "emoji": "🇪🇪",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "SZ",
+  "name": "Esuatini",
+  "emoji": "🇸🇿",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "eswatini"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "ET",
+  "name": "Etiopía",
+  "emoji": "🇪🇹",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "ethiopia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "FJ",
+  "name": "Fiyi",
+  "emoji": "🇫🇯",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "aliases": [
+   "fiji"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "FI",
+  "name": "Finlandia",
+  "emoji": "🇫🇮",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "finland"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "FR",
+  "name": "Francia",
+  "emoji": "🇫🇷",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "france"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "GA",
+  "name": "Gabón",
+  "emoji": "🇬🇦",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "GM",
+  "name": "Gambia",
+  "emoji": "🇬🇲",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "GE",
+  "name": "Georgia",
+  "emoji": "🇬🇪",
+  "continente": "Asia",
+  "continentes": [
+   "Asia",
+   "Europa"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "DE",
+  "name": "Alemania",
+  "emoji": "🇩🇪",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "germany"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "GH",
+  "name": "Ghana",
+  "emoji": "🇬🇭",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "GR",
+  "name": "Grecia",
+  "emoji": "🇬🇷",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "greece"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "GD",
+  "name": "Granada",
+  "emoji": "🇬🇩",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Caribe",
+  "aliases": [
+   "grenada"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "GT",
+  "name": "Guatemala",
+  "emoji": "🇬🇹",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Centroamérica",
+  "dif": 2
+ },
+ {
+  "code": "GN",
+  "name": "Guinea",
+  "emoji": "🇬🇳",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "GW",
+  "name": "Guinea-Bisáu",
+  "emoji": "🇬🇼",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "guinea bissau",
+   "guineabisau"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "GY",
+  "name": "Guyana",
+  "emoji": "🇬🇾",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Sudamérica",
+  "dif": 3
+ },
+ {
+  "code": "HT",
+  "name": "Haití",
+  "emoji": "🇭🇹",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Caribe",
+  "dif": 2
+ },
+ {
+  "code": "HN",
+  "name": "Honduras",
+  "emoji": "🇭🇳",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Centroamérica",
+  "dif": 2
+ },
+ {
+  "code": "HU",
+  "name": "Hungría",
+  "emoji": "🇭🇺",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "hungary"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "IS",
+  "name": "Islandia",
+  "emoji": "🇮🇸",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "iceland"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "IN",
+  "name": "India",
+  "emoji": "🇮🇳",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "ID",
+  "name": "Indonesia",
+  "emoji": "🇮🇩",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "IR",
+  "name": "Irán",
+  "emoji": "🇮🇷",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "IQ",
+  "name": "Irak",
+  "emoji": "🇮🇶",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "iraq"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "IE",
+  "name": "Irlanda",
+  "emoji": "🇮🇪",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "ireland"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "IL",
+  "name": "Israel",
+  "emoji": "🇮🇱",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "IT",
+  "name": "Italia",
+  "emoji": "🇮🇹",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "italy"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "JM",
+  "name": "Jamaica",
+  "emoji": "🇯🇲",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Caribe",
+  "dif": 2
+ },
+ {
+  "code": "JP",
+  "name": "Japón",
+  "emoji": "🇯🇵",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "japan"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "JO",
+  "name": "Jordania",
+  "emoji": "🇯🇴",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "jordan"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "KZ",
+  "name": "Kazajistán",
+  "emoji": "🇰🇿",
+  "continente": "Asia",
+  "continentes": [
+   "Asia",
+   "Europa"
+  ],
+  "aliases": [
+   "kazakhstan"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "KE",
+  "name": "Kenia",
+  "emoji": "🇰🇪",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "kenya"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "KI",
+  "name": "Kiribati",
+  "emoji": "🇰🇮",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "XK",
+  "name": "Kosovo",
+  "emoji": "🇽🇰",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "KW",
+  "name": "Kuwait",
+  "emoji": "🇰🇼",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "KG",
+  "name": "Kirguistán",
+  "emoji": "🇰🇬",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "kyrgyzstan"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "LA",
+  "name": "Laos",
+  "emoji": "🇱🇦",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "LV",
+  "name": "Letonia",
+  "emoji": "🇱🇻",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "latvia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "LB",
+  "name": "Líbano",
+  "emoji": "🇱🇧",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "lebanon"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "LS",
+  "name": "Lesoto",
+  "emoji": "🇱🇸",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "lesotho"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "LR",
+  "name": "Liberia",
+  "emoji": "🇱🇷",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "LY",
+  "name": "Libia",
+  "emoji": "🇱🇾",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "libya"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "LI",
+  "name": "Liechtenstein",
+  "emoji": "🇱🇮",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "LT",
+  "name": "Lituania",
+  "emoji": "🇱🇹",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "lithuania"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "LU",
+  "name": "Luxemburgo",
+  "emoji": "🇱🇺",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "luxembourg"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "MG",
+  "name": "Madagascar",
+  "emoji": "🇲🇬",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "MW",
+  "name": "Malaui",
+  "emoji": "🇲🇼",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "malawi"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "MY",
+  "name": "Malasia",
+  "emoji": "🇲🇾",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "malaysia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "MV",
+  "name": "Maldivas",
+  "emoji": "🇲🇻",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "maldives"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "ML",
+  "name": "Malí",
+  "emoji": "🇲🇱",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "MT",
+  "name": "Malta",
+  "emoji": "🇲🇹",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "MH",
+  "name": "Islas Marshall",
+  "emoji": "🇲🇭",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "aliases": [
+   "islasmarshall",
+   "marshall islands"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "MR",
+  "name": "Mauritania",
+  "emoji": "🇲🇷",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "MU",
+  "name": "Mauricio",
+  "emoji": "🇲🇺",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "mauritius"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "MX",
+  "name": "México",
+  "emoji": "🇲🇽",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Norteamérica",
+  "aliases": [
+   "mejico"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "FM",
+  "name": "Micronesia",
+  "emoji": "🇫🇲",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "MD",
+  "name": "Moldavia",
+  "emoji": "🇲🇩",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "moldova"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "MC",
+  "name": "Mónaco",
+  "emoji": "🇲🇨",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "MN",
+  "name": "Mongolia",
+  "emoji": "🇲🇳",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "ME",
+  "name": "Montenegro",
+  "emoji": "🇲🇪",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "MA",
+  "name": "Marruecos",
+  "emoji": "🇲🇦",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "morocco"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "MZ",
+  "name": "Mozambique",
+  "emoji": "🇲🇿",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "MM",
+  "name": "Myanmar",
+  "emoji": "🇲🇲",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "birmania",
+   "myanmar burma"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "NA",
+  "name": "Namibia",
+  "emoji": "🇳🇦",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "NR",
+  "name": "Nauru",
+  "emoji": "🇳🇷",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "NP",
+  "name": "Nepal",
+  "emoji": "🇳🇵",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "NL",
+  "name": "Países Bajos",
+  "emoji": "🇳🇱",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "holanda",
+   "netherlands",
+   "paisesbajos"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "NZ",
+  "name": "Nueva Zelanda",
+  "emoji": "🇳🇿",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "aliases": [
+   "new zealand",
+   "nuevazelanda"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "NI",
+  "name": "Nicaragua",
+  "emoji": "🇳🇮",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Centroamérica",
+  "dif": 2
+ },
+ {
+  "code": "NE",
+  "name": "Níger",
+  "emoji": "🇳🇪",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "NG",
+  "name": "Nigeria",
+  "emoji": "🇳🇬",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "KP",
+  "name": "Corea del Norte",
+  "emoji": "🇰🇵",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "coreadelnorte",
+   "north korea"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "NO",
+  "name": "Noruega",
+  "emoji": "🇳🇴",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "norway"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "OM",
+  "name": "Omán",
+  "emoji": "🇴🇲",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "PK",
+  "name": "Pakistán",
+  "emoji": "🇵🇰",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "PW",
+  "name": "Palaos",
+  "emoji": "🇵🇼",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "aliases": [
+   "palau"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "PS",
+  "name": "Palestina",
+  "emoji": "🇵🇸",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "palestinian territories"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "PA",
+  "name": "Panamá",
+  "emoji": "🇵🇦",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Centroamérica",
+  "dif": 1
+ },
+ {
+  "code": "PG",
+  "name": "Papúa Nueva Guinea",
+  "emoji": "🇵🇬",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "aliases": [
+   "papua new guinea",
+   "papuanuevaguinea"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "PY",
+  "name": "Paraguay",
+  "emoji": "🇵🇾",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Sudamérica",
+  "dif": 1
+ },
+ {
+  "code": "PE",
+  "name": "Perú",
+  "emoji": "🇵🇪",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Sudamérica",
+  "dif": 1
+ },
+ {
+  "code": "PH",
+  "name": "Filipinas",
+  "emoji": "🇵🇭",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "philippines"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "PL",
+  "name": "Polonia",
+  "emoji": "🇵🇱",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "poland"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "PT",
+  "name": "Portugal",
+  "emoji": "🇵🇹",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "QA",
+  "name": "Catar",
+  "emoji": "🇶🇦",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "qatar"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "RO",
+  "name": "Rumania",
+  "emoji": "🇷🇴",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "romania"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "RU",
+  "name": "Rusia",
+  "emoji": "🇷🇺",
+  "continente": "Europa",
+  "continentes": [
+   "Europa",
+   "Asia"
+  ],
+  "aliases": [
+   "russia"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "RW",
+  "name": "Ruanda",
+  "emoji": "🇷🇼",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "rwanda"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "KN",
+  "name": "San Cristóbal y Nieves",
+  "emoji": "🇰🇳",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Caribe",
+  "aliases": [
+   "saint kitts and nevis",
+   "sancristobal"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "LC",
+  "name": "Santa Lucía",
+  "emoji": "🇱🇨",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Caribe",
+  "aliases": [
+   "saint lucia",
+   "santalucia"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "WS",
+  "name": "Samoa",
+  "emoji": "🇼🇸",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "SM",
+  "name": "San Marino",
+  "emoji": "🇸🇲",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "sanmarino"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "ST",
+  "name": "Santo Tomé y Príncipe",
+  "emoji": "🇸🇹",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "santotome",
+   "sao tome and principe"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "SA",
+  "name": "Arabia Saudita",
+  "emoji": "🇸🇦",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "arabia",
+   "arabiasaudita",
+   "saudi arabia"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "SN",
+  "name": "Senegal",
+  "emoji": "🇸🇳",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "RS",
+  "name": "Serbia",
+  "emoji": "🇷🇸",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "SC",
+  "name": "Seychelles",
+  "emoji": "🇸🇨",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "SL",
+  "name": "Sierra Leona",
+  "emoji": "🇸🇱",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "sierra leone",
+   "sierraleona"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "SG",
+  "name": "Singapur",
+  "emoji": "🇸🇬",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "singapore"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "SK",
+  "name": "Eslovaquia",
+  "emoji": "🇸🇰",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "slovakia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "SI",
+  "name": "Eslovenia",
+  "emoji": "🇸🇮",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "slovenia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "SB",
+  "name": "Islas Salomón",
+  "emoji": "🇸🇧",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "aliases": [
+   "islassalomon",
+   "solomon islands"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "SO",
+  "name": "Somalia",
+  "emoji": "🇸🇴",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "ZA",
+  "name": "Sudáfrica",
+  "emoji": "🇿🇦",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "south africa"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "KR",
+  "name": "Corea del Sur",
+  "emoji": "🇰🇷",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "corea",
+   "coreadelsur",
+   "south korea"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "SS",
+  "name": "Sudán del Sur",
+  "emoji": "🇸🇸",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "south sudan",
+   "sudandelsur"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "ES",
+  "name": "España",
+  "emoji": "🇪🇸",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "spain"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "LK",
+  "name": "Sri Lanka",
+  "emoji": "🇱🇰",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "srilanka"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "SD",
+  "name": "Sudán",
+  "emoji": "🇸🇩",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "SR",
+  "name": "Surinam",
+  "emoji": "🇸🇷",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Sudamérica",
+  "aliases": [
+   "suriname"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "SE",
+  "name": "Suecia",
+  "emoji": "🇸🇪",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "sweden"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "CH",
+  "name": "Suiza",
+  "emoji": "🇨🇭",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "switzerland"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "SY",
+  "name": "Siria",
+  "emoji": "🇸🇾",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "syria"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "TW",
+  "name": "Taiwán",
+  "emoji": "🇹🇼",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "formosa"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "TJ",
+  "name": "Tayikistán",
+  "emoji": "🇹🇯",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "tajikistan"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "TZ",
+  "name": "Tanzania",
+  "emoji": "🇹🇿",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "TH",
+  "name": "Tailandia",
+  "emoji": "🇹🇭",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "thailand"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "TL",
+  "name": "Timor Oriental",
+  "emoji": "🇹🇱",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "timor leste",
+   "timororiental"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "TG",
+  "name": "Togo",
+  "emoji": "🇹🇬",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "TO",
+  "name": "Tonga",
+  "emoji": "🇹🇴",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "TT",
+  "name": "Trinidad y Tobago",
+  "emoji": "🇹🇹",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Caribe",
+  "aliases": [
+   "trinidad and tobago",
+   "trinidadytobago"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "TN",
+  "name": "Túnez",
+  "emoji": "🇹🇳",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "aliases": [
+   "tunisia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "TR",
+  "name": "Turquía",
+  "emoji": "🇹🇷",
+  "continente": "Asia",
+  "continentes": [
+   "Asia",
+   "Europa"
+  ],
+  "aliases": [
+   "turkey"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "TM",
+  "name": "Turkmenistán",
+  "emoji": "🇹🇲",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "TV",
+  "name": "Tuvalu",
+  "emoji": "🇹🇻",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "UG",
+  "name": "Uganda",
+  "emoji": "🇺🇬",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "UA",
+  "name": "Ucrania",
+  "emoji": "🇺🇦",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "ukraine"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "AE",
+  "name": "Emiratos Árabes Unidos",
+  "emoji": "🇦🇪",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "aliases": [
+   "dubai",
+   "eau",
+   "emiratos",
+   "emiratos arabes",
+   "uae",
+   "united arab emirates"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "GB",
+  "name": "Reino Unido",
+  "emoji": "🇬🇧",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "inglaterra",
+   "reinounido",
+   "uk",
+   "united kingdom"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "US",
+  "name": "Estados Unidos",
+  "emoji": "🇺🇸",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Norteamérica",
+  "aliases": [
+   "eeuu",
+   "estadosunidos",
+   "united states",
+   "usa"
+  ],
+  "dif": 1
+ },
+ {
+  "code": "UY",
+  "name": "Uruguay",
+  "emoji": "🇺🇾",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Sudamérica",
+  "dif": 1
+ },
+ {
+  "code": "UZ",
+  "name": "Uzbekistán",
+  "emoji": "🇺🇿",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "VU",
+  "name": "Vanuatu",
+  "emoji": "🇻🇺",
+  "continente": "Oceanía",
+  "continentes": [
+   "Oceanía"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "VA",
+  "name": "Ciudad del Vaticano",
+  "emoji": "🇻🇦",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "vatican city",
+   "vaticano"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "VE",
+  "name": "Venezuela",
+  "emoji": "🇻🇪",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Sudamérica",
+  "dif": 1
+ },
+ {
+  "code": "VN",
+  "name": "Vietnam",
+  "emoji": "🇻🇳",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "YE",
+  "name": "Yemen",
+  "emoji": "🇾🇪",
+  "continente": "Asia",
+  "continentes": [
+   "Asia"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "DZ",
+  "name": "Argelia",
+  "emoji": "🇩🇿",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "MK",
+  "name": "Macedonia del Norte",
+  "emoji": "🇲🇰",
+  "continente": "Europa",
+  "continentes": [
+   "Europa"
+  ],
+  "aliases": [
+   "macedoniadelnorte"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "VC",
+  "name": "San Vicente y las Granadinas",
+  "emoji": "🇻🇨",
+  "continente": "América",
+  "continentes": [
+   "América"
+  ],
+  "region": "Caribe",
+  "aliases": [
+   "sanvicente"
+  ],
+  "dif": 3
+ },
+ {
+  "code": "ZM",
+  "name": "Zambia",
+  "emoji": "🇿🇲",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 2
+ },
+ {
+  "code": "ZW",
+  "name": "Zimbabue",
+  "emoji": "🇿🇼",
+  "continente": "África",
+  "continentes": [
+   "África"
+  ],
+  "dif": 2
+ }
+]

@@ -5,6 +5,7 @@ import { CAT } from './_codigos.js'
 
 export default {
   nombres: ['palindromo', 'capicua'],
+  reaccion: '🔤',
   ...CAT,
   descripcion: 'dice si un texto se lee igual al revés',
   uso: 'palindromo anita lava la tina',

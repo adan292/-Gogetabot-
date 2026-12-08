@@ -3,6 +3,7 @@ import { PLUGINS, categorias, archivosDe, esPluginCargable } from './_plugins.js
 
 export default {
   nombres: ['listarplugins', 'pluginslista'],
+  reaccion: '📋',
   ...PLUGINS,
   descripcion: 'lista las categorías de plugins o los archivos de una categoría',
   uso: 'listarplugins [categoría]',

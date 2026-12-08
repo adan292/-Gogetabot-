@@ -7,7 +7,6 @@ const ajustes = almacen.datos
 
 ajustes.activado ??= true
 ajustes.arranqueAuto ??= true
-ajustes.maximo ??= 3
 ajustes.vinculacionSegundos ??= 300
 ajustes.primarios ??= {}
 ajustes.sesiones ??= {}

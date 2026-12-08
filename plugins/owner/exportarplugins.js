@@ -3,6 +3,7 @@ import { PLUGINS, listaRutas, enviarJs, empaquetar } from './_plugins.js'
 
 export default {
   nombres: ['exportarplugins', 'exportplugins'],
+  reaccion: '📤',
   ...PLUGINS,
   descripcion: 'te manda los plugins de una categoría o todos en un solo archivo',
   uso: 'exportarplugins <categoría|todo>',

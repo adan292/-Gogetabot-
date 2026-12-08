@@ -5,6 +5,7 @@ import { CAT } from './_extras.js'
 
 export default {
   nombres: ['wiki', 'wikipedia'],
+  reaccion: '📚',
   ...CAT,
   descripcion: 'resumen de Wikipedia',
   uso: 'wiki tema',

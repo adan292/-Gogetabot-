@@ -30,6 +30,7 @@ const elegida = (m, numero) => {
 
 export default {
   nombres: ['an1', 'android1'],
+  reaccion: '🎮',
   categoria: 'descargas',
   descripcion: 'buscá un juego o app mod en AN1 y bajá su APK',
   uso: 'an1 <nombre|enlace|número>',

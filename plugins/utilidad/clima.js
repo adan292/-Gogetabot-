@@ -6,6 +6,7 @@ const lluvia = (dia) => Math.max(0, ...(dia?.hourly || []).map((h) => Number(h.c
 
 export default {
   nombres: ['clima'],
+  reaccion: '⛅',
   descripcion: 'clima de una ciudad',
   uso: 'clima Buenos Aires',
   categoria: 'utilidad',

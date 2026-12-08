@@ -6,7 +6,8 @@ import { enviarVideo, enviarAlbum, enviarAudio } from './_medios.js'
 const P = PLATAFORMAS.tiktok
 
 export default {
-  nombres: ['tiktok', 'tt'],
+  nombres: ['tiktok', 'tt', 'ttk'],
+  reaccion: '🎬',
   categoria: 'descargas',
   descripcion: 'bajá un video o las fotos de un TikTok',
   uso: 'tiktok <enlace> [audio]',

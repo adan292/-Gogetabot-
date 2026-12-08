@@ -5,6 +5,7 @@ import { datos } from './_retos.js'
 
 export default {
   nombres: ['reto', 'dare'],
+  reaccion: '🎯',
   descripcion: 'un reto para cumplir',
   categoria: 'diversion',
   ejecutar: (m) => m.reply(`😈 ${negrita(fuenteTitulo('Reto'))}\n${chica(azar(datos.retos))}`)

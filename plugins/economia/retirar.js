@@ -6,6 +6,7 @@ import { CAT, yo, libro, titulo, num } from './_economia.js'
 
 export default {
   nombres: ['retirar', 'ret'],
+  reaccion: '🏧',
   ...CAT,
   descripcion: 'saca monedas del banco',
   uso: 'retirar 100|todo',

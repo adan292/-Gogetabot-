@@ -13,6 +13,7 @@ const sesionDe = (chat) => {
 
 export default {
   nombres: ['ia', 'gemini', 'preguntar'],
+  reaccion: '🤖',
   categoria: 'utilidad',
   descripcion: 'preguntale lo que quieras a la IA (seguí la conversación respondiendo a su mensaje)',
   uso: 'ia <pregunta>',

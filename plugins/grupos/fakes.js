@@ -7,6 +7,7 @@ const MAX_FAKES = 30
 
 export default {
   nombres: ['fakes'],
+  reaccion: '🕵️',
   ...SOLO_ADMIN,
   categoria: 'ajustes',
   descripcion: 'prefijos de país que el anti-fake saca al entrar',

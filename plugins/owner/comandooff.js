@@ -5,6 +5,7 @@ import { OWNER, entradaDe } from './_sistema.js'
 
 export default {
   nombres: ['comandooff'],
+  reaccion: '⛔',
   ...OWNER,
   descripcion: 'apaga un comando para todos',
   uso: 'comandooff trivia',

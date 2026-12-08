@@ -17,6 +17,7 @@ const jugando = new Set()
 
 export default {
   nombres: ['memoria'],
+  reaccion: '🧠',
   descripcion: 'memorizá la secuencia de emojis (cada ronda es más larga)',
   categoria: 'juegos',
   espera: 15,

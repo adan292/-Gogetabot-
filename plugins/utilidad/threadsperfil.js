@@ -6,6 +6,7 @@ const P = PLATAFORMAS.threads
 
 export default crearStalk({
   nombres: ['threadsperfil'],
+  reaccion: '🧵',
   plataforma: P,
   tipo: 'perfil de Threads',
   endpoint: 'threads',

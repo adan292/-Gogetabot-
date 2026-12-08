@@ -9,6 +9,7 @@ const MAX_PENDIENTES = 10
 
 export default {
   nombres: ['recordar', 'recordatorio'],
+  reaccion: '⏰',
   descripcion: 'te recuerda algo (hasta 7 días, sobrevive reinicios)',
   uso: 'recordar 10m texto',
   categoria: 'utilidad',

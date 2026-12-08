@@ -6,6 +6,7 @@ import { OWNER, idsDe } from './_sistema.js'
 
 export default {
   nombres: ['desbanusuario', 'unbanuser'],
+  reaccion: '🔓',
   ...OWNER,
   descripcion: 'saca a alguien de la lista negra',
   uso: 'desbanusuario @user',

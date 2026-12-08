@@ -4,6 +4,7 @@ import { PLUGINS, resolverPlugin, enviarJs, detalle } from './_plugins.js'
 
 export default {
   nombres: ['verplugin', 'getplugin', 'plugin'],
+  reaccion: '👁️',
   ...PLUGINS,
   descripcion: 'te manda el archivo .js de un plugin por nombre de comando o ruta',
   uso: 'verplugin <comando|categoría/nombre>',

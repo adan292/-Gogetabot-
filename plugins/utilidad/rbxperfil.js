@@ -6,6 +6,7 @@ const P = PLATAFORMAS.roblox
 
 export default crearStalk({
   nombres: ['rbxperfil', 'robloxperfil'],
+  reaccion: '🎮',
   plataforma: P,
   tipo: 'perfil de Roblox',
   endpoint: 'roblox',

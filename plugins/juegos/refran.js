@@ -20,6 +20,7 @@ const SPEC = {
 
 export default {
   nombres: ['refran', 'refranes', 'completa'],
+  reaccion: '📜',
   descripcion: 'completá el refrán antes que los demás',
   uso: 'refran [rondas]',
   categoria: 'juegos',

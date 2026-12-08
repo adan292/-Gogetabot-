@@ -12,6 +12,7 @@ const afinidad = (a, b) => {
 
 export default {
   nombres: ['ship'],
+  reaccion: '💘',
   soloGrupo: true,
   descripcion: 'compatibilidad de una pareja',
   uso: 'ship @user',

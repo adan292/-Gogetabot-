@@ -5,6 +5,7 @@ import { SOLO_ADMIN, jidLimpio, destino } from './_moderacion.js'
 
 export default {
   nombres: ['unwarn'],
+  reaccion: '♻️',
   ...SOLO_ADMIN,
   categoria: 'moderacion',
   descripcion: 'quita una advertencia',

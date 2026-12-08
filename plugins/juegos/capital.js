@@ -21,6 +21,7 @@ const SPEC = {
 
 export default {
   nombres: ['capital', 'capitales'],
+  reaccion: '🌍',
   descripcion: 'adiviná la capital del país (con pistas, rondas y dificultad)',
   uso: 'capital [rondas] [facil|medio|dificil]',
   categoria: 'juegos',

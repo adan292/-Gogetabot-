@@ -6,6 +6,7 @@ const P = PLATAFORMAS.github
 
 export default crearStalk({
   nombres: ['ghperfil', 'githubperfil'],
+  reaccion: '🐙',
   plataforma: P,
   tipo: 'repositorio de GitHub',
   endpoint: 'github',

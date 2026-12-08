@@ -4,6 +4,7 @@ import { SOLO_ADMIN } from './_moderacion.js'
 
 export default {
   nombres: ['unban'],
+  reaccion: '🔓',
   ...SOLO_ADMIN,
   categoria: 'moderacion',
   descripcion: 'quita a alguien de los baneados',

@@ -23,6 +23,7 @@ const convertir = (valor, de, a) => {
 
 export default {
   nombres: ['convertir', 'conv'],
+  reaccion: '🔄',
   descripcion: 'convierte unidades',
   uso: 'convertir 10 km mi',
   categoria: 'utilidad',

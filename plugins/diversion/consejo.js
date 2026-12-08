@@ -24,6 +24,7 @@ const CONSEJOS = [
 
 export default {
   nombres: ['consejo', 'tip'],
+  reaccion: '💡',
   descripcion: 'un consejo útil para el día',
   categoria: 'diversion',
   ejecutar: (m) => m.reply(`💡 ${azar(CONSEJOS)}`)

@@ -5,6 +5,7 @@ import { SUB, esDueno, numeroPedido } from './_control.js'
 
 export default {
   nombres: ['stopbot', 'pausarbot'],
+  reaccion: '⏹️',
   descripcion: 'pausa un sub-bot sin borrar su sesión',
   uso: '<numero>',
   espera: 3,

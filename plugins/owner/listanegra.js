@@ -5,6 +5,7 @@ import { OWNER } from './_sistema.js'
 
 export default {
   nombres: ['listanegra'],
+  reaccion: '📋',
   ...OWNER,
   descripcion: 'usuarios bloqueados del bot',
   ejecutar: (m) => {

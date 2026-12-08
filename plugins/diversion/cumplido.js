@@ -19,6 +19,7 @@ const CUMPLIDOS = [
 
 export default {
   nombres: ['cumplido', 'halago'],
+  reaccion: '🌟',
   descripcion: 'le tira un cumplido a alguien',
   uso: 'cumplido @user',
   categoria: 'diversion',

@@ -8,6 +8,7 @@ const AYUDA = 100
 
 export default {
   nombres: ['limosna'],
+  reaccion: '🥺',
   ...CAT,
   descripcion: 'una mano si te quedaste casi sin monedas',
   ejecutar: (m) => {

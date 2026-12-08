@@ -5,6 +5,7 @@ import { OWNER } from './_sistema.js'
 
 export default {
   nombres: ['errores'],
+  reaccion: '🐛',
   ...OWNER,
   descripcion: 'últimos errores de comandos',
   ejecutar: (m) => {

@@ -6,6 +6,7 @@ const P = PLATAFORMAS.youtube
 
 export default crearStalk({
   nombres: ['ytperfil'],
+  reaccion: '▶️',
   plataforma: P,
   tipo: 'canal de YouTube',
   endpoint: 'youtube',

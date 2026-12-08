@@ -5,6 +5,7 @@ import { plata } from './_internet.js'
 
 export default {
   nombres: ['dolar', 'dólar'],
+  reaccion: '💵',
   descripcion: 'cotización del dólar',
   categoria: 'utilidad',
   espera: 10,

@@ -13,6 +13,7 @@ const fecha = (t) => new Date(t).toLocaleDateString('es-AR')
 
 export default {
   nombres: ['limpiarfantasmas'],
+  reaccion: '🧹',
   ...ADMIN,
   categoria: 'moderacion',
   descripcion: 'saca a quienes llevan días sin escribir (pide confirmación)',

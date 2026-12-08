@@ -18,6 +18,7 @@ const limpio = (t) => normalizar(t).replace(/\s+/g, ' ').trim()
 
 export default {
   nombres: ['tipeo', 'escribir'],
+  reaccion: '⌨️',
   descripcion: 'carrera de tipeo: gana quien escribe primero la frase',
   categoria: 'juegos',
   espera: 10,

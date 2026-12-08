@@ -8,7 +8,8 @@ import { bot, sock } from '../../src/contexto.js'
 import { OWNER } from './_sistema.js'
 
 export default {
-  nombres: ['estadisticas', 'stats'],
+  nombres: ['estadisticas', 'estadísticas', 'stats'],
+  reaccion: '📊',
   ...OWNER,
   descripcion: 'uso y estado general del bot',
   ejecutar: async (m) => {

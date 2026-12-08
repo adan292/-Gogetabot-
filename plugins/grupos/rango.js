@@ -6,6 +6,7 @@ import { identidad, objetivo, usuario } from '../../src/util.js'
 
 export default {
   nombres: ['rango', 'miactividad'],
+  reaccion: '📊',
   soloGrupo: true,
   categoria: 'grupos',
   descripcion: 'tu puesto y tus mensajes en el grupo (o los de alguien)',

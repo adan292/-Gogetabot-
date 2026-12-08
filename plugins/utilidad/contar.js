@@ -4,6 +4,7 @@ import { CAT } from './_codigos.js'
 
 export default {
   nombres: ['contar'],
+  reaccion: '🔢',
   ...CAT,
   descripcion: 'cuenta caracteres, palabras y líneas',
   uso: 'contar texto',

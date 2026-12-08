@@ -39,7 +39,6 @@ export const crearStore = (archivo, { espera = 2000 } = {}) => {
     if (escribiendo || revision === guardada) return
     escribiendo = true
     const objetivo = revision
-    let fallo = false
     try {
       await fs.promises.mkdir(path.dirname(archivo), { recursive: true })
       await fs.promises.writeFile(temporal, JSON.stringify(datos))
@@ -50,7 +49,6 @@ export const crearStore = (archivo, { espera = 2000 } = {}) => {
         await fs.promises.unlink(temporal).catch(() => {})
       }
     } catch (error) {
-      fallo = true
       console.error(`[store ${archivo}]`, error.message)
     }
     escribiendo = false

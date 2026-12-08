@@ -4,6 +4,7 @@ import { SOLO_ADMIN } from './_moderacion.js'
 
 export default {
   nombres: ['setreglas'],
+  reaccion: '📜',
   ...SOLO_ADMIN,
   categoria: 'ajustes',
   descripcion: 'define las reglas',

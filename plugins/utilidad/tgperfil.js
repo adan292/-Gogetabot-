@@ -6,6 +6,7 @@ const P = PLATAFORMAS.telegram
 
 export default crearStalk({
   nombres: ['tgperfil', 'telegramperfil'],
+  reaccion: '✈️',
   plataforma: P,
   tipo: 'canal o grupo de Telegram',
   endpoint: 'telegram',

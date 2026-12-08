@@ -6,6 +6,7 @@ import { OWNER } from './_sistema.js'
 
 export default {
   nombres: ['modo'],
+  reaccion: '🔧',
   ...OWNER,
   descripcion: 'modo público o privado del bot',
   uso: 'modo publico|privado',

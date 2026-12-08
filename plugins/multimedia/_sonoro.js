@@ -1,6 +1,4 @@
 // Zyrix Bot © Axelix09
-import { randomBytes } from 'node:crypto'
-import { content } from '@axel-dev09/zyrix'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -171,11 +169,6 @@ export const sonoroRecordado = (id, sticker = null) => {
   return (porHash && stickersSonoros.get(porHash)) || null
 }
 
-const subirMedio = async (datos, tipo, mimetype) => {
-  const { url, directPath, mediaKey, fileEncSha256, fileSha256, fileLength } = await sock.uploadMedia(datos, tipo)
-  return { url, directPath, mediaKey, fileEncSha256, fileSha256, fileLength, mimetype, mediaKeyTimestamp: Math.floor(Date.now() / 1000) }
-}
-
 export const enviarSonoro = async (chat, { sticker, audio, seconds, quoted }) => {
   if (!Buffer.isBuffer(sticker) || !sticker.length) throw new Error('el sticker quedó vacío.')
   if (!Buffer.isBuffer(audio) || !audio.length) throw new Error('el audio quedó vacío.')
@@ -187,22 +180,15 @@ export const enviarSonoro = async (chat, { sticker, audio, seconds, quoted }) =>
   }
   if (!esWebpAnimado(sticker)) throw new Error('WhatsApp solo reproduce el audio de un sticker animado.')
   const segundos = Math.min(Math.max(Math.round(seconds || DURACION_MAXIMA), 1), DURACION_MAXIMA)
-  const [stickerSubido, audioSubido] = await Promise.all([
-    subirMedio(sticker, 'sticker', 'image/webp'),
-    subirMedio(audio, 'audio', 'audio/ogg; codecs=opus')
-  ])
-  const message = content.buildMessage({
-    stickerMessage: {
-      ...stickerSubido,
-      isAnimated: true,
-      audioMessage: { ...audioSubido, seconds: segundos }
-    }
-  }, { quoted })
-  const enviado = await sock.sendMessage(chat, {
-    audioStickerMessage: { message },
-    messageContextInfo: { messageSecret: randomBytes(32) }
-  }, { waitAck: true, expiration: 0 })
-  recordarSonoro(enviado?.key?.id, message.stickerMessage, audio)
+  const enviado = await sock.sendAudioSticker(chat, {
+    sticker,
+    audio,
+    audioMimetype: 'audio/ogg; codecs=opus',
+    audioSeconds: segundos,
+    quoted,
+    waitAck: true
+  })
+  if (enviado?.key?.id) recordarSonoro(enviado.key.id, { audioMessage: { seconds: segundos } }, audio)
   return enviado
 }
 

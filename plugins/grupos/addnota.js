@@ -8,6 +8,7 @@ const MAX_NOTAS = 30
 
 export default {
   nombres: ['addnota'],
+  reaccion: '📝',
   ...SOLO_ADMIN,
   descripcion: 'guarda una nota para el grupo',
   uso: 'addnota nombre texto',

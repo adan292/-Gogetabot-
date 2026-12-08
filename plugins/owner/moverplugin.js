@@ -5,6 +5,7 @@ import { PLUGINS, CARPETA_PLUGINS, resolverPlugin, categoriaValida, cargar, desc
 
 export default {
   nombres: ['moverplugin', 'moveplugin'],
+  reaccion: '📦',
   ...PLUGINS,
   descripcion: 'mueve un plugin a otra categoría',
   uso: 'moverplugin <comando|categoría/nombre> <categoría destino>',

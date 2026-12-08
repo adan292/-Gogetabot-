@@ -3,6 +3,7 @@ import { bot } from '../../src/contexto.js'
 
 export default {
   nombres: ['ping', 'p'],
+  reaccion: '📶',
   descripcion: 'latencia del bot',
   categoria: 'utilidad',
   ejecutar: async (m) => {

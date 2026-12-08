@@ -1,7 +1,7 @@
 // Zyrix Bot © Axelix09
 import { PLATAFORMAS, ficha } from './_ficha.js'
 import { tarea, entradaTexto } from './_descarga.js'
-import { enviarVideo, enviarImagen, enviarAlbum } from './_medios.js'
+import { enviarVideo, enviarImagenTexto, enviarAlbum } from './_medios.js'
 import { sock, cfg } from '../../src/contexto.js'
 import { saldo, dinero } from '../../src/economia.js'
 import { identidad, mezclar } from '../../src/util.js'
@@ -14,6 +14,7 @@ const MAX_BUSQUEDA = 4
 
 export default {
   nombres: ['pinterest', 'pin'],
+  reaccion: '📌',
   categoria: 'descargas',
   descripcion: 'bajá un pin o buscá imágenes en Pinterest',
   uso: 'pinterest <enlace|búsqueda>',
@@ -37,7 +38,7 @@ export default {
         if (precio > 0 && tengo < precio) throw new Error(`Necesitás ${dinero(precio)} para descargar videos (tenés ${dinero(tengo)}).`)
         return enviarVideo(m, r.video, texto, ENCABEZADOS)
       }
-      await enviarImagen(m, r.image, texto, ENCABEZADOS).catch(() => sock.sendText(m.chat, texto, { quoted: m.event }))
+      await enviarImagenTexto(m, r.image, texto, ENCABEZADOS)
       return { cobro: false }
     }
   })

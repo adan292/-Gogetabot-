@@ -39,6 +39,7 @@ const pizarra = (cuenta) => {
 
 export default {
   nombres: ['mates', 'math'],
+  reaccion: '➗',
   descripcion: 'carrera de cuentas: el más rápido gana',
   uso: 'mates facil|medio|dificil',
   categoria: 'juegos',

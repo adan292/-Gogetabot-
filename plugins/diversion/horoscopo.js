@@ -32,6 +32,7 @@ const hash = (texto) => {
 
 export default {
   nombres: ['horoscopo', 'signo'],
+  reaccion: '♓',
   descripcion: 'tu horóscopo de hoy (cambia cada día)',
   uso: 'horoscopo leo',
   categoria: 'diversion',

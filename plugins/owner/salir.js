@@ -4,6 +4,7 @@ import { OWNER } from './_control.js'
 
 export default {
   nombres: ['salir'],
+  reaccion: '🚪',
   ...OWNER,
   soloGrupo: true,
   descripcion: 'el bot sale del grupo',

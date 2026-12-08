@@ -6,6 +6,7 @@ import { SOLO_ADMIN, BLOQUEABLES } from './_gestion.js'
 
 export default {
   nombres: ['desactivar'],
+  reaccion: '⛔',
   ...SOLO_ADMIN,
   categoria: 'ajustes',
   descripcion: 'apaga una categoría de comandos en el grupo',

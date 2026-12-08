@@ -4,6 +4,7 @@ import { detalleComando } from './_pantallas.js'
 
 export default {
   nombres: ['comando', 'cmd'],
+  reaccion: '📖',
   descripcion: 'detalle de un comando',
   uso: 'comando kick',
   categoria: 'utilidad',

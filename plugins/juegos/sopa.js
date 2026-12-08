@@ -79,6 +79,7 @@ const dibujar = (grilla) => mono(grilla.map((fila) => fila.map((c) => c.toUpperC
 
 export default {
   nombres: ['sopa', 'sopadeletras'],
+  reaccion: '🔡',
   soloGrupo: true,
   descripcion: 'sopa de letras: encontrá las palabras escondidas en la grilla',
   uso: 'sopa',

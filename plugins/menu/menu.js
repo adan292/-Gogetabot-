@@ -7,6 +7,7 @@ import { enviarTexto } from './_envio.js'
 
 export default {
   nombres: ['menu', 'help', 'ayuda'],
+  reaccion: '📖',
   descripcion: 'menú por categorías, con detalle de cada comando',
   uso: 'menu [categoría|comando|completo]',
   categoria: 'utilidad',

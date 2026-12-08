@@ -4,6 +4,7 @@ import { OWNER } from './_avanzado.js'
 
 export default {
   nombres: ['guardar'],
+  reaccion: '💾',
   ...OWNER,
   descripcion: 'fuerza el guardado de datos',
   ejecutar: (m) => {

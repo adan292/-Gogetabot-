@@ -7,6 +7,7 @@ import { OWNER, idsDe } from './_sistema.js'
 
 export default {
   nombres: ['banusuario', 'banuser'],
+  reaccion: '🔨',
   ...OWNER,
   descripcion: 'bloquea a un usuario en todo el bot',
   uso: 'banusuario @user',

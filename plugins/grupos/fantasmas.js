@@ -7,6 +7,7 @@ const DIA = 86400000
 
 export default {
   nombres: ['fantasmas', 'inactivos'],
+  reaccion: '👻',
   ...SOLO_ADMIN,
   categoria: 'moderacion',
   descripcion: 'miembros sin actividad',

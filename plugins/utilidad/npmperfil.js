@@ -6,6 +6,7 @@ const P = PLATAFORMAS.npm
 
 export default crearStalk({
   nombres: ['npmperfil'],
+  reaccion: '📦',
   plataforma: P,
   tipo: 'paquete de npm',
   endpoint: 'npm',

@@ -6,6 +6,7 @@ import { SOLO_ADMIN } from './_moderacion.js'
 
 export default {
   nombres: ['solicitudes'],
+  reaccion: '📥',
   ...SOLO_ADMIN,
   categoria: 'moderacion',
   descripcion: 'solicitudes pendientes para entrar',

@@ -4,6 +4,7 @@ import { propios } from './_herramientas.js'
 
 export default {
   nombres: ['recordatorios', 'misrecordatorios'],
+  reaccion: '⏰',
   descripcion: 'tus recordatorios pendientes',
   categoria: 'utilidad',
   ejecutar: (m) => {

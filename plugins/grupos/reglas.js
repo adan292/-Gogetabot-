@@ -5,6 +5,7 @@ import { SOLO_GRUPO } from './_moderacion.js'
 
 export default {
   nombres: ['reglas'],
+  reaccion: '📜',
   ...SOLO_GRUPO,
   descripcion: 'reglas del grupo',
   ejecutar: (m) => {

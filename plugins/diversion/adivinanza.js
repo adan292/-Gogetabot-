@@ -19,6 +19,7 @@ const SPEC = {
 
 export default {
   nombres: ['adivinanza'],
+  reaccion: '🤔',
   descripcion: 'adivinanza: gana el más rápido (con pista y rondas)',
   uso: 'adivinanza [rondas]',
   categoria: 'diversion',

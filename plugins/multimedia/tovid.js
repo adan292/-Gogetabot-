@@ -5,6 +5,7 @@ import { ffmpeg, esVideo, esImagen, conArchivo, adjunto } from './_multimedia.js
 
 export default {
   nombres: ['tovid', 'mp4'],
+  reaccion: '🎬',
   descripcion: 'convierte GIF/video a MP4 o anima una imagen por 4 segundos',
   uso: 'tovid (adjuntá o respondé el archivo)',
   categoria: 'multimedia',

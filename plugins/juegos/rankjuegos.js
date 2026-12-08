@@ -40,6 +40,7 @@ const temporada = () => {
 
 export default {
   nombres: ['rankjuegos', 'topjuegos', 'rankingjuegos'],
+  reaccion: '🏆',
   descripcion: 'ranking de juegos: semanal del grupo, global o temporada mensual',
   uso: 'rankjuegos [global|temporada]',
   categoria: 'juegos',

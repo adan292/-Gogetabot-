@@ -20,6 +20,7 @@ const SPEC = {
 
 export default {
   nombres: ['quiensoy', 'personaje'],
+  reaccion: '🕵️',
   descripcion: 'adiviná el personaje con tres pistas (el premio baja con cada pista)',
   uso: 'quiensoy [rondas]',
   categoria: 'juegos',

@@ -19,6 +19,7 @@ const factores = (n) => {
 
 export default {
   nombres: ['primo', 'factores'],
+  reaccion: '🔢',
   ...CAT,
   descripcion: 'dice si un número es primo y lo descompone en factores',
   uso: 'primo 360',

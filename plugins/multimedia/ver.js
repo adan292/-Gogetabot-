@@ -6,6 +6,7 @@ const opciones = (m) => ({ quoted: m.event })
 
 export default {
   nombres: ['ver', 'view'],
+  reaccion: '👁️',
   descripcion: 'muestra una imagen, video, audio o sticker temporal',
   uso: 'ver (respondé a una imagen, video, audio o sticker temporal)',
   categoria: 'multimedia',

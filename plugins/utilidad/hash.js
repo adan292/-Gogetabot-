@@ -7,6 +7,7 @@ const ALGORITMOS = ['md5', 'sha1', 'sha256', 'sha512']
 
 export default {
   nombres: ['hash'],
+  reaccion: '#️⃣',
   ...CAT,
   descripcion: 'calcula el hash de un texto',
   uso: 'hash sha256 texto',

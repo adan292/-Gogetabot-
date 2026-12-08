@@ -21,6 +21,7 @@ const mejorCompania = (id) => {
 
 export default {
   nombres: ['afecto', 'miafecto'],
+  reaccion: '💞',
   categoria: 'reacciones',
   descripcion: 'tu historial de reacciones: lo que diste y lo que recibiste',
   uso: 'afecto [@user]',

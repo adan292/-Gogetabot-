@@ -4,6 +4,7 @@ import { CAT } from './_codigos.js'
 
 export default {
   nombres: ['porcentaje', 'porc'],
+  reaccion: '💯',
   ...CAT,
   descripcion: 'calcula porcentajes',
   uso: 'porcentaje 20 de 150',

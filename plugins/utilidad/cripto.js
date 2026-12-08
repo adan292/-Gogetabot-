@@ -7,6 +7,7 @@ const CRIPTOS = { btc: 'bitcoin', eth: 'ethereum', usdt: 'tether', sol: 'solana'
 
 export default {
   nombres: ['cripto', 'crypto'],
+  reaccion: '📈',
   descripcion: 'precio de una criptomoneda',
   uso: 'cripto btc',
   categoria: 'utilidad',

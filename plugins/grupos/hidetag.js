@@ -3,6 +3,7 @@ import { SOLO_ADMIN } from './_moderacion.js'
 
 export default {
   nombres: ['hidetag', 'avisar'],
+  reaccion: '📢',
   ...SOLO_ADMIN,
   descripcion: 'avisa a todos sin mostrar menciones',
   uso: 'hidetag mensaje',

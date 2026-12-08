@@ -6,6 +6,7 @@ import { SOLO_ADMIN, destino } from './_moderacion.js'
 
 export default {
   nombres: ['unmute', 'desilenciar'],
+  reaccion: '🔊',
   ...SOLO_ADMIN,
   categoria: 'moderacion',
   descripcion: 'deja de silenciar',

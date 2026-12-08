@@ -6,6 +6,7 @@ const P = PLATAFORMAS.minecraft
 
 export default crearStalk({
   nombres: ['mcperfil'],
+  reaccion: '⛏️',
   plataforma: P,
   tipo: 'cuenta de Minecraft',
   endpoint: 'minecraft',

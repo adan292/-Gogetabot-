@@ -15,6 +15,7 @@ const TIEMPO = 60000
 
 export default {
   nombres: ['numerogrupal', 'adivinagrupal'],
+  reaccion: '🔢',
   descripcion: 'adiviná entre todos el número del 1 al 100 (más alto / más bajo)',
   categoria: 'juegos',
   espera: 10,

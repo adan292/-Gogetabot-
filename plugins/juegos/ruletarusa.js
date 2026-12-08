@@ -20,6 +20,7 @@ const tambor = (tiro, bang) => {
 
 export default {
   nombres: ['ruletarusa', 'rr'],
+  reaccion: '🔫',
   soloGrupo: true,
   descripcion: 'ruleta rusa de grupo: el pozo es para los que sobreviven',
   uso: 'ruletarusa 50',

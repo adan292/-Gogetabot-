@@ -6,6 +6,7 @@ const P = PLATAFORMAS.kick
 
 export default crearStalk({
   nombres: ['kickperfil'],
+  reaccion: '👢',
   plataforma: P,
   tipo: 'canal de Kick',
   endpoint: 'kick',

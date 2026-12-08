@@ -3,17 +3,19 @@ import { PLUGINS, resolverPlugin, listaRutas, cargar } from './_plugins.js'
 
 export default {
   nombres: ['recargarplugin', 'reloadplugin', 'recargar'],
+  reaccion: '🔄',
   ...PLUGINS,
   descripcion: 'recarga un plugin, una categoría o todos desde el disco',
   uso: 'recargarplugin <comando|categoría|todo>',
   ejecutar: async (m) => {
     const objetivo = String(m.args[0] || '').trim().toLowerCase()
     if (!objetivo) return m.reply('Uso: recargarplugin <comando|categoría|todo>')
-    if (objetivo !== 'todo' && !resolverPlugin(objetivo)) {
+    const todo = ['todo', 'all', 'todos'].includes(objetivo)
+    if (!todo && !resolverPlugin(objetivo)) {
       const rutas = await listaRutas(objetivo)
       if (!rutas) return m.reply('No encontré ese comando, plugin o categoría.')
     }
-    const rutas = objetivo === 'todo' ? await listaRutas('todo') : await listaRutas(objetivo)
+    const rutas = todo ? await listaRutas('todo') : await listaRutas(objetivo)
     if (!rutas?.length) {
       const ruta = resolverPlugin(objetivo)
       if (!ruta) return m.reply('No encontré ese comando, plugin o categoría.')

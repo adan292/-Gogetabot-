@@ -7,6 +7,7 @@ const P = PLATAFORMAS.threads
 
 export default {
   nombres: ['threads', 'hilos'],
+  reaccion: '🧵',
   categoria: 'descargas',
   descripcion: 'bajá el video o la foto de un post de Threads',
   uso: 'threads <enlace>',

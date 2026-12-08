@@ -5,6 +5,7 @@ import { SOLO_GRUPO } from './_info.js'
 
 export default {
   nombres: ['infogrupo', 'grupo'],
+  reaccion: 'ℹ️',
   ...SOLO_GRUPO,
   descripcion: 'datos del grupo',
   ejecutar: async (m) => {

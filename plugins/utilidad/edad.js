@@ -23,6 +23,7 @@ export const calcularEdad = (nacimiento, hoy = new Date()) => {
 
 export default {
   nombres: ['edad'],
+  reaccion: '🎂',
   ...CAT,
   descripcion: 'calcula una edad y cuánto falta para el cumple',
   uso: 'edad 15/03/1995',

@@ -6,6 +6,7 @@ import { SOLO_GRUPO } from './_info.js'
 
 export default {
   nombres: ['sorteo'],
+  reaccion: '🎉',
   ...SOLO_GRUPO,
   descripcion: 'sortea un miembro (sin admins)',
   uso: 'sorteo [premio] [admins]',

@@ -20,6 +20,7 @@ const mano = (a, b) => `${EMOJI[a]} ${a}   vs   ${b} ${EMOJI[b]}`
 
 export default {
   nombres: ['ppt', 'piedrapapeltijera', 'rps'],
+  reaccion: '✌️',
   soloGrupo: true,
   descripcion: 'piedra, papel o tijera contra alguien (con apuesta opcional y revancha)',
   uso: 'ppt @user [apuesta]',

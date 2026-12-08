@@ -6,6 +6,7 @@ import { CAT, yo } from './_economia.js'
 
 export default {
   nombres: ['bancoauto', 'autorenovar'],
+  reaccion: '🏦',
   ...CAT,
   descripcion: 'activa o desactiva la renovación automática del banco',
   uso: 'bancoauto on|off',

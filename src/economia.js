@@ -133,6 +133,87 @@ export const ranking = (n = 10) =>
     .sort((a, b) => b[1].total - a[1].total)
     .slice(0, n)
 
+export const ITEMS = {
+  escudo: { icono: '🛡️', nombre: 'Escudo de racha', precio: 600, detalle: 'protege tu racha del diario una vez (máximo 3)' },
+  espada: { icono: '⚔️', nombre: 'Espada de duelo', precio: 500, detalle: '+12 de golpe en cada duelo (una por duelo, máximo 5)' },
+  pocion: { icono: '🧪', nombre: 'Poción de vida', precio: 300, detalle: 'cura 30 de vida en los duelos (una por uso, máximo 5)' },
+  boost: { icono: '⚡', nombre: 'Boost x2', precio: 800, detalle: 'ingresos dobles por 24 horas' },
+  vip: { icono: '🎫', nombre: 'Pase VIP', precio: 1500, detalle: 'enfriamientos a la mitad por 24 horas' }
+}
+
+export const APILABLES = { escudo: 3, espada: 5, pocion: 5 }
+
+const DURACION_ITEM = 86400000
+
+export const regalarItem = (id, clave) => {
+  const item = ITEMS[clave]
+  if (!item) return null
+  const f = ficha(id)
+  const tope = APILABLES[clave]
+  if (tope) {
+    if ((f.items?.[clave] || 0) >= tope) return null
+    f.items = { ...f.items, [clave]: (f.items?.[clave] || 0) + 1 }
+  } else {
+    const claveHasta = clave === 'boost' ? 'boostHasta' : 'vipHasta'
+    const ahora = Date.now()
+    f[claveHasta] = Math.max(ahora, f[claveHasta] || 0) + DURACION_ITEM
+  }
+  almacen.marcar()
+  return item
+}
+
+export const comprarItem = (id, clave) => {
+  const item = ITEMS[clave]
+  if (!item) return null
+  const tope = APILABLES[clave]
+  if (tope && (ficha(id).items?.[clave] || 0) >= tope) return null
+  if (!cobrar(id, item.precio)) return null
+  return regalarItem(id, clave)
+}
+
+export const cuantosItems = (id, clave) => ficha(id).items?.[clave] || 0
+
+export const consumirItem = (id, clave) => {
+  const f = ficha(id)
+  if (!(f.items?.[clave] > 0)) return false
+  f.items = { ...f.items, [clave]: f.items[clave] - 1 }
+  almacen.marcar()
+  return true
+}
+
+export const escudos = (id) => cuantosItems(id, 'escudo')
+
+export const consumirEscudo = (id) => consumirItem(id, 'escudo')
+
+export const boostResto = (id) => {
+  const hasta = ficha(id).boostHasta || 0
+  return hasta > Date.now() ? hasta - Date.now() : 0
+}
+
+export const vipResto = (id) => {
+  const hasta = ficha(id).vipHasta || 0
+  return hasta > Date.now() ? hasta - Date.now() : 0
+}
+
+export const pagaDe = (id, monto) => (boostResto(id) ? Math.max(1, Math.floor(monto * 2)) : monto)
+
+export const enfriamientoDe = (id, ms) => (vipResto(id) ? Math.max(1000, Math.floor(ms / 2)) : ms)
+
+export const encarcelar = (id, ms, motivo) => {
+  const f = ficha(id)
+  f.carcel = Date.now() + ms
+  f.carcelMotivo = motivo || ''
+  almacen.marcar()
+}
+
+export const carcelResto = (id) => {
+  const f = datos[id]
+  if (!f?.carcel || f.carcel <= Date.now()) return 0
+  return f.carcel - Date.now()
+}
+
+export const motivoCarcel = (id) => datos[id]?.carcelMotivo || ''
+
 export const espera = (id, clave, ms) => {
   const f = ficha(id)
   const faltan = (f[clave] || 0) + ms - Date.now()

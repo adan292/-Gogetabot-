@@ -7,6 +7,7 @@ const P = PLATAFORMAS.mediafire
 
 export default {
   nombres: ['mediafire', 'mf'],
+  reaccion: '📦',
   categoria: 'descargas',
   descripcion: 'bajá un archivo de MediaFire',
   uso: 'mediafire <enlace>',

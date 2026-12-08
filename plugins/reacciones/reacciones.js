@@ -10,6 +10,7 @@ const bloque = (modo) =>
 
 export default {
   nombres: ['reacciones', 'reacts'],
+  reaccion: '🎭',
   categoria: 'reacciones',
   descripcion: 'todas las reacciones disponibles, por modo',
   ejecutar: (m) => {

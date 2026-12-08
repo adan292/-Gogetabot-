@@ -13,6 +13,7 @@ const aFecha = (texto) => {
 
 export default {
   nombres: ['faltan', 'cuentaregresiva'],
+  reaccion: '⏳',
   ...CAT,
   descripcion: 'cuántos días faltan para una fecha',
   uso: 'faltan 25/12',

@@ -4,6 +4,7 @@ import { OWNER } from './_control.js'
 
 export default {
   nombres: ['setnombre'],
+  reaccion: '✏️',
   ...OWNER,
   descripcion: 'cambia el nombre del bot',
   uso: 'setnombre texto',

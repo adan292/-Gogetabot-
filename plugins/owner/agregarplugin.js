@@ -17,6 +17,7 @@ const codigoDe = async (m) => {
 
 export default {
   nombres: ['agregarplugin', 'addplugin', 'instalarplugin'],
+  reaccion: '📥',
   ...PLUGINS,
   descripcion: 'crea un plugin desde un código respondido y lo carga al instante',
   uso: 'agregarplugin <categoría/nombre> (respondiendo al código o a un .js)',

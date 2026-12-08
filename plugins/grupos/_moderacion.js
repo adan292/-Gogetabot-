@@ -82,8 +82,9 @@ export const solicitudes = (accion, texto) => async (m) => {
   return m.reply(`${texto} ${ok.length} solicitud${ok.length > 1 ? 'es' : ''}.${aviso}`)
 }
 
-export const modoGrupo = (nombre, descripcion, uso, valores, accion) => ({
+export const modoGrupo = (nombre, descripcion, uso, valores, accion, emoji = '⚙️') => ({
   nombres: nombre,
+  reaccion: emoji,
   ...ADMIN,
   descripcion,
   uso,

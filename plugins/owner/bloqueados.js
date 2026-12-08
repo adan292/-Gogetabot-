@@ -5,6 +5,7 @@ import { OWNER } from './_control.js'
 
 export default {
   nombres: ['bloqueados'],
+  reaccion: '🚫',
   ...OWNER,
   descripcion: 'contactos que el bot tiene bloqueados',
   ejecutar: async (m) => {

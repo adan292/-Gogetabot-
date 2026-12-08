@@ -11,6 +11,7 @@ const TEMAS = ['green', 'white', 'black', 'pink', 'blue', 'red', 'yellow', 'purp
 
 export default {
   nombres: ['brat'],
+  reaccion: '🎨',
   categoria: 'multimedia',
   descripcion: 'sticker estilo brat con tu texto (opcional: brat rojo <texto>)',
   uso: 'brat [color] <texto>',

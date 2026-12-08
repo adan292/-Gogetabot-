@@ -6,6 +6,7 @@ const P = PLATAFORMAS.twitter
 
 export default crearStalk({
   nombres: ['twperfil', 'xperfil'],
+  reaccion: '🐦',
   plataforma: P,
   tipo: 'perfil de X',
   endpoint: 'twitter',

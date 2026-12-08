@@ -4,6 +4,7 @@ import { OWNER } from './_control.js'
 
 export default {
   nombres: ['setestado'],
+  reaccion: '🌐',
   ...OWNER,
   descripcion: 'cambia el estado del bot',
   uso: 'setestado texto',

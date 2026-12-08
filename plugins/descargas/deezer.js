@@ -1,7 +1,7 @@
 // Zyrix Bot © Axelix09
 import { PLATAFORMAS, ficha } from './_ficha.js'
 import { tarea, entradaTexto } from './_descarga.js'
-import { enviarAudio, enviarImagen } from './_medios.js'
+import { enviarAudio, enviarImagenTexto } from './_medios.js'
 import { identidad } from '../../src/util.js'
 import { sock } from '../../src/contexto.js'
 
@@ -30,6 +30,7 @@ const elegida = (m, numero) => {
 
 export default {
   nombres: ['deezer', 'dz'],
+  reaccion: '🎧',
   categoria: 'descargas',
   descripcion: 'buscá una canción en Deezer y bajá su audio (30 s)',
   uso: 'deezer <canción|número>',
@@ -70,7 +71,7 @@ export default {
         ]
       })
       const portada = track.album?.cover_xl || track.album?.cover
-      if (portada) await enviarImagen(m, portada, texto).catch(() => m.reply(texto))
+      if (portada) await enviarImagenTexto(m, portada, texto)
       else await m.reply(texto)
       const archivo = `${track.artist?.name ? `${track.artist.name} - ` : ''}${track.title}`.replace(/[\\/:*?"<>|]/g, '').slice(0, 80)
       return enviarAudio(m, track.preview, { fileName: `${archivo}.mp3` })

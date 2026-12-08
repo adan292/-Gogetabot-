@@ -27,6 +27,7 @@ const apuestaDe = (args) => {
 
 export default {
   nombres: ['trivia'],
+  reaccion: '❓',
   descripcion: 'preguntas de trivia por categoría (opcional: pozo con apuesta)',
   uso: 'trivia [rondas] [categoria] [apuesta]',
   categoria: 'juegos',

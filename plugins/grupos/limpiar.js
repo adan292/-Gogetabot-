@@ -6,6 +6,7 @@ import { ADMIN, recientes } from './_gestion.js'
 
 export default {
   nombres: ['limpiar', 'purgar'],
+  reaccion: '🧹',
   ...ADMIN,
   categoria: 'moderacion',
   descripcion: 'borra los últimos mensajes (o los de alguien)',

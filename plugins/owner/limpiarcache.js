@@ -4,6 +4,7 @@ import { OWNER } from './_sistema.js'
 
 export default {
   nombres: ['limpiarcache', 'clearcache'],
+  reaccion: '🧹',
   ...OWNER,
   descripcion: 'limpia cooldowns y cachés del bot',
   ejecutar: (m) => {

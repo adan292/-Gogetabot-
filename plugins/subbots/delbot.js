@@ -6,6 +6,7 @@ import { SUB, esDueno, numeroPedido } from './_control.js'
 
 export default {
   nombres: ['delbot', 'borrarbot'],
+  reaccion: '🗑️',
   descripcion: 'borra la sesión de un sub-bot (logout y elimina archivos)',
   uso: '<numero>',
   espera: 3,

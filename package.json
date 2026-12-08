@@ -2,21 +2,30 @@
   "name": "zyrix-bot",
   "version": "4.5.0",
   "description": "Bot de WhatsApp moderno hecho con Zyrix",
+  "license": "UNLICENSED",
   "type": "module",
   "main": "index.js",
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=18.17"
   },
   "scripts": {
     "start": "node index.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "lint": "eslint .",
+    "analisis": "node scripts/analisis.mjs",
+    "check": "npm run lint && npm run analisis && npm test"
   },
   "dependencies": {
-    "@axel-dev09/zyrix": "0.20.1",
+    "@axel-dev09/zyrix": "github:Axelix09/zyrix#61de6a9",
     "axios": "^1.7.7",
     "cheerio": "^1.0.0",
     "mongodb": "^6.9.0",
     "node-fetch": "^3.3.2",
     "yt-search": "^2.12.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^16.5.0"
   }
 }

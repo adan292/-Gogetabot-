@@ -5,6 +5,7 @@ import { ffmpeg, esVideo, esAudio, conArchivo, adjunto } from './_multimedia.js'
 
 export default {
   nombres: ['toogg', 'ptt'],
+  reaccion: '🎙️',
   descripcion: 'convierte audio/video en una nota de voz OGG/Opus (máx. 20 s)',
   uso: 'toogg (adjuntá o respondé un audio/video)',
   categoria: 'multimedia',

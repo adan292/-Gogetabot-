@@ -4,6 +4,7 @@ import { OWNER } from './_control.js'
 
 export default {
   nombres: ['unirse'],
+  reaccion: '🤝',
   ...OWNER,
   descripcion: 'el bot entra a un grupo con link',
   uso: 'unirse link',

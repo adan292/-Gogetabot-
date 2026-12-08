@@ -9,6 +9,7 @@ import { ffmpeg } from './_multimedia.js'
 
 export default {
   nombres: ['attp'],
+  reaccion: '🖌️',
   categoria: 'multimedia',
   descripcion: 'tu texto animado como sticker',
   uso: 'attp <texto>',

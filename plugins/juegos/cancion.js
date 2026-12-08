@@ -173,6 +173,7 @@ const tituloLimpio = (t) => String(t).split('(')[0].split('[')[0].replace(/offic
 
 export default {
   nombres: ['cancion', 'adivinacancion'],
+  reaccion: '🎵',
   descripcion: 'suena un fragmento y adivinás la canción (requiere ffmpeg en el host)',
   uso: 'cancion',
   categoria: 'juegos',

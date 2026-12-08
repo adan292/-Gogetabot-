@@ -1,12 +1,13 @@
 // Zyrix Bot © Axelix09
 import { PLATAFORMAS, ficha } from './_ficha.js'
 import { tarea, entradaTexto } from './_descarga.js'
-import { enviarImagen } from './_medios.js'
+import { enviarImagenTexto } from './_medios.js'
 
 const P = PLATAFORMAS.instagram
 
 export default {
   nombres: ['igperfil', 'igstalk'],
+  reaccion: '📸',
   categoria: 'descargas',
   descripcion: 'datos públicos de un perfil de Instagram',
   uso: 'igperfil <usuario>',
@@ -30,7 +31,7 @@ export default {
         ]
       })
       if (!r.avatar) return m.reply(texto)
-      return enviarImagen(m, r.avatar, texto).catch(() => m.reply(texto))
+      return enviarImagenTexto(m, r.avatar, texto)
     }
   })
 }

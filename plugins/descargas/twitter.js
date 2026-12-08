@@ -7,6 +7,7 @@ const P = PLATAFORMAS.twitter
 
 export default {
   nombres: ['twitter', 'x', 'tw'],
+  reaccion: '🐦',
   categoria: 'descargas',
   descripcion: 'bajá el video o las fotos de un post de X (Twitter)',
   uso: 'twitter <enlace> [audio]',

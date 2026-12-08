@@ -7,6 +7,7 @@ import { SOLO_GRUPO, jidLimpio } from './_moderacion.js'
 
 export default {
   nombres: ['warns', 'advertencias'],
+  reaccion: '⚠️',
   ...SOLO_GRUPO,
   categoria: 'moderacion',
   descripcion: 'ver advertencias del grupo o de alguien',

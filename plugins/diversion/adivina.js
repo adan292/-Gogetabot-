@@ -8,6 +8,7 @@ const adivinando = new Set()
 
 export default {
   nombres: ['adivina', 'adivinanumero'],
+  reaccion: '🔢',
   descripcion: 'adiviná el número entre 1 y 100 con 7 intentos',
   categoria: 'diversion',
   espera: 15,

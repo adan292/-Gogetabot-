@@ -6,6 +6,7 @@ import { SUB } from './_control.js'
 
 export default {
   nombres: ['setprimary', 'primario'],
+  reaccion: '🧠',
   descripcion: 'elige qué bot responde en este grupo (principal o un sub-bot)',
   uso: '<numero> | ninguno',
   soloGrupo: true,

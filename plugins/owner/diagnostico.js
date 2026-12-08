@@ -5,6 +5,7 @@ import { OWNER } from './_sistema.js'
 
 export default {
   nombres: ['diagnostico', 'devinfo'],
+  reaccion: '🩺',
   ...OWNER,
   descripcion: 'diagnóstico técnico de conexión y proceso',
   ejecutar: (m) => {

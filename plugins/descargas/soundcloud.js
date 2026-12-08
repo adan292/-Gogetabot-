@@ -1,12 +1,13 @@
 // Zyrix Bot © Axelix09
 import { PLATAFORMAS, ficha } from './_ficha.js'
 import { tarea, entradaUrl } from './_descarga.js'
-import { enviarAudio, enviarImagen } from './_medios.js'
+import { enviarAudio, enviarImagenTexto } from './_medios.js'
 
 const P = PLATAFORMAS.soundcloud
 
 export default {
   nombres: ['soundcloud', 'sc'],
+  reaccion: '🎧',
   categoria: 'descargas',
   descripcion: 'bajá el audio de una canción de SoundCloud',
   uso: 'soundcloud <enlace>',
@@ -23,7 +24,7 @@ export default {
         titulo: r.title,
         detalles: [r.author && `👤 ${r.author}`, r.duration && `⏱ ${r.duration}`]
       })
-      if (r.thumbnail) await enviarImagen(m, r.thumbnail, texto).catch(() => m.reply(texto))
+      if (r.thumbnail) await enviarImagenTexto(m, r.thumbnail, texto)
       else await m.reply(texto)
       return enviarAudio(m, r.url, { fileName: r.filename })
     }

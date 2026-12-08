@@ -6,6 +6,7 @@ import { SOLO_ADMIN } from './_gestion.js'
 
 export default {
   nombres: ['delnota'],
+  reaccion: '🗑️',
   ...SOLO_ADMIN,
   descripcion: 'borra una nota del grupo',
   uso: 'delnota nombre',

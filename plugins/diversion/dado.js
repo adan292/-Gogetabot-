@@ -3,6 +3,7 @@ import { entero } from '../../src/util.js'
 
 export default {
   nombres: ['dado'],
+  reaccion: '🎲',
   descripcion: 'tira un dado',
   uso: 'dado 20',
   categoria: 'diversion',

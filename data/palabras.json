@@ -1,0 +1,1002 @@
+[
+ {
+  "palabra": "elefante",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "mariposa",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "cocodrilo",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "murcielago",
+  "categoria": "Animales",
+  "dif": 3
+ },
+ {
+  "palabra": "tiburon",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "jirafa",
+  "categoria": "Animales",
+  "dif": 1
+ },
+ {
+  "palabra": "pinguino",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "delfin",
+  "categoria": "Animales",
+  "dif": 1
+ },
+ {
+  "palabra": "ballena",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "camaleon",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "mapache",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "hipopotamo",
+  "categoria": "Animales",
+  "dif": 3
+ },
+ {
+  "palabra": "canguro",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "koala",
+  "categoria": "Animales",
+  "dif": 1
+ },
+ {
+  "palabra": "flamenco",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "tortuga",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "caracol",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "hormiga",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "leopardo",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "gorila",
+  "categoria": "Animales",
+  "dif": 1
+ },
+ {
+  "palabra": "rinoceronte",
+  "categoria": "Animales",
+  "dif": 3
+ },
+ {
+  "palabra": "lagartija",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "armadillo",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "carpincho",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "yacare",
+  "categoria": "Animales",
+  "dif": 1
+ },
+ {
+  "palabra": "aguila",
+  "categoria": "Animales",
+  "dif": 1
+ },
+ {
+  "palabra": "halcon",
+  "categoria": "Animales",
+  "dif": 1
+ },
+ {
+  "palabra": "pulpo",
+  "categoria": "Animales",
+  "dif": 1
+ },
+ {
+  "palabra": "medusa",
+  "categoria": "Animales",
+  "dif": 1
+ },
+ {
+  "palabra": "escorpion",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "libelula",
+  "categoria": "Animales",
+  "dif": 2
+ },
+ {
+  "palabra": "chocolate",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "hamburguesa",
+  "categoria": "Comida",
+  "dif": 3
+ },
+ {
+  "palabra": "milanesa",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "empanada",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "tortilla",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "ravioles",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "fideos",
+  "categoria": "Comida",
+  "dif": 1
+ },
+ {
+  "palabra": "mermelada",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "alfajor",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "sandwich",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "panqueque",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "helado",
+  "categoria": "Comida",
+  "dif": 1
+ },
+ {
+  "palabra": "zapallo",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "berenjena",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "frutilla",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "durazno",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "mandarina",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "sandia",
+  "categoria": "Comida",
+  "dif": 1
+ },
+ {
+  "palabra": "ensalada",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "mayonesa",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "chorizo",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "morcilla",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "provoleta",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "polenta",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "budin",
+  "categoria": "Comida",
+  "dif": 1
+ },
+ {
+  "palabra": "facturas",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "medialuna",
+  "categoria": "Comida",
+  "dif": 2
+ },
+ {
+  "palabra": "computadora",
+  "categoria": "Objetos",
+  "dif": 3
+ },
+ {
+  "palabra": "bicicleta",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "guitarra",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "telefono",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "mochila",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "paraguas",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "linterna",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "calendario",
+  "categoria": "Objetos",
+  "dif": 3
+ },
+ {
+  "palabra": "ventilador",
+  "categoria": "Objetos",
+  "dif": 3
+ },
+ {
+  "palabra": "microfono",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "heladera",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "zapatilla",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "camiseta",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "bufanda",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "pizarra",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "escalera",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "cuaderno",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "billetera",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "auricular",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "lapicera",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "tijera",
+  "categoria": "Objetos",
+  "dif": 1
+ },
+ {
+  "palabra": "cepillo",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "almohada",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "espejo",
+  "categoria": "Objetos",
+  "dif": 1
+ },
+ {
+  "palabra": "ventana",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "cerradura",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "reloj",
+  "categoria": "Objetos",
+  "dif": 1
+ },
+ {
+  "palabra": "lampara",
+  "categoria": "Objetos",
+  "dif": 2
+ },
+ {
+  "palabra": "biblioteca",
+  "categoria": "Lugares",
+  "dif": 3
+ },
+ {
+  "palabra": "panaderia",
+  "categoria": "Lugares",
+  "dif": 2
+ },
+ {
+  "palabra": "planetario",
+  "categoria": "Lugares",
+  "dif": 3
+ },
+ {
+  "palabra": "castillo",
+  "categoria": "Lugares",
+  "dif": 2
+ },
+ {
+  "palabra": "aeropuerto",
+  "categoria": "Lugares",
+  "dif": 3
+ },
+ {
+  "palabra": "estacion",
+  "categoria": "Lugares",
+  "dif": 2
+ },
+ {
+  "palabra": "hospital",
+  "categoria": "Lugares",
+  "dif": 2
+ },
+ {
+  "palabra": "escuela",
+  "categoria": "Lugares",
+  "dif": 2
+ },
+ {
+  "palabra": "cementerio",
+  "categoria": "Lugares",
+  "dif": 3
+ },
+ {
+  "palabra": "laberinto",
+  "categoria": "Lugares",
+  "dif": 2
+ },
+ {
+  "palabra": "monumento",
+  "categoria": "Lugares",
+  "dif": 2
+ },
+ {
+  "palabra": "catedral",
+  "categoria": "Lugares",
+  "dif": 2
+ },
+ {
+  "palabra": "estadio",
+  "categoria": "Lugares",
+  "dif": 2
+ },
+ {
+  "palabra": "kiosco",
+  "categoria": "Lugares",
+  "dif": 1
+ },
+ {
+  "palabra": "peluqueria",
+  "categoria": "Lugares",
+  "dif": 3
+ },
+ {
+  "palabra": "supermercado",
+  "categoria": "Lugares",
+  "dif": 3
+ },
+ {
+  "palabra": "universidad",
+  "categoria": "Lugares",
+  "dif": 3
+ },
+ {
+  "palabra": "cancha",
+  "categoria": "Lugares",
+  "dif": 1
+ },
+ {
+  "palabra": "playa",
+  "categoria": "Lugares",
+  "dif": 1
+ },
+ {
+  "palabra": "desierto",
+  "categoria": "Lugares",
+  "dif": 2
+ },
+ {
+  "palabra": "glaciar",
+  "categoria": "Lugares",
+  "dif": 2
+ },
+ {
+  "palabra": "volcan",
+  "categoria": "Lugares",
+  "dif": 1
+ },
+ {
+  "palabra": "cascada",
+  "categoria": "Lugares",
+  "dif": 2
+ },
+ {
+  "palabra": "bombero",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "carpintero",
+  "categoria": "Profesiones",
+  "dif": 3
+ },
+ {
+  "palabra": "astronauta",
+  "categoria": "Profesiones",
+  "dif": 3
+ },
+ {
+  "palabra": "medico",
+  "categoria": "Profesiones",
+  "dif": 1
+ },
+ {
+  "palabra": "enfermero",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "cocinero",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "panadero",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "abogado",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "arquitecto",
+  "categoria": "Profesiones",
+  "dif": 3
+ },
+ {
+  "palabra": "ingeniero",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "electricista",
+  "categoria": "Profesiones",
+  "dif": 3
+ },
+ {
+  "palabra": "plomero",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "maestro",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "veterinario",
+  "categoria": "Profesiones",
+  "dif": 3
+ },
+ {
+  "palabra": "peluquero",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "periodista",
+  "categoria": "Profesiones",
+  "dif": 3
+ },
+ {
+  "palabra": "cantante",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "actor",
+  "categoria": "Profesiones",
+  "dif": 1
+ },
+ {
+  "palabra": "bailarin",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "mecanico",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "piloto",
+  "categoria": "Profesiones",
+  "dif": 1
+ },
+ {
+  "palabra": "policia",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "jardinero",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "escritor",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "fotografo",
+  "categoria": "Profesiones",
+  "dif": 2
+ },
+ {
+  "palabra": "internet",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "pantalla",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "teclado",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "programador",
+  "categoria": "Tecnologia",
+  "dif": 3
+ },
+ {
+  "palabra": "servidor",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "aplicacion",
+  "categoria": "Tecnologia",
+  "dif": 3
+ },
+ {
+  "palabra": "celular",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "bluetooth",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "robot",
+  "categoria": "Tecnologia",
+  "dif": 1
+ },
+ {
+  "palabra": "satelite",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "algoritmo",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "navegador",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "archivo",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "contrasena",
+  "categoria": "Tecnologia",
+  "dif": 3
+ },
+ {
+  "palabra": "descarga",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "memoria",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "procesador",
+  "categoria": "Tecnologia",
+  "dif": 3
+ },
+ {
+  "palabra": "impresora",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "videojuego",
+  "categoria": "Tecnologia",
+  "dif": 3
+ },
+ {
+  "palabra": "consola",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "youtuber",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "streaming",
+  "categoria": "Tecnologia",
+  "dif": 2
+ },
+ {
+  "palabra": "dragon",
+  "categoria": "Fantasia",
+  "dif": 1
+ },
+ {
+  "palabra": "fantasma",
+  "categoria": "Fantasia",
+  "dif": 2
+ },
+ {
+  "palabra": "pirata",
+  "categoria": "Fantasia",
+  "dif": 1
+ },
+ {
+  "palabra": "tesoro",
+  "categoria": "Fantasia",
+  "dif": 1
+ },
+ {
+  "palabra": "esqueleto",
+  "categoria": "Fantasia",
+  "dif": 2
+ },
+ {
+  "palabra": "vampiro",
+  "categoria": "Fantasia",
+  "dif": 2
+ },
+ {
+  "palabra": "hechicero",
+  "categoria": "Fantasia",
+  "dif": 2
+ },
+ {
+  "palabra": "unicornio",
+  "categoria": "Fantasia",
+  "dif": 2
+ },
+ {
+  "palabra": "sirena",
+  "categoria": "Fantasia",
+  "dif": 1
+ },
+ {
+  "palabra": "duende",
+  "categoria": "Fantasia",
+  "dif": 1
+ },
+ {
+  "palabra": "gigante",
+  "categoria": "Fantasia",
+  "dif": 2
+ },
+ {
+  "palabra": "zombie",
+  "categoria": "Fantasia",
+  "dif": 1
+ },
+ {
+  "palabra": "monstruo",
+  "categoria": "Fantasia",
+  "dif": 2
+ },
+ {
+  "palabra": "caballero",
+  "categoria": "Fantasia",
+  "dif": 2
+ },
+ {
+  "palabra": "princesa",
+  "categoria": "Fantasia",
+  "dif": 2
+ },
+ {
+  "palabra": "brujeria",
+  "categoria": "Fantasia",
+  "dif": 2
+ },
+ {
+  "palabra": "pocion",
+  "categoria": "Fantasia",
+  "dif": 1
+ },
+ {
+  "palabra": "espada",
+  "categoria": "Fantasia",
+  "dif": 1
+ },
+ {
+  "palabra": "escudo",
+  "categoria": "Fantasia",
+  "dif": 1
+ },
+ {
+  "palabra": "montana",
+  "categoria": "Naturaleza",
+  "dif": 2
+ },
+ {
+  "palabra": "terremoto",
+  "categoria": "Naturaleza",
+  "dif": 2
+ },
+ {
+  "palabra": "tormenta",
+  "categoria": "Naturaleza",
+  "dif": 2
+ },
+ {
+  "palabra": "arcoiris",
+  "categoria": "Naturaleza",
+  "dif": 2
+ },
+ {
+  "palabra": "relampago",
+  "categoria": "Naturaleza",
+  "dif": 2
+ },
+ {
+  "palabra": "huracan",
+  "categoria": "Naturaleza",
+  "dif": 2
+ },
+ {
+  "palabra": "bosque",
+  "categoria": "Naturaleza",
+  "dif": 1
+ },
+ {
+  "palabra": "planeta",
+  "categoria": "Naturaleza",
+  "dif": 2
+ },
+ {
+  "palabra": "universo",
+  "categoria": "Naturaleza",
+  "dif": 2
+ },
+ {
+  "palabra": "eclipse",
+  "categoria": "Naturaleza",
+  "dif": 2
+ },
+ {
+  "palabra": "cometa",
+  "categoria": "Naturaleza",
+  "dif": 1
+ },
+ {
+  "palabra": "galaxia",
+  "categoria": "Naturaleza",
+  "dif": 2
+ },
+ {
+  "palabra": "tornado",
+  "categoria": "Naturaleza",
+  "dif": 2
+ },
+ {
+  "palabra": "niebla",
+  "categoria": "Naturaleza",
+  "dif": 1
+ },
+ {
+  "palabra": "granizo",
+  "categoria": "Naturaleza",
+  "dif": 2
+ },
+ {
+  "palabra": "rocio",
+  "categoria": "Naturaleza",
+  "dif": 1
+ },
+ {
+  "palabra": "pradera",
+  "categoria": "Naturaleza",
+  "dif": 2
+ },
+ {
+  "palabra": "aventura",
+  "categoria": "Variado",
+  "dif": 2
+ },
+ {
+  "palabra": "dinosaurio",
+  "categoria": "Variado",
+  "dif": 3
+ },
+ {
+  "palabra": "semaforo",
+  "categoria": "Variado",
+  "dif": 2
+ },
+ {
+  "palabra": "submarino",
+  "categoria": "Variado",
+  "dif": 2
+ },
+ {
+  "palabra": "helicoptero",
+  "categoria": "Variado",
+  "dif": 3
+ },
+ {
+  "palabra": "caramelo",
+  "categoria": "Variado",
+  "dif": 2
+ },
+ {
+  "palabra": "cohete",
+  "categoria": "Variado",
+  "dif": 1
+ },
+ {
+  "palabra": "colectivo",
+  "categoria": "Variado",
+  "dif": 2
+ }
+]

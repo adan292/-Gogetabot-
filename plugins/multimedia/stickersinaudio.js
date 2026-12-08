@@ -7,6 +7,7 @@ const esSticker = (ctx) => ctx?.media?.type === 'sticker' || mimetype(ctx) === '
 
 export default {
   nombres: ['ssin', 'sinaudio', 'stickersinaudio', 'saoff'],
+  reaccion: '🖼️',
   descripcion: 'manda de nuevo un sticker sin el sonido',
   uso: 'ssin (respondé a un sticker con sonido)',
   categoria: 'multimedia',

@@ -30,6 +30,7 @@ const elegida = (m, numero) => {
 
 export default {
   nombres: ['apk', 'apkpure'],
+  reaccion: '📦',
   categoria: 'descargas',
   descripcion: 'buscá una app y bajá su APK desde APKPure',
   uso: 'apk <nombre|paquete|número>',

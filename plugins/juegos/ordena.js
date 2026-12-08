@@ -27,6 +27,7 @@ const SPEC = {
 
 export default {
   nombres: ['ordena', 'anagrama'],
+  reaccion: '🔡',
   descripcion: 'ordená las letras revueltas y formá la palabra',
   uso: 'ordena [rondas] [facil|medio|dificil]',
   categoria: 'juegos',

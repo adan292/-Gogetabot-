@@ -4,6 +4,7 @@ import { PLUGINS, resolverPlugin, descargar } from './_plugins.js'
 
 export default {
   nombres: ['borrarplugin', 'eliminarplugin', 'delplugin'],
+  reaccion: '🗑️',
   ...PLUGINS,
   descripcion: 'borra un plugin del disco (pide confirmación)',
   uso: 'borrarplugin <comando|categoría/nombre> confirmar',

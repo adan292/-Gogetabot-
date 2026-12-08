@@ -13,6 +13,7 @@ import { enlazar, conContexto } from './src/contexto.js'
 import { debeIgnorar } from './src/subbot-policy.js'
 import { definirSocketPrincipal } from './src/subbot-registry.js'
 import { arranqueAutomatico } from './src/subbots.js'
+import { instalarReacciones } from './src/reacciones.js'
 
 process.on('unhandledRejection', (e) => error(e?.message || String(e)))
 process.on('uncaughtException', (e) => error(e?.message || String(e)))
@@ -21,6 +22,7 @@ process.on('exit', guardarTodo)
 info('Iniciando Zyrix Bot...')
 
 if (!mongoActivo()) aviso('MongoDB no está configurado: los datos se guardan en JSON local')
+if (!config.duenos?.length) aviso('No hay dueños en src/config.js: los comandos de owner van a rechazar a todos.')
 
 const sesionNueva = path.resolve('sesiones', 'main')
 if (fs.existsSync(path.resolve('session')) && !fs.existsSync(path.join(sesionNueva, 'state.json'))) {
@@ -82,6 +84,8 @@ await start({
     sock.on('message', handlerConContexto)
     bot.handler = handlerConContexto
 
+    instalarReacciones(bot)
+
     instalarInteractivo(bot)
     instalarControl(bot)
 
@@ -98,7 +102,6 @@ await start({
     }
 
     bot.on('command', ({ m, command }) => {
-      m.react('✅').catch(() => {})
       const nombre = command?.names?.[0] || m.command || '?'
       const usuario = m.pushName || m.number || m.sender
       if (m.isGroup) {

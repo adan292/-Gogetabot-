@@ -18,6 +18,7 @@ const aHsl = (r, g, b) => {
 
 export default {
   nombres: ['color', 'colour'],
+  reaccion: '🎨',
   ...CAT,
   descripcion: 'convierte un color entre hex, RGB y HSL',
   uso: 'color #ff8800  ·  color 255 136 0',

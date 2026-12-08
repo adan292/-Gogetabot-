@@ -6,8 +6,9 @@ export const ADMIN = { soloGrupo: true, soloAdmin: true, categoria: 'ajustes' }
 
 export const si = (v) => (v ? `${chica('activado')} ✅` : `${chica('desactivado')} ❌`)
 
-export const interruptor = (nombre, clave, texto) => ({
+export const interruptor = (nombre, clave, texto, emoji = '⚙️') => ({
   nombres: nombre,
+  reaccion: emoji,
   ...ADMIN,
   descripcion: `${texto[0].toLowerCase()}${texto.slice(1)} (on/off)`,
   uso: `${nombre} on|off`,

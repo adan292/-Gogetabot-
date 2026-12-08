@@ -11,6 +11,7 @@ const CODIGOS = (prefijo) => ({
 
 export default {
   nombres: ['agregar', 'add'],
+  reaccion: '➕',
   ...ADMIN,
   descripcion: 'agrega un número al grupo',
   uso: 'agregar 5491122334455',

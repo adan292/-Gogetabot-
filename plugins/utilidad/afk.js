@@ -7,6 +7,7 @@ import { CAT, ausentes } from './_extras.js'
 
 export default {
   nombres: ['afk'],
+  reaccion: '💤',
   ...CAT,
   descripcion: 'avisa que estás ausente',
   uso: 'afk [motivo]',

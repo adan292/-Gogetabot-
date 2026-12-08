@@ -3,6 +3,7 @@ import { entero } from '../../src/util.js'
 
 export default {
   nombres: ['numero', 'random'],
+  reaccion: '🔢',
   descripcion: 'número al azar',
   uso: 'numero 1 50',
   categoria: 'diversion',

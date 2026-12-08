@@ -26,7 +26,12 @@ export const instalar = (bot) => {
   })
 
   bot.on('command.error', ({ command, error }) => {
+    if (command) {
+      ajustes.usos[command.id] = (ajustes.usos[command.id] || 0) + 1
+      ajustes.total++
+    }
     errores.push({ cuando: Date.now(), comando: command?.id ?? '?', mensaje: String(error?.message || error).slice(0, 160) })
     if (errores.length > 20) errores.shift()
+    marcar()
   })
 }

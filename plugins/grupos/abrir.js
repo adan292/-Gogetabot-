@@ -5,6 +5,7 @@ import { ADMIN } from './_admin.js'
 
 export default {
   nombres: ['abrir'],
+  reaccion: '🔓',
   ...ADMIN,
   descripcion: 'todos pueden hablar',
   ejecutar: async (m) => {

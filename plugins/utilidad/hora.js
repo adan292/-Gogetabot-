@@ -4,6 +4,7 @@ import { cfg } from '../../src/contexto.js'
 
 export default {
   nombres: ['hora'],
+  reaccion: '🕒',
   descripcion: 'fecha y hora',
   categoria: 'utilidad',
   ejecutar: (m) => {

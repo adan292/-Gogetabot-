@@ -7,6 +7,7 @@ const P = PLATAFORMAS.youtube
 
 export default {
   nombres: ['ytmp3', 'yta'],
+  reaccion: '🎧',
   categoria: 'descargas',
   descripcion: 'bajá el audio de un video de YouTube (enlace o búsqueda)',
   uso: 'ytmp3 <enlace|búsqueda>',

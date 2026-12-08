@@ -5,6 +5,7 @@ import { SOLO_ADMIN } from './_moderacion.js'
 
 export default {
   nombres: ['silenciados'],
+  reaccion: '🔇',
   ...SOLO_ADMIN,
   categoria: 'moderacion',
   descripcion: 'lista de silenciados',

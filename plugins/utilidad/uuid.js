@@ -5,6 +5,7 @@ import { CAT } from './_codigos.js'
 
 export default {
   nombres: ['uuid'],
+  reaccion: '🔑',
   ...CAT,
   descripcion: 'genera un identificador único',
   ejecutar: (m) => m.reply(`🆔 ${mono(randomUUID())}`)

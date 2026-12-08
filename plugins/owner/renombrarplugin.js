@@ -5,6 +5,7 @@ import { PLUGINS, resolverPlugin, destinoDe, rutaDeRelativo, cargar, descargar }
 
 export default {
   nombres: ['renombrarplugin', 'renameplugin'],
+  reaccion: '📄',
   ...PLUGINS,
   descripcion: 'renombra un plugin (y opcionalmente lo mueve de categoría)',
   uso: 'renombrarplugin <comando|categoría/nombre> <nuevo|categoría/nuevo>',

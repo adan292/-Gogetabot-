@@ -6,6 +6,7 @@ const P = PLATAFORMAS.tiktok
 
 export default crearStalk({
   nombres: ['ttperfil', 'tiktokperfil'],
+  reaccion: '🎬',
   plataforma: P,
   tipo: 'perfil de TikTok',
   endpoint: 'tiktok',

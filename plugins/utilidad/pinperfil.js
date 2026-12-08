@@ -6,6 +6,7 @@ const P = PLATAFORMAS.pinterest
 
 export default crearStalk({
   nombres: ['pinperfil', 'pinstagram'],
+  reaccion: '📌',
   plataforma: P,
   tipo: 'perfil de Pinterest',
   endpoint: 'pinterest',

@@ -7,6 +7,7 @@ const P = PLATAFORMAS.pinterest
 
 export default {
   nombres: ['pinvideo', 'pinvid'],
+  reaccion: '📌',
   categoria: 'descargas',
   descripcion: 'bajá un video de Pinterest, por enlace o búsqueda',
   uso: 'pinvideo <enlace|búsqueda>',

@@ -5,6 +5,7 @@ import { SUB } from './_control.js'
 
 export default {
   nombres: ['subbots'],
+  reaccion: '🤖',
   descripcion: 'enciende o apaga el sistema de sub-bots para todo el bot',
   uso: 'on | off',
   soloDueno: true,

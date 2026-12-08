@@ -81,6 +81,7 @@ const SPEC = {
 
 export default {
   nombres: ['maraton', 'maratón'],
+  reaccion: '🏁',
   descripcion: 'maratón mixta: banderas, capitales, trivia, personajes, refranes y emojis mezclados',
   uso: 'maraton [rondas]',
   categoria: 'juegos',

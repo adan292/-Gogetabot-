@@ -17,9 +17,10 @@ const CATEGORIAS = { ciencia: 'Ciencia y naturaleza', geografia: 'Geografía', h
 const jugando = new Set()
 
 export default {
-  nombres: ['trivia'],
-  descripcion: 'preguntas de cultura general (por categoría y en rondas)',
-  uso: 'trivia [rondas] [ciencia|geografia|historia|deportes|cultura|tecnologia|curiosidades]',
+  nombres: ['trivialibre', 'triviafacil'],
+  reaccion: '❓',
+  descripcion: 'preguntas de cultura general sin apuesta (por categoría y en rondas)',
+  uso: 'trivialibre [rondas] [ciencia|geografia|historia|deportes|cultura|tecnologia|curiosidades]',
   categoria: 'diversion',
   espera: 8,
   ejecutar: async (m) => {

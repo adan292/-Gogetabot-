@@ -4,6 +4,7 @@ import { ADMIN } from './_admin.js'
 
 export default {
   nombres: ['revocar'],
+  reaccion: '🔄',
   ...ADMIN,
   descripcion: 'renueva el link de invitación',
   ejecutar: async (m) => {

@@ -27,6 +27,7 @@ const SPEC = {
 
 export default {
   nombres: ['emoji', 'adivinaemoji'],
+  reaccion: '🎭',
   descripcion: 'adiviná qué representan los emojis (películas, series, juegos y más)',
   uso: 'emoji [rondas] [pelicula|serie|juego|argentina|variado] [facil|medio|dificil]',
   categoria: 'juegos',

@@ -5,6 +5,7 @@ import { resultadosBusqueda } from './_texto.js'
 
 export default {
   nombres: ['buscar', 'buscarcmd'],
+  reaccion: '🔍',
   descripcion: 'busca comandos por nombre o descripción',
   uso: 'buscar palabra',
   categoria: 'utilidad',

@@ -7,6 +7,7 @@ const P = PLATAFORMAS.youtube
 
 export default {
   nombres: ['ytmp4', 'ytv'],
+  reaccion: '🎬',
   categoria: 'descargas',
   descripcion: 'bajá un video de YouTube (enlace o búsqueda)',
   uso: 'ytmp4 <enlace|búsqueda>',

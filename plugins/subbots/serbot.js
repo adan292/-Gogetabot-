@@ -8,6 +8,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms))
 
 export default {
   nombres: ['serbot', 'jadibot', 'code'],
+  reaccion: '🔗',
   descripcion: 'conectá tu número como sub-bot: te doy un código para vincular WhatsApp',
   uso: 'serbot [numero]',
   espera: 5,
@@ -26,7 +27,6 @@ export default {
       return m.reply(`🤖 *NÚMERO NO DETECTADO*\n\n> WhatsApp no me permitió leer tu número automáticamente.\n> Escribilo con código de país, sin + ni espacios:\n> *${prefijo}serbot 5491112345678*`)
     }
     if (!subbotsHabilitados()) return m.reply('🚫 *SUB-BOTS DESACTIVADOS*\n\n> El dueño desactivó el sistema de sub-bots globalmente.')
-    if (m.isGroup) return m.reply('💬 *AL PRIVADO*\n\n> Pedime el código por mensaje privado para dártelo sin testigos.')
     if (estaActivo(numero)) return m.reply(`ℹ️ *SESIÓN ACTIVA*\n\n> Ya tenés un sub-bot funcionando.\n> Usá *${prefijo}stopbot* para pausarlo.`)
     if (totalActivos() >= limiteActivos()) {
       return m.reply(`❌ *LÍMITE ALCANZADO*\n\n> No se pueden conectar más de *${limiteActivos()}* sub-bots en este servidor.`)

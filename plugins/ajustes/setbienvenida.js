@@ -4,6 +4,7 @@ import { ADMIN } from './_grupo.js'
 
 export default {
   nombres: ['setbienvenida'],
+  reaccion: '👋',
   ...ADMIN,
   descripcion: 'texto de bienvenida',
   uso: 'setbienvenida Hola {usuario} a {grupo}',

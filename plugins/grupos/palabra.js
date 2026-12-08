@@ -8,6 +8,7 @@ const MAX_PALABRAS = 100
 
 export default {
   nombres: ['palabra'],
+  reaccion: '🔤',
   ...SOLO_ADMIN,
   categoria: 'ajustes',
   descripcion: 'gestiona el filtro de palabras',

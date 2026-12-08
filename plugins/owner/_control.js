@@ -4,8 +4,9 @@ import { sock } from '../../src/contexto.js'
 
 export const OWNER = { soloDueno: true, oculto: true, categoria: 'owner' }
 
-export const bloqueo = (nombre, accion, ok) => ({
+export const bloqueo = (nombre, accion, ok, emoji = '⛔') => ({
   nombres: nombre,
+  reaccion: emoji,
   ...OWNER,
   descripcion: `${nombre} a un usuario`,
   uso: `${nombre} @user`,

@@ -83,6 +83,7 @@ export const evaluar = (texto) => {
 
 export default {
   nombres: ['calc'],
+  reaccion: '🧮',
   descripcion: 'calculadora con raíces, potencias y más',
   uso: 'calc 2*(3+4)',
   categoria: 'utilidad',

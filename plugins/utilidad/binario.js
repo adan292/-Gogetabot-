@@ -11,6 +11,7 @@ const deBinario = (t) => {
 
 export default {
   nombres: ['binario', 'bin'],
+  reaccion: '🔢',
   ...CAT,
   descripcion: 'texto a binario y binario a texto',
   uso: 'binario texto',

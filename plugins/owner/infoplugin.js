@@ -6,6 +6,7 @@ import { PLUGINS, CARPETA_PLUGINS, resolverPlugin, detalle } from './_plugins.js
 
 export default {
   nombres: ['infoplugin', 'plugininfo'],
+  reaccion: 'ℹ️',
   ...PLUGINS,
   descripcion: 'muestra los datos y el estado de un plugin',
   uso: 'infoplugin <comando|categoría/nombre>',

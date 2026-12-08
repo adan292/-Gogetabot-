@@ -5,6 +5,7 @@ import { bot } from '../../src/contexto.js'
 
 export default {
   nombres: ['info', 'estado'],
+  reaccion: 'ℹ️',
   descripcion: 'estado y recursos',
   categoria: 'utilidad',
   ejecutar: (m) => {

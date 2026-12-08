@@ -6,6 +6,7 @@ import { CAT, DIA, yo, libro, titulo, num, signo, enfriamiento } from './_econom
 
 export default {
   nombres: ['mensual', 'monthly'],
+  reaccion: '📅',
   ...CAT,
   descripcion: 'el premio más grande, una vez cada 30 días',
   ejecutar: (m) => {

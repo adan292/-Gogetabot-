@@ -122,6 +122,7 @@ const tablero = (palabra, categoria, usadas, vidas) => {
 
 export default {
   nombres: ['ahorcado', 'hangman'],
+  reaccion: '🔤',
   descripcion: 'adiviná la palabra entre todos o desafiá a alguien 1 vs 1',
   categoria: 'juegos',
   espera: 10,

@@ -32,8 +32,9 @@ export const programar = (r, alArrancar = false) => {
 
 export const propios = (m) => rec.lista.filter((r) => mismo(sock, r.de, m.sender)).sort((a, b) => a.en - b.en)
 
-export const texto = (nombre, alias, descripcion, fn) => ({
+export const texto = (nombre, alias, descripcion, fn, emoji = '✏️') => ({
   nombres: [nombre, ...alias],
+  reaccion: emoji,
   descripcion,
   uso: `${nombre} texto`,
   categoria: 'utilidad',

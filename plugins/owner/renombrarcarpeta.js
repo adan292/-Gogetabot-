@@ -5,6 +5,7 @@ import { PLUGINS, categoriaValida, archivosDe, esPluginCargable, rutaDeRelativo,
 
 export default {
   nombres: ['renombrarcarpeta', 'renamecarpeta'],
+  reaccion: '📁',
   ...PLUGINS,
   descripcion: 'renombra la carpeta de una categoría de plugins',
   uso: 'renombrarcarpeta <categoría> <nueva>',

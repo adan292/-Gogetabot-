@@ -6,6 +6,7 @@ import { ADMIN, destino } from './_moderacion.js'
 
 export default {
   nombres: ['mute', 'silenciar'],
+  reaccion: '🔇',
   ...ADMIN,
   categoria: 'moderacion',
   descripcion: 'borra los mensajes de alguien',

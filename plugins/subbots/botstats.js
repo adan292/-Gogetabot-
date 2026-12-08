@@ -15,6 +15,7 @@ const ESTADOS = {
 
 export default {
   nombres: ['botstats', 'statsbots'],
+  reaccion: '📊',
   descripcion: 'estadísticas de los sub-bots: tiempos activos, mensajes y comandos',
   espera: 3,
   ...SUB,

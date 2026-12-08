@@ -7,6 +7,7 @@ const MAX_HORAS = 168
 
 export default {
   nombres: ['renovar', 'extender'],
+  reaccion: '🔄',
   ...CAT,
   descripcion: 'extiende el tiempo de protección de tu banco',
   uso: 'renovar [horas]',

@@ -5,6 +5,7 @@ import { SOLO_GRUPO } from './_gestion.js'
 
 export default {
   nombres: ['nota'],
+  reaccion: '📝',
   ...SOLO_GRUPO,
   descripcion: 'muestra una nota guardada del grupo',
   uso: 'nota nombre',

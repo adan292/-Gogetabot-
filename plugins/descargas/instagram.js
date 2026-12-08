@@ -10,7 +10,8 @@ const TIPOS = { reel: 'reel', video: 'video', post: 'publicación', story: 'hist
 const MAX_VIDEOS = 5
 
 export default {
-  nombres: ['instagram', 'ig', 'reel'],
+  nombres: ['instagram', 'ig', 'insta', 'reel'],
+  reaccion: '📸',
   categoria: 'descargas',
   descripcion: 'bajá un reel, video o fotos de Instagram',
   uso: 'instagram <enlace>',

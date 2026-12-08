@@ -3,6 +3,7 @@ import { arroba, negrita, chica, fuenteTitulo } from '../../src/ui.js'
 
 export default {
   nombres: ['tagadmins', 'llamaradmins'],
+  reaccion: '📣',
   soloGrupo: true,
   categoria: 'grupos',
   descripcion: 'menciona a los admins del grupo',

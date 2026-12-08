@@ -1,0 +1,1533 @@
+[
+ {
+  "emojis": "🦁👑",
+  "respuesta": "El rey león",
+  "categoria": "Película",
+  "aliases": [
+   "rey leon",
+   "the lion king"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🕷️🧑",
+  "respuesta": "Spiderman",
+  "categoria": "Película",
+  "aliases": [
+   "hombre arana",
+   "spider man",
+   "el hombre arana"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🚢🧊💔",
+  "respuesta": "Titanic",
+  "categoria": "Película",
+  "dif": 1
+ },
+ {
+  "emojis": "🐠🔍",
+  "respuesta": "Buscando a Nemo",
+  "categoria": "Película",
+  "aliases": [
+   "nemo",
+   "finding nemo"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🧙‍♂️💍🌋",
+  "respuesta": "El señor de los anillos",
+  "categoria": "Película",
+  "aliases": [
+   "señor de los anillos",
+   "lord of the rings"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🦇🧑",
+  "respuesta": "Batman",
+  "categoria": "Película",
+  "aliases": [
+   "hombre murcielago"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🦈🌊",
+  "respuesta": "Tiburón",
+  "categoria": "Película",
+  "aliases": [
+   "jaws"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🏠🎈👴",
+  "respuesta": "Up",
+  "categoria": "Película",
+  "aliases": [
+   "up una aventura de altura"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "👻🚫",
+  "respuesta": "Cazafantasmas",
+  "categoria": "Película",
+  "aliases": [
+   "ghostbusters"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🧸🤠🚀",
+  "respuesta": "Toy Story",
+  "categoria": "Película",
+  "dif": 1
+ },
+ {
+  "emojis": "❄️👸⛄",
+  "respuesta": "Frozen",
+  "categoria": "Película",
+  "aliases": [
+   "frozen el reino del hielo"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🧞‍♂️🪔",
+  "respuesta": "Aladdín",
+  "categoria": "Película",
+  "aliases": [
+   "aladdin",
+   "aladin"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🦖🌴",
+  "respuesta": "Jurassic Park",
+  "categoria": "Película",
+  "aliases": [
+   "parque jurasico",
+   "jurassic world"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🤖❤️🗑️",
+  "respuesta": "Wall-E",
+  "categoria": "Película",
+  "aliases": [
+   "wall e",
+   "walle"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🐼🥋",
+  "respuesta": "Kung Fu Panda",
+  "categoria": "Película",
+  "dif": 1
+ },
+ {
+  "emojis": "🧙‍♂️⚡👓",
+  "respuesta": "Harry Potter",
+  "categoria": "Película",
+  "dif": 1
+ },
+ {
+  "emojis": "👽📞🏠",
+  "respuesta": "E.T.",
+  "categoria": "Película",
+  "aliases": [
+   "et",
+   "e t",
+   "et el extraterrestre"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🛡️⭐🇺🇸",
+  "respuesta": "Capitán América",
+  "categoria": "Película",
+  "aliases": [
+   "capitan america",
+   "captain america"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🔨⚡👱",
+  "respuesta": "Thor",
+  "categoria": "Película",
+  "dif": 2
+ },
+ {
+  "emojis": "🤖🚗💥",
+  "respuesta": "Transformers",
+  "categoria": "Película",
+  "dif": 2
+ },
+ {
+  "emojis": "🦍🏙️👩",
+  "respuesta": "King Kong",
+  "categoria": "Película",
+  "dif": 2
+ },
+ {
+  "emojis": "🃏🦇😂",
+  "respuesta": "Joker",
+  "categoria": "Película",
+  "aliases": [
+   "el guason",
+   "guason",
+   "el joker"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🎩🍫🏭",
+  "respuesta": "Charlie y la fábrica de chocolate",
+  "categoria": "Película",
+  "aliases": [
+   "la fabrica de chocolate",
+   "willy wonka",
+   "wonka"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🧛‍♂️🦇🏨",
+  "respuesta": "Hotel Transylvania",
+  "categoria": "Película",
+  "aliases": [
+   "hotel transilvania"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "💚👹🐴",
+  "respuesta": "Shrek",
+  "categoria": "Película",
+  "dif": 1
+ },
+ {
+  "emojis": "🐀👨‍🍳🍲",
+  "respuesta": "Ratatouille",
+  "categoria": "Película",
+  "dif": 2
+ },
+ {
+  "emojis": "🧜‍♀️🦀🌊",
+  "respuesta": "La sirenita",
+  "categoria": "Película",
+  "aliases": [
+   "the little mermaid"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🌹👸🧌",
+  "respuesta": "La bella y la bestia",
+  "categoria": "Película",
+  "aliases": [
+   "bella y bestia"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🐘🎪",
+  "respuesta": "Dumbo",
+  "categoria": "Película",
+  "dif": 3
+ },
+ {
+  "emojis": "🧚‍♀️🪝🏴‍☠️",
+  "respuesta": "Peter Pan",
+  "categoria": "Película",
+  "dif": 2
+ },
+ {
+  "emojis": "🤥🪵👦",
+  "respuesta": "Pinocho",
+  "categoria": "Película",
+  "aliases": [
+   "pinocchio"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🐕🍝❤️",
+  "respuesta": "La dama y el vagabundo",
+  "categoria": "Película",
+  "aliases": [
+   "dama y vagabundo"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🐻🍯",
+  "respuesta": "Winnie the Pooh",
+  "categoria": "Película",
+  "aliases": [
+   "winnie pooh",
+   "pooh",
+   "winnie"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🐍🐻🐯🌴",
+  "respuesta": "El libro de la selva",
+  "categoria": "Película",
+  "aliases": [
+   "libro de la selva",
+   "the jungle book"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🏎️⚡🏁",
+  "respuesta": "Cars",
+  "categoria": "Película",
+  "aliases": [
+   "rayo mcqueen"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "😡😢😀🧠",
+  "respuesta": "Intensamente",
+  "categoria": "Película",
+  "aliases": [
+   "intensa mente",
+   "inside out"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "💀🎸🪦🌼",
+  "respuesta": "Coco",
+  "categoria": "Película",
+  "dif": 1
+ },
+ {
+  "emojis": "🌊👧🛶",
+  "respuesta": "Moana",
+  "categoria": "Película",
+  "aliases": [
+   "vaiana"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🦸‍♂️🦸‍♀️👨‍👩‍👧‍👦",
+  "respuesta": "Los Increíbles",
+  "categoria": "Película",
+  "aliases": [
+   "increibles",
+   "the incredibles"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🔨🎮😠",
+  "respuesta": "Ralph el demoledor",
+  "categoria": "Película",
+  "aliases": [
+   "wifi ralph",
+   "ralph"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🧑‍🚀🌌🕳️",
+  "respuesta": "Interestelar",
+  "categoria": "Película",
+  "aliases": [
+   "interstellar"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🧠💭🌀",
+  "respuesta": "El origen",
+  "categoria": "Película",
+  "aliases": [
+   "origen",
+   "inception"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🕶️💊🐇",
+  "respuesta": "Matrix",
+  "categoria": "Película",
+  "aliases": [
+   "the matrix"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🐶🔫🕴️",
+  "respuesta": "John Wick",
+  "categoria": "Película",
+  "dif": 2
+ },
+ {
+  "emojis": "🐺💰🏙️",
+  "respuesta": "El lobo de Wall Street",
+  "categoria": "Película",
+  "aliases": [
+   "lobo de wall street"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🚿🔪🏨",
+  "respuesta": "Psicosis",
+  "categoria": "Película",
+  "aliases": [
+   "psycho"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🔪🎃👻",
+  "respuesta": "Halloween",
+  "categoria": "Película",
+  "aliases": [
+   "noche de halloween"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "😱📞🎭",
+  "respuesta": "Scream",
+  "categoria": "Película",
+  "aliases": [
+   "gritos",
+   "scream grita antes de morir"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🪆🔪😈",
+  "respuesta": "Chucky",
+  "categoria": "Película",
+  "aliases": [
+   "el muñeco diabolico",
+   "muñeco diabolico"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🤡🎈🌧️",
+  "respuesta": "It",
+  "categoria": "Película",
+  "aliases": [
+   "eso"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🚗⏪⏱️",
+  "respuesta": "Volver al futuro",
+  "categoria": "Película",
+  "aliases": [
+   "back to the future"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🏴‍☠️⚓🦜",
+  "respuesta": "Piratas del Caribe",
+  "categoria": "Película",
+  "aliases": [
+   "piratas del caribe"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🤠🐍🏺",
+  "respuesta": "Indiana Jones",
+  "categoria": "Película",
+  "dif": 2
+ },
+ {
+  "emojis": "👽🚀🩸",
+  "respuesta": "Alien",
+  "categoria": "Película",
+  "aliases": [
+   "alien el octavo pasajero"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🤖🔫🕶️",
+  "respuesta": "Terminator",
+  "categoria": "Película",
+  "aliases": [
+   "el exterminador"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🦸‍♀️🪢🏛️",
+  "respuesta": "Mujer Maravilla",
+  "categoria": "Película",
+  "aliases": [
+   "wonder woman"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🎹🌃💃",
+  "respuesta": "La La Land",
+  "categoria": "Película",
+  "aliases": [
+   "lalaland"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🌪️👠🌈",
+  "respuesta": "El mago de Oz",
+  "categoria": "Película",
+  "aliases": [
+   "mago de oz"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "👠🎃🕛",
+  "respuesta": "Cenicienta",
+  "categoria": "Película",
+  "aliases": [
+   "cinderella"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🍎👸🍄",
+  "respuesta": "Blancanieves",
+  "categoria": "Película",
+  "aliases": [
+   "blancanieves y los siete enanitos",
+   "blancanieves y los siete enanos"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "😴🌹🏰",
+  "respuesta": "La bella durmiente",
+  "categoria": "Película",
+  "aliases": [
+   "bella durmiente"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🐰🕰️🫖",
+  "respuesta": "Alicia en el país de las maravillas",
+  "categoria": "Película",
+  "aliases": [
+   "alicia",
+   "alicia en el pais de las maravillas"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🦁🦓🦒🦛",
+  "respuesta": "Madagascar",
+  "categoria": "Película",
+  "dif": 2
+ },
+ {
+  "emojis": "🦣🧊🐿️",
+  "respuesta": "La era de hielo",
+  "categoria": "Película",
+  "aliases": [
+   "era de hielo",
+   "ice age"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🐝🎬",
+  "respuesta": "Bee Movie",
+  "categoria": "Película",
+  "aliases": [
+   "abeja movie"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🐧💃🎶",
+  "respuesta": "Happy Feet",
+  "categoria": "Película",
+  "dif": 3
+ },
+ {
+  "emojis": "💚💪😡",
+  "respuesta": "Hulk",
+  "categoria": "Película",
+  "aliases": [
+   "el increible hulk"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🐜🦸‍♂️",
+  "respuesta": "Ant-Man",
+  "categoria": "Película",
+  "aliases": [
+   "antman",
+   "ant man",
+   "hombre hormiga"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🧛‍♂️🦇🩸",
+  "respuesta": "Drácula",
+  "categoria": "Película",
+  "aliases": [
+   "dracula"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🥊🏆🇺🇸",
+  "respuesta": "Rocky",
+  "categoria": "Película",
+  "aliases": [
+   "rocky balboa"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🏀🐰",
+  "respuesta": "Space Jam",
+  "categoria": "Película",
+  "aliases": [
+   "spacejam"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🚗💨🏁",
+  "respuesta": "Rápidos y furiosos",
+  "categoria": "Película",
+  "aliases": [
+   "rapido y furioso",
+   "rapidos y furiosos",
+   "fast and furious",
+   "fast furious"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🦊🐰🚔",
+  "respuesta": "Zootopia",
+  "categoria": "Película",
+  "aliases": [
+   "zootropolis",
+   "zootopia"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🐌🏎️",
+  "respuesta": "Turbo",
+  "categoria": "Película",
+  "dif": 3
+ },
+ {
+  "emojis": "🧟‍♂️🌍🏃",
+  "respuesta": "Guerra mundial Z",
+  "categoria": "Película",
+  "aliases": [
+   "world war z"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🦸‍♂️🕸️🧑",
+  "respuesta": "Un nuevo universo",
+  "categoria": "Película",
+  "aliases": [
+   "spiderverse",
+   "spider verse",
+   "spider man un nuevo universo"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🌍🔥🪖",
+  "respuesta": "Armageddon",
+  "categoria": "Película",
+  "dif": 3
+ },
+ {
+  "emojis": "✈️🏝️🏐",
+  "respuesta": "Náufrago",
+  "categoria": "Película",
+  "aliases": [
+   "naufrago",
+   "cast away",
+   "castaway"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🏃‍♂️🍫🪑",
+  "respuesta": "Forrest Gump",
+  "categoria": "Película",
+  "aliases": [
+   "forest gump"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "👶👔💼",
+  "respuesta": "El jefe en pañales",
+  "categoria": "Película",
+  "aliases": [
+   "jefe en pañales",
+   "boss baby",
+   "el bebe jefe"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🐶🎬💎",
+  "respuesta": "Mi villano favorito",
+  "categoria": "Película",
+  "aliases": [
+   "mi villano favorito",
+   "despicable me"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🍌💛🔬",
+  "respuesta": "Minions",
+  "categoria": "Película",
+  "aliases": [
+   "los minions"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🕵️‍♂️🔍🧩",
+  "respuesta": "Sherlock Holmes",
+  "categoria": "Película",
+  "aliases": [
+   "sherlock"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🚀🌌⚔️",
+  "respuesta": "Star Wars",
+  "categoria": "Película",
+  "aliases": [
+   "la guerra de las galaxias",
+   "guerra de las galaxias"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🖖🚀🛸",
+  "respuesta": "Star Trek",
+  "categoria": "Película",
+  "dif": 2
+ },
+ {
+  "emojis": "🦸‍♂️🤖🔴🟡",
+  "respuesta": "Iron Man",
+  "categoria": "Película",
+  "aliases": [
+   "ironman",
+   "hombre de hierro"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🧛‍♀️🌙🐺",
+  "respuesta": "Crepúsculo",
+  "categoria": "Película",
+  "aliases": [
+   "crepusculo",
+   "twilight"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🏹🔥👧",
+  "respuesta": "Los juegos del hambre",
+  "categoria": "Película",
+  "aliases": [
+   "juegos del hambre",
+   "the hunger games",
+   "hunger games"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🌍🔫🪖",
+  "respuesta": "Rescatando al soldado Ryan",
+  "categoria": "Película",
+  "aliases": [
+   "salvar al soldado ryan",
+   "saving private ryan"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🥷🐢🍕",
+  "respuesta": "Tortugas Ninja",
+  "categoria": "Película",
+  "aliases": [
+   "las tortugas ninja"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🧊🏔️❄️🥶",
+  "respuesta": "El día de mañana",
+  "categoria": "Película",
+  "aliases": [
+   "el dia de mañana",
+   "el dia de manana"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🕯️🏚️👻",
+  "respuesta": "El conjuro",
+  "categoria": "Película",
+  "aliases": [
+   "the conjuring"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "👁️🛏️😈",
+  "respuesta": "El exorcista",
+  "categoria": "Película",
+  "aliases": [
+   "exorcista"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🧽🍍",
+  "respuesta": "Bob Esponja",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "bob esponja",
+   "spongebob"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🐱🐭",
+  "respuesta": "Tom y Jerry",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "tom and jerry"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🧪👨‍🔬💎",
+  "respuesta": "Breaking Bad",
+  "categoria": "Serie / Anime",
+  "dif": 2
+ },
+ {
+  "emojis": "👑🐉🗡️",
+  "respuesta": "Game of Thrones",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "juego de tronos"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🦑🔺⭕",
+  "respuesta": "El juego del calamar",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "squid game",
+   "juego del calamar"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🏦🎭💰",
+  "respuesta": "La casa de papel",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "money heist"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🍩👨‍🦲💛",
+  "respuesta": "Los Simpson",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "los simpsons",
+   "simpsons",
+   "simpson"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🐉🔮🥋",
+  "respuesta": "Dragon Ball",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "dragon ball z",
+   "dbz",
+   "dragonball"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🍥🍜🥷",
+  "respuesta": "Naruto",
+  "categoria": "Serie / Anime",
+  "dif": 1
+ },
+ {
+  "emojis": "🏴‍☠️🍖👒",
+  "respuesta": "One Piece",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "onepiece"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "📓☠️🍎",
+  "respuesta": "Death Note",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "deathnote"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "💪😐🥇",
+  "respuesta": "One Punch Man",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "onepunchman"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🔦🙃👧",
+  "respuesta": "Stranger Things",
+  "categoria": "Serie / Anime",
+  "dif": 3
+ },
+ {
+  "emojis": "🛋️☕👫",
+  "respuesta": "Friends",
+  "categoria": "Serie / Anime",
+  "dif": 1
+ },
+ {
+  "emojis": "🏝️✈️❓",
+  "respuesta": "Lost",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "perdidos"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🕵️‍♀️🔍🩸",
+  "respuesta": "CSI",
+  "categoria": "Serie / Anime",
+  "dif": 3
+ },
+ {
+  "emojis": "👻😊🏚️",
+  "respuesta": "Casper",
+  "categoria": "Serie / Anime",
+  "dif": 3
+ },
+ {
+  "emojis": "⚖️👔💼",
+  "respuesta": "Better Call Saul",
+  "categoria": "Serie / Anime",
+  "dif": 3
+ },
+ {
+  "emojis": "🦸‍♂️🔥👊",
+  "respuesta": "My Hero Academia",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "boku no hero"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "⚽🧒🔵",
+  "respuesta": "Supercampeones",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "campeones",
+   "captain tsubasa",
+   "oliver y benji"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🐶🦴🏠",
+  "respuesta": "Scooby Doo",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "scooby-doo",
+   "scoobydoo"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🐱👢⚔️",
+  "respuesta": "Gato con botas",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "el gato con botas"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🕷️🕸️🦸‍♀️",
+  "respuesta": "Miraculous",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "ladybug",
+   "las aventuras de ladybug"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🎹🎤🎓",
+  "respuesta": "Violetta",
+  "categoria": "Serie / Anime",
+  "dif": 3
+ },
+ {
+  "emojis": "👨‍🏫💉🚑",
+  "respuesta": "Dr. House",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "house",
+   "dr house",
+   "doctor house"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🧙‍♂️🧄🐺",
+  "respuesta": "The Witcher",
+  "categoria": "Serie / Anime",
+  "aliases": [
+   "witcher"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🍄🔧👨",
+  "respuesta": "Mario Bros",
+  "categoria": "Videojuego",
+  "aliases": [
+   "mario",
+   "super mario",
+   "super mario bros"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "⚡🐭🔴⚪",
+  "respuesta": "Pokémon",
+  "categoria": "Videojuego",
+  "aliases": [
+   "pokemon"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "⛏️🧱🟩",
+  "respuesta": "Minecraft",
+  "categoria": "Videojuego",
+  "dif": 1
+ },
+ {
+  "emojis": "🔫🏝️🪂",
+  "respuesta": "Fortnite",
+  "categoria": "Videojuego",
+  "dif": 1
+ },
+ {
+  "emojis": "🔴🧑‍🚀🗳️",
+  "respuesta": "Among Us",
+  "categoria": "Videojuego",
+  "aliases": [
+   "amongus"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "⚽🎮🏟️",
+  "respuesta": "FIFA",
+  "categoria": "Videojuego",
+  "aliases": [
+   "ea fc",
+   "fc 24",
+   "ea sports fc"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🚗🔫🌴",
+  "respuesta": "GTA",
+  "categoria": "Videojuego",
+  "aliases": [
+   "gta v",
+   "gta 5",
+   "grand theft auto"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🗡️🧝‍♂️🛡️",
+  "respuesta": "Zelda",
+  "categoria": "Videojuego",
+  "aliases": [
+   "the legend of zelda",
+   "legend of zelda"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🟡👻🍒",
+  "respuesta": "Pac-Man",
+  "categoria": "Videojuego",
+  "aliases": [
+   "pacman",
+   "pac man"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🔥🔫🪂🇧🇷",
+  "respuesta": "Free Fire",
+  "categoria": "Videojuego",
+  "aliases": [
+   "freefire"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🦔💨🔵",
+  "respuesta": "Sonic",
+  "categoria": "Videojuego",
+  "aliases": [
+   "sonic the hedgehog"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🪖🔫🎯",
+  "respuesta": "Call of Duty",
+  "categoria": "Videojuego",
+  "aliases": [
+   "cod"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🌱🧟☀️",
+  "respuesta": "Plantas contra zombies",
+  "categoria": "Videojuego",
+  "aliases": [
+   "plants vs zombies",
+   "plantas vs zombies",
+   "plantas contra zombis"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🐦🐷💥",
+  "respuesta": "Angry Birds",
+  "categoria": "Videojuego",
+  "dif": 2
+ },
+ {
+  "emojis": "🍬🧩🍭",
+  "respuesta": "Candy Crush",
+  "categoria": "Videojuego",
+  "dif": 3
+ },
+ {
+  "emojis": "⚔️👑🏰",
+  "respuesta": "Clash Royale",
+  "categoria": "Videojuego",
+  "aliases": [
+   "clash"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🧱🧍‍♂️🎮",
+  "respuesta": "Roblox",
+  "categoria": "Videojuego",
+  "dif": 3
+ },
+ {
+  "emojis": "🏎️🍄🍌",
+  "respuesta": "Mario Kart",
+  "categoria": "Videojuego",
+  "dif": 3
+ },
+ {
+  "emojis": "🏝️🦝🏠",
+  "respuesta": "Animal Crossing",
+  "categoria": "Videojuego",
+  "dif": 3
+ },
+ {
+  "emojis": "🧙‍♂️⚔️🧪",
+  "respuesta": "Mobile Legends",
+  "categoria": "Videojuego",
+  "aliases": [
+   "ml"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "📦🧟🌍",
+  "respuesta": "The Last of Us",
+  "categoria": "Videojuego",
+  "aliases": [
+   "last of us"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🏹🌲👩",
+  "respuesta": "Tomb Raider",
+  "categoria": "Videojuego",
+  "aliases": [
+   "lara croft"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🐷🔨🦖",
+  "respuesta": "Crash Bandicoot",
+  "categoria": "Videojuego",
+  "aliases": [
+   "crash"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🧉🇦🇷",
+  "respuesta": "Mate",
+  "categoria": "Argentina",
+  "aliases": [
+   "el mate"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🥩🔥🇦🇷",
+  "respuesta": "Asado",
+  "categoria": "Argentina",
+  "aliases": [
+   "el asado"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🥛🍮🇦🇷",
+  "respuesta": "Dulce de leche",
+  "categoria": "Argentina",
+  "dif": 1
+ },
+ {
+  "emojis": "🐐⚽🇦🇷",
+  "respuesta": "Messi",
+  "categoria": "Argentina",
+  "aliases": [
+   "lionel messi",
+   "la pulga",
+   "leo messi"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "💃🕺🎻🇦🇷",
+  "respuesta": "Tango",
+  "categoria": "Argentina",
+  "dif": 1
+ },
+ {
+  "emojis": "🏔️🍇🍷",
+  "respuesta": "Mendoza",
+  "categoria": "Argentina",
+  "dif": 3
+ },
+ {
+  "emojis": "💧🌈🌿🇦🇷",
+  "respuesta": "Cataratas del Iguazú",
+  "categoria": "Argentina",
+  "aliases": [
+   "cataratas del iguazu",
+   "iguazu",
+   "cataratas"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🧊🏔️🇦🇷",
+  "respuesta": "Perito Moreno",
+  "categoria": "Argentina",
+  "aliases": [
+   "glaciar perito moreno",
+   "glaciar"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🥟🇦🇷",
+  "respuesta": "Empanada",
+  "categoria": "Argentina",
+  "aliases": [
+   "empanadas"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🏙️🗼🇦🇷",
+  "respuesta": "Obelisco",
+  "categoria": "Argentina",
+  "aliases": [
+   "el obelisco"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🐧🏔️🌬️",
+  "respuesta": "Patagonia",
+  "categoria": "Argentina",
+  "aliases": [
+   "la patagonia"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🎸🎤🇦🇷",
+  "respuesta": "Rock nacional",
+  "categoria": "Argentina",
+  "aliases": [
+   "rock argentino"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "⚽🔵🟡",
+  "respuesta": "Boca",
+  "categoria": "Argentina",
+  "aliases": [
+   "boca juniors"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "⚽🔴⚪",
+  "respuesta": "River",
+  "categoria": "Argentina",
+  "aliases": [
+   "river plate"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🧉🍪☀️",
+  "respuesta": "Merienda",
+  "categoria": "Argentina",
+  "aliases": [
+   "la merienda"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🌭🍟🇦🇷",
+  "respuesta": "Pancho",
+  "categoria": "Argentina",
+  "aliases": [
+   "pancho con papas"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🍫🥐",
+  "respuesta": "Medialunas",
+  "categoria": "Argentina",
+  "aliases": [
+   "medialuna",
+   "facturas"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🍰🍮🍓",
+  "respuesta": "Flan",
+  "categoria": "Argentina",
+  "aliases": [
+   "flan con dulce de leche"
+  ],
+  "dif": 3
+ },
+ {
+  "emojis": "🍕🇮🇹",
+  "respuesta": "Pizza",
+  "categoria": "Variado",
+  "dif": 1
+ },
+ {
+  "emojis": "⚽🏆🌎",
+  "respuesta": "Mundial",
+  "categoria": "Variado",
+  "aliases": [
+   "copa del mundo",
+   "copa",
+   "el mundial"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🌙🐺😱",
+  "respuesta": "Hombre lobo",
+  "categoria": "Variado",
+  "aliases": [
+   "lobo",
+   "luna llena"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🔥🐉",
+  "respuesta": "Dragón",
+  "categoria": "Variado",
+  "aliases": [
+   "dragon"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🍔🍟🥤",
+  "respuesta": "Hamburguesa",
+  "categoria": "Variado",
+  "aliases": [
+   "mcdonalds",
+   "combo",
+   "hamburguesas"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🌮🌶️🇲🇽",
+  "respuesta": "Tacos",
+  "categoria": "Variado",
+  "aliases": [
+   "taco"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🍣🍙🇯🇵",
+  "respuesta": "Sushi",
+  "categoria": "Variado",
+  "dif": 1
+ },
+ {
+  "emojis": "🗼💑🥖🇫🇷",
+  "respuesta": "París",
+  "categoria": "Variado",
+  "aliases": [
+   "paris"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🗽🍎🚕",
+  "respuesta": "Nueva York",
+  "categoria": "Variado",
+  "aliases": [
+   "new york",
+   "ny"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🏝️🌴🍹",
+  "respuesta": "Vacaciones",
+  "categoria": "Variado",
+  "aliases": [
+   "playa",
+   "el caribe"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🎂🕯️🎈",
+  "respuesta": "Cumpleaños",
+  "categoria": "Variado",
+  "aliases": [
+   "cumple"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🎄🎅🎁",
+  "respuesta": "Navidad",
+  "categoria": "Variado",
+  "aliases": [
+   "la navidad"
+  ],
+  "dif": 1
+ },
+ {
+  "emojis": "🐇🥚🍫",
+  "respuesta": "Pascua",
+  "categoria": "Variado",
+  "aliases": [
+   "pascuas"
+  ],
+  "dif": 2
+ },
+ {
+  "emojis": "🌋🔥🏔️",
+  "respuesta": "Volcán",
+  "categoria": "Variado",
+  "aliases": [
+   "volcan"
+  ],
+  "dif": 2
+ }
+]

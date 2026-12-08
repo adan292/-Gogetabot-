@@ -9,6 +9,7 @@ const BOLA = [
 
 export default {
   nombres: ['bola', '8ball'],
+  reaccion: '🔮',
   descripcion: 'bola mágica',
   uso: 'bola ¿pregunta?',
   categoria: 'diversion',

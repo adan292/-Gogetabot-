@@ -4,6 +4,7 @@ import { ADMIN } from './_admin.js'
 
 export default {
   nombres: ['nombre'],
+  reaccion: '✏️',
   ...ADMIN,
   descripcion: 'cambia el nombre del grupo',
   uso: 'nombre texto',

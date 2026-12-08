@@ -1,5 +1,5 @@
 // Zyrix Bot © Axelix09
-import { saldo, banco, bancoHasta, ficha } from '../../src/economia.js'
+import { saldo, banco, bancoHasta, ficha, carcelResto, motivoCarcel } from '../../src/economia.js'
 import { arroba, negrita, duracion, chica } from '../../src/ui.js'
 import { identidad, objetivo } from '../../src/util.js'
 import { sock } from '../../src/contexto.js'
@@ -7,6 +7,7 @@ import { CAT, yo, libro, titulo, pista, num } from './_economia.js'
 
 export default {
   nombres: ['balance', 'saldo', 'bal', 'banco'],
+  reaccion: '💳',
   ...CAT,
   descripcion: 'tu saldo o el de alguien',
   uso: 'balance [@user]',
@@ -25,9 +26,13 @@ export default {
     const estadoBanco = guardado && hasta > Date.now()
       ? `\n⏳ ${chica(`Banco protegido por ${duracion(hasta - Date.now())} · renovación ${modo}`)}`
       : ''
+    const encierro = carcelResto(id)
+    const carcel = encierro
+      ? `\n🚔 ${chica(`En la c\u00e1rcel por ${motivoCarcel(id) || 'algo'} ${duracion(encierro)} m\u00e1s`)}`
+      : ''
     const proteccion = suma
       ? `🛡️ ${chica('A salvo de ladrones')}  ${pista(seguro)}  ${seguro}%${estadoBanco}`
       : `${chica('Nada que proteger todavía. Probá')} ${negrita('diario')} 🎁`
-    return m.say(`${cuerpo}\n${proteccion}`, { mentions: quien ? [quien] : [] })
+    return m.say(`${cuerpo}${carcel}\n${proteccion}`, { mentions: quien ? [quien] : [] })
   }
 }

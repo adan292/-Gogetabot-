@@ -6,6 +6,7 @@ import { SOLO_ADMIN, BLOQUEABLES } from './_gestion.js'
 
 export default {
   nombres: ['activar'],
+  reaccion: '🔛',
   ...SOLO_ADMIN,
   categoria: 'ajustes',
   descripcion: 'vuelve a prender una categoría (sin datos muestra el estado)',

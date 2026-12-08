@@ -5,6 +5,7 @@ import { sock } from '../../src/contexto.js'
 
 export default {
   nombres: ['quien'],
+  reaccion: '👀',
   soloGrupo: true,
   descripcion: 'elige a alguien del grupo al azar',
   uso: 'quien es el más crack',

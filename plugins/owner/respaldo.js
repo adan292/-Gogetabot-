@@ -8,6 +8,7 @@ import { OWNER } from './_avanzado.js'
 
 export default {
   nombres: ['respaldo'],
+  reaccion: '💾',
   ...OWNER,
   soloPrivado: true,
   descripcion: 'te manda los archivos de la base de datos (solo en privado)',

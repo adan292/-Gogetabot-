@@ -4,6 +4,7 @@ import { ADMIN } from './_admin.js'
 
 export default {
   nombres: ['descripcion'],
+  reaccion: '📝',
   ...ADMIN,
   descripcion: 'cambia la descripción',
   uso: 'descripcion texto',

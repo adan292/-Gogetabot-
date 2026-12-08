@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
-import { createLauncher, clientProfiles } from '@axel-dev09/zyrix'
+import { createLauncher } from '@axel-dev09/zyrix'
 import { createBot, vocabularioEs } from '@axel-dev09/zyrix/kit'
 import config from './config.js'
 import { conContexto, envolverUi } from './contexto.js'
@@ -11,11 +11,13 @@ import { instalar as instalarControl } from './control.js'
 import { ajustes, marcar } from './subbot-datos.js'
 import { registrar, desregistrar, digitos } from './subbot-registry.js'
 import { debeIgnorar, invalidarPolitica } from './subbot-policy.js'
+import { instalarReacciones } from './reacciones.js'
 import { ok, aviso, error as consolaError } from './consola.js'
 
 const CARPETA = path.resolve('sesiones', 'subbots')
 const CARPETA_VIEJA = path.resolve('session-subbots')
 const MEMORIA_MINIMA_MB = 250
+const MAX_SUBBOTS = 15
 const MOTIVOS_MUERTOS = new Set(['loggedOut', 'badSession', 'forbidden', 'multideviceMismatch', 'invalid-phone', 'auth-error'])
 const MENSAJES = {
   soloGrupo: '👨‍👩‍👧‍👦 Este comando es solo para grupos.',
@@ -64,7 +66,7 @@ export const estaActivo = (numero) => entradas.has(String(numero))
 export const listaActivos = () => [...entradas.keys()]
 export const totalActivos = () => entradas.size
 export const subbotsHabilitados = () => Boolean(ajustes.activado)
-export const limiteActivos = () => Math.max(1, Number(ajustes.maximo) || 3)
+export const limiteActivos = () => MAX_SUBBOTS
 export const duenoDe = (numero) => ajustes.sesiones?.[String(numero)]?.dueno || null
 export const codigoPendiente = (numero) => entradas.get(String(numero))?.codigo || null
 export const entradaDe = (numero) => entradas.get(String(numero)) || null
@@ -128,6 +130,7 @@ const expirar = async (entrada) => {
 const abrirEntrada = (entrada) => {
   limpiarTemporizador(entrada)
   entrada.codigo = null
+  acumular(entrada)
   entrada.inicio = Date.now()
   entrada.stats = { mensajes: 0, comandos: 0 }
   invalidarPolitica()
@@ -172,6 +175,7 @@ const crearBotSubbot = (sock, numero, entrada) => {
     duenos: config.duenos,
     espera: config.cooldown,
     leerAuto: true,
+    ignoreSelf: false,
     mensajes: MENSAJES
   })
   botSub.startedAt = Date.now()
@@ -181,19 +185,28 @@ const crearBotSubbot = (sock, numero, entrada) => {
   sock.subbotNumero = numero
   const original = botSub.handler
   const envuelto = (m) => conContexto(botSub, sock, async () => {
-    if (await debeIgnorar(sock, m.chat)) return
     if (entrada.stats) entrada.stats.mensajes++
+    if (await debeIgnorar(sock, m.chat)) return
     await original(m)
   })
   sock.off('message', original)
   sock.on('message', envuelto)
   botSub.handler = envuelto
+  instalarReacciones(botSub)
   botSub.on('command', () => {
     if (entrada.stats) entrada.stats.comandos++
   })
+  botSub.on('command.error', ({ command }) => {
+    if (command && entrada.stats) entrada.stats.comandos++
+  })
   instalarInteractivo(botSub)
   instalarControl(botSub)
-  conContexto(botSub, sock, () => botSub.loadPlugins('./plugins', { watch: false, recursive: true }))
+  const carga = conContexto(botSub, sock, () => botSub.loadPlugins('./plugins', { watch: false, recursive: true }))
+  carga.catch((e) => consolaError(`[subbots] +${numero} no cargó los plugins: ${e?.message || e}`))
+  botSub.use(async (_m, next) => {
+    await carga.catch(() => {})
+    return next()
+  })
   return botSub
 }
 
@@ -243,13 +256,13 @@ export const iniciarSubBot = (numero, hooks = {}) => {
     autoReset: false,
     maxRelaunches: 8,
     reconnect: true,
-    browser: clientProfiles.ubuntu('Chrome'),
+    browser: ['Ubuntu', 'Chrome', '22.04.4'],
     syncFullHistory: false,
     markOnlineOnConnect: false,
     queryTimeoutMs: 20000,
     setup: (sock) => {
       entrada.sock = sock
-      return crearBotSubbot(sock, numero)
+      return crearBotSubbot(sock, numero, entrada)
     },
     on: {
       'pairing-code': (_c, formatted) => {

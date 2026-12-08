@@ -6,6 +6,7 @@ import { SOLO_GRUPO } from './_info.js'
 
 export default {
   nombres: ['todos', 'tagall'],
+  reaccion: '📣',
   ...SOLO_GRUPO,
   soloAdmin: true,
   descripcion: 'menciona a todos',

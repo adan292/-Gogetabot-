@@ -5,6 +5,7 @@ import { OWNER } from './_sistema.js'
 
 export default {
   nombres: ['desactivados'],
+  reaccion: '⛔',
   ...OWNER,
   descripcion: 'comandos apagados por el dueño',
   ejecutar: (m) => {

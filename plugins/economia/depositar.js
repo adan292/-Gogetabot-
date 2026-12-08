@@ -8,6 +8,7 @@ const MAX_HORAS = 168
 
 export default {
   nombres: ['depositar', 'dep'],
+  reaccion: '🏦',
   ...CAT,
   descripcion: 'guarda monedas en el banco pagando por hora de protección',
   uso: 'depositar 100|todo [horas]',

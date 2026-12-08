@@ -6,6 +6,7 @@ const P = PLATAFORMAS.twitch
 
 export default crearStalk({
   nombres: ['twitchperfil'],
+  reaccion: '🎮',
   plataforma: P,
   tipo: 'canal de Twitch',
   endpoint: 'twitch',

@@ -3,6 +3,7 @@ import { ADMIN, solicitudes } from './_moderacion.js'
 
 export default {
   nombres: ['rechazar'],
+  reaccion: '❌',
   ...ADMIN,
   categoria: 'moderacion',
   descripcion: 'rechaza solicitudes de ingreso',

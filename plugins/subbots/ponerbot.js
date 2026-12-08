@@ -5,6 +5,7 @@ import { SUB, esDueno, numeroPedido } from './_control.js'
 
 export default {
   nombres: ['ponerbot', 'devolverbot'],
+  reaccion: '🤖',
   descripcion: 'vuelve a activar un sub-bot en este grupo',
   uso: '<numero>',
   soloGrupo: true,

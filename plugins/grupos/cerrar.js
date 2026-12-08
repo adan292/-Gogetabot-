@@ -9,6 +9,7 @@ const MAX_CIERRE = 7 * 86400000
 
 export default {
   nombres: ['cerrar'],
+  reaccion: '🔒',
   ...ADMIN,
   descripcion: 'solo admins hablan (con tiempo opcional)',
   uso: 'cerrar [30m|2h|1d]',

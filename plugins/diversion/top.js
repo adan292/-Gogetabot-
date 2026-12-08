@@ -6,6 +6,7 @@ import { datos } from './_social.js'
 
 export default {
   nombres: ['top'],
+  reaccion: '🏆',
   soloGrupo: true,
   descripcion: 'ranking al azar del grupo',
   uso: 'top [tema]',

@@ -89,6 +89,7 @@ export const reaccion = (clave) => {
   const principal = accion.nombres[0]
   return {
     nombres: accion.nombres,
+    reaccion: accion.emoji,
     categoria: 'reacciones',
     descripcion: accion.descripcion,
     ...(accion.modo === 'con' ? { uso: `${principal} @user`, soloGrupo: true } : {}),

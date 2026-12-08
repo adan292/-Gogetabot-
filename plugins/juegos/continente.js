@@ -40,6 +40,7 @@ const SPEC = {
 
 export default {
   nombres: ['continente', 'continentes'],
+  reaccion: '🌍',
   descripcion: 'mirá la bandera y adiviná en qué continente queda el país',
   uso: 'continente [rondas] [facil|medio|dificil]',
   categoria: 'juegos',

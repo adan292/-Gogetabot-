@@ -5,6 +5,7 @@ import { MAX_SALIDA, ffmpeg, esVideo, esImagen, conArchivo, adjunto } from './_m
 
 export default {
   nombres: ['togif', 'gif'],
+  reaccion: '🎞️',
   descripcion: 'convierte un video corto o una imagen a GIF',
   uso: 'togif (adjuntá o respondé al archivo)',
   categoria: 'multimedia',

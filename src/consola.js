@@ -71,7 +71,7 @@ const version = () => {
 
 const punto = () => c(90, '  ·  ')
 
-export const banner = ({ nombre, prefijos, duenos, mongo }) => {
+export const banner = ({ prefijos, duenos, mongo }) => {
   const piezas = [
     c(93, `⚡ ${prefijos.join(' ')}`),
     c(97, `${duenos.length} dueño${duenos.length === 1 ? '' : 's'}`),

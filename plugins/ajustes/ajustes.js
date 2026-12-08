@@ -6,6 +6,7 @@ import { si } from './_grupo.js'
 
 export default {
   nombres: ['ajustes', 'config'],
+  reaccion: '⚙️',
   soloGrupo: true,
   categoria: 'ajustes',
   descripcion: 'ver los ajustes del grupo',

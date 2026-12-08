@@ -4,6 +4,7 @@ import { datos } from './_extras.js'
 
 export default {
   nombres: ['dato'],
+  reaccion: '🧠',
   descripcion: 'un dato curioso',
   categoria: 'diversion',
   ejecutar: (m) => m.reply(`🧠 ${azar(datos.datos)}`)

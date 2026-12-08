@@ -6,6 +6,7 @@ const IDIOMAS = ['es', 'en', 'pt', 'fr', 'it', 'de', 'ja', 'ko', 'zh', 'ru', 'ar
 
 export default {
   nombres: ['traducir', 'tr'],
+  reaccion: '🌐',
   descripcion: 'traduce un texto (por defecto desde español)',
   uso: 'traducir en hola',
   categoria: 'utilidad',

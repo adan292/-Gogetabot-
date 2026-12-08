@@ -18,6 +18,7 @@ const deMorse = (t) =>
 
 export default {
   nombres: ['morse'],
+  reaccion: '📡',
   ...CAT,
   descripcion: 'texto a morse y morse a texto',
   uso: 'morse texto',

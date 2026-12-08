@@ -5,6 +5,7 @@ import { OWNER, entradaDe } from './_sistema.js'
 
 export default {
   nombres: ['comandoon'],
+  reaccion: '🔛',
   ...OWNER,
   descripcion: 'vuelve a prender un comando',
   uso: 'comandoon trivia',

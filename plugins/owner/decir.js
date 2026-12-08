@@ -4,6 +4,7 @@ import { OWNER } from './_control.js'
 
 export default {
   nombres: ['decir'],
+  reaccion: '💬',
   ...OWNER,
   descripcion: 'el bot dice un texto',
   uso: 'decir texto',

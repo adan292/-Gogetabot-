@@ -6,6 +6,7 @@ const DURACIONES = { off: 0, '24h': 86400, '7d': 604800, '90d': 7776000 }
 
 export default {
   nombres: ['efimero'],
+  reaccion: '⏳',
   ...ADMIN,
   categoria: 'ajustes',
   descripcion: 'mensajes temporales',

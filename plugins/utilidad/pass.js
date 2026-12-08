@@ -7,6 +7,7 @@ const CARACTERES = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#
 
 export default {
   nombres: ['pass', 'contrasena'],
+  reaccion: '🔑',
   ...CAT,
   soloPrivado: true,
   descripcion: 'genera una contraseña segura (solo privado)',

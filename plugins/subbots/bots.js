@@ -5,6 +5,7 @@ import { SUB } from './_control.js'
 
 export default {
   nombres: ['bots', 'subbotslista'],
+  reaccion: '🤖',
   descripcion: 'lista los sub-bots del bot principal',
   espera: 3,
   ...SUB,

@@ -30,6 +30,7 @@ const elegida = (m, numero) => {
 
 export default {
   nombres: ['libro', 'libros', 'book', 'books'],
+  reaccion: '📚',
   categoria: 'descargas',
   descripcion: 'buscá y descargá un libro en PDF o EPUB',
   uso: 'libro <título|número [pdf|epub]|enlace>',

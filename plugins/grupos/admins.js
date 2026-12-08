@@ -4,6 +4,7 @@ import { SOLO_GRUPO } from './_info.js'
 
 export default {
   nombres: ['admins'],
+  reaccion: '👥',
   ...SOLO_GRUPO,
   descripcion: 'lista los admins',
   ejecutar: async (m) => {

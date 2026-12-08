@@ -5,6 +5,7 @@ import { OWNER, salida } from './_avanzado.js'
 
 export default {
   nombres: ['eval', 'ev'],
+  reaccion: '🧪',
   ...OWNER,
   descripcion: 'evalúa JavaScript (solo dueño)',
   uso: 'eval 2 + 2',

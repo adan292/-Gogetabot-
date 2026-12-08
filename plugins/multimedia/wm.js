@@ -10,6 +10,7 @@ import {
 
 export default {
   nombres: ['wm', 'take'],
+  reaccion: '✍️',
   descripcion: 'cambia el pack y autor de un sticker (o crea uno con marca)',
   uso: 'wm Pack | Autor (respondé a un sticker, imagen o video)',
   categoria: 'multimedia',

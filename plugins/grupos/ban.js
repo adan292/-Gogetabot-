@@ -6,6 +6,7 @@ import { ADMIN, destino } from './_moderacion.js'
 
 export default {
   nombres: ['ban', 'banear'],
+  reaccion: '🔨',
   ...ADMIN,
   categoria: 'moderacion',
   descripcion: 'expulsa y no deja volver',

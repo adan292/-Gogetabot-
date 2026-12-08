@@ -20,6 +20,7 @@ const SPEC = {
 
 export default {
   nombres: ['bandera', 'banderas'],
+  reaccion: '🚩',
   descripcion: 'adiviná el país por la bandera (con pistas, rondas y dificultad)',
   uso: 'bandera [rondas] [facil|medio|dificil]',
   categoria: 'juegos',

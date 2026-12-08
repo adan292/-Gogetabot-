@@ -8,6 +8,7 @@ const ADJETIVOS = ['Veloz', 'Misterioso', 'Furioso', 'Tranquilo', 'Legendario', 
 
 export default {
   nombres: ['apodo', 'alias'],
+  reaccion: '🏷️',
   descripcion: 'te inventa un apodo (o se lo pone a alguien)',
   uso: 'apodo [@user]',
   categoria: 'diversion',

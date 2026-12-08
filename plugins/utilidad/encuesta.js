@@ -3,6 +3,7 @@ import { bot } from '../../src/contexto.js'
 
 export default {
   nombres: ['encuesta'],
+  reaccion: '📊',
   descripcion: 'crea una encuesta (hasta 12 opciones)',
   uso: 'encuesta ¿Pizza? | Sí | No',
   categoria: 'utilidad',

@@ -3,6 +3,7 @@ import { tarjeta } from '../../src/ui.js'
 
 export default {
   nombres: ['miembros', 'cantidad'],
+  reaccion: '👥',
   soloGrupo: true,
   categoria: 'grupos',
   descripcion: 'cuántos miembros y admins tiene el grupo',

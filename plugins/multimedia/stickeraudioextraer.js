@@ -7,6 +7,7 @@ const esSticker = (ctx) => ctx?.media?.type === 'sticker' || mimetype(ctx) === '
 
 export default {
   nombres: ['saa', 'saaudio', 'extraersa'],
+  reaccion: '🎵',
   descripcion: 'extrae el audio de un sticker con sonido y lo manda como nota de voz',
   uso: 'saa (respondé a un sticker con sonido)',
   categoria: 'multimedia',

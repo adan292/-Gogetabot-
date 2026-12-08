@@ -135,6 +135,7 @@ const partida = async (m, jugadores, apuesta, vuelta) => {
 
 export default {
   nombres: ['ttt', 'tresenraya', 'tictactoe'],
+  reaccion: '⭕',
   soloGrupo: true,
   descripcion: 'tres en raya contra alguien (con apuesta opcional y revancha)',
   uso: 'ttt @user [apuesta]',

@@ -1,6 +1,8 @@
 // Zyrix Bot © Axelix09
-import { dinero, saldo } from '../../src/economia.js'
-import { identidad, cantidad } from '../../src/util.js'
+import config from '../../src/config.js'
+import { dinero, saldo, carcelResto, motivoCarcel } from '../../src/economia.js'
+import { eventoMercado } from '../../src/mercado.js'
+import { identidad, cantidad, hoyLocal } from '../../src/util.js'
 import { mono, negrita, cursiva, duracion, chica, fuenteTitulo } from '../../src/ui.js'
 import { sock } from '../../src/contexto.js'
 
@@ -9,6 +11,25 @@ export const CAT = { categoria: 'economia' }
 export const DIA = 86400000
 
 export const HORA = 3600000
+
+export const diaHoy = () => hoyLocal(config.zonaHoraria)
+
+export const ayerDe = (dia) => {
+  const [a, mes, d] = dia.split('-').map(Number)
+  return new Date(Date.UTC(a, mes - 1, d - 1)).toISOString().slice(0, 10)
+}
+
+export const faltanDia = () => {
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: config.zonaHoraria,
+    hourCycle: 'h23',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  })
+  const partes = Object.fromEntries(fmt.formatToParts(new Date()).filter((p) => p.type !== 'literal').map((p) => [p.type, p.value]))
+  return DIA - ((Number(partes.hour) * 3600 + Number(partes.minute) * 60 + Number(partes.second)) * 1000)
+}
 
 export const yo = (m) => identidad(sock, m.sender)
 
@@ -61,6 +82,25 @@ export const hallazgo = ({ icono, oficio, escena, rareza, monto, total }) =>
     `${RAREZA[rareza]}${monto ? `   ▲ ${dinero(monto)}` : ''}`,
     total === undefined ? null : `💼 ${chica('Saldo')} ▸ ${dinero(total)}`
   ].filter(Boolean).join('\n')
+
+export const presidio = (icono, oficio, faltan, motivo) =>
+  [
+    titulo(icono, oficio, 'en la cárcel'),
+    cursiva(chica(motivo ? `Te atraparon: ${motivo}.` : 'Estás tras las rejas.')),
+    `${chica('Libre en')} ${negrita(duracion(faltan))}`
+  ].join('\n')
+
+export const trasRejas = (m, icono, oficio) => {
+  const faltan = carcelResto(yo(m))
+  if (!faltan) return null
+  return presidio(icono, oficio, faltan, motivoCarcel(yo(m)))
+}
+
+export const lineaMercado = () => {
+  const ev = eventoMercado()
+  if (!ev) return null
+  return `📈 ${chica(`${ev.nombre}: apuestas x${ev.multiplicador} por ${duracion(ev.hasta - Date.now())}`)}`
+}
 
 export const enfriamiento = (icono, oficio, faltan, total, frase) => {
   const pct = Math.round(((total - faltan) / total) * 100)

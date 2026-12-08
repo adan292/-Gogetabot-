@@ -4,6 +4,7 @@ import { CAT } from './_codigos.js'
 
 export default {
   nombres: ['tabla', 'tablademultiplicar'],
+  reaccion: '✖️',
   ...CAT,
   descripcion: 'tabla de multiplicar',
   uso: 'tabla 7',

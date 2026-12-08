@@ -5,6 +5,7 @@ import { ffmpeg, esVideo, esImagen, conArchivo, adjunto } from './_multimedia.js
 
 export default {
   nombres: ['toimg', 'aimg', 'imagen'],
+  reaccion: '🖼️',
   descripcion: 'convierte una imagen o extrae el primer cuadro de un video/sticker a PNG',
   uso: 'toimg (adjuntá o respondé al archivo)',
   categoria: 'multimedia',

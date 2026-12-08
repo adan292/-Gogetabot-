@@ -8,6 +8,7 @@ const mcd = (a, b) => (b === 0n ? a : mcd(b, a % b))
 
 export default {
   nombres: ['mcd', 'mcm'],
+  reaccion: '🔢',
   ...CAT,
   descripcion: 'máximo común divisor y mínimo común múltiplo',
   uso: 'mcd 12 18 30',

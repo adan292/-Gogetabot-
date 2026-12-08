@@ -6,6 +6,7 @@ import { SUB } from './_control.js'
 
 export default {
   nombres: ['bot', 'botonoff'],
+  reaccion: '🤖',
   descripcion: 'pausa o reanuda tu sub-bot ya vinculado (para conectar uno nuevo, usá serbot)',
   uso: 'on | off',
   espera: 5,

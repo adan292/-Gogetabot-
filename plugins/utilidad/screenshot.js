@@ -6,6 +6,7 @@ import { extraerUrl } from '../descargas/_descarga.js'
 
 export default {
   nombres: ['screenshot', 'ss', 'captura'],
+  reaccion: '📸',
   categoria: 'utilidad',
   descripcion: 'capturá cómo se ve una página web',
   uso: 'screenshot https://ejemplo.com',

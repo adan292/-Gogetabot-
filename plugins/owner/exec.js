@@ -7,6 +7,7 @@ const execShell = promisify(ejecutarShell)
 
 export default {
   nombres: ['exec', 'sh', 'shell'],
+  reaccion: '💻',
   ...OWNER,
   descripcion: 'ejecuta un comando del sistema (solo dueño)',
   uso: 'exec comando',

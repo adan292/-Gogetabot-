@@ -4,6 +4,7 @@ import { SUB, esDueno } from './_control.js'
 
 export default {
   nombres: ['sacarbot', 'sacarsub'],
+  reaccion: '🤖',
   descripcion: 'saca tu sub-bot de este grupo (deja de responder acá)',
   soloGrupo: true,
   espera: 3,

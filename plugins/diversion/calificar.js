@@ -4,6 +4,7 @@ import { negrita, cursiva } from '../../src/ui.js'
 
 export default {
   nombres: ['calificar', 'rate'],
+  reaccion: '⭐',
   descripcion: 'califica lo que quieras del 0 al 10',
   uso: 'calificar algo',
   categoria: 'diversion',

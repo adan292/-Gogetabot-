@@ -9,6 +9,7 @@ const motivoDe = (m) => {
 
 export default {
   nombres: ['warn', 'advertir'],
+  reaccion: '⚠️',
   ...SOLO_ADMIN,
   categoria: 'moderacion',
   descripcion: 'advierte a un miembro (expulsa al llegar al máximo)',

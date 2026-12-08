@@ -6,6 +6,7 @@ const P = PLATAFORMAS.snapchat
 
 export default crearStalk({
   nombres: ['snapperfil'],
+  reaccion: '👻',
   plataforma: P,
   tipo: 'perfil de Snapchat',
   endpoint: 'snapchat',

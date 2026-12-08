@@ -5,6 +5,7 @@ import { SOLO_GRUPO } from './_moderacion.js'
 
 export default {
   nombres: ['activos'],
+  reaccion: '📊',
   ...SOLO_GRUPO,
   descripcion: 'ranking de mensajes del grupo',
   ejecutar: async (m) => {

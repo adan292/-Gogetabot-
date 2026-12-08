@@ -7,6 +7,7 @@ import { CAT, yo, titulo, ticket } from './_economia.js'
 
 export default {
   nombres: ['dar', 'transferir', 'pay'],
+  reaccion: '💸',
   ...CAT,
   descripcion: 'regala monedas',
   uso: 'dar @user 100',
@@ -25,7 +26,8 @@ export default {
     const n = cantidad(bruto, tengo)
     if (!n) return m.reply('Uso: dar @user 100')
     if (!cobrar(id, n)) return m.reply(`No te alcanza. Tenés ${dinero(tengo)}.`)
-    sumar(identidad(sock, quien), n)
-    return m.say(ticket(titulo('💸', 'TRANSFERENCIA', 'enviada'), [`Para ▸ ${arroba(quien)}`, `Monto ▸ ▼ ${dinero(n)}`, `Tu saldo ▸ ${dinero(saldo(id))}`]), { mentions: [quien] })
+    const impuesto = Math.floor(n * 0.05)
+    sumar(identidad(sock, quien), n - impuesto)
+    return m.say(ticket(titulo('💸', 'TRANSFERENCIA', 'enviada'), [`Para ▸ ${arroba(quien)}`, `Monto ▸ ▼ ${dinero(n)}`, ...(impuesto ? [`Impuesto 5% ▸ ${dinero(impuesto)}`] : []), `Tu saldo ▸ ${dinero(saldo(id))}`]), { mentions: [quien] })
   }
 }

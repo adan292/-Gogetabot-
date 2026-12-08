@@ -235,6 +235,7 @@ const partida = async (m, jugadores, apuesta, vuelta) => {
 
 export default {
   nombres: ['c4', 'conecta4', '4enlinea'],
+  reaccion: '🔴',
   soloGrupo: true,
   descripcion: 'conecta 4 contra alguien (con apuesta opcional y revancha)',
   uso: 'c4 @user [apuesta]',

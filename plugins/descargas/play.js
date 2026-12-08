@@ -6,7 +6,8 @@ import { entregarAudio } from './_youtube.js'
 const P = PLATAFORMAS.youtube
 
 export default {
-  nombres: ['play', 'musica'],
+  nombres: ['play', 'musica', 'song', 'music'],
+  reaccion: '🎧',
   categoria: 'descargas',
   descripcion: 'buscá una canción en YouTube y recibila en audio',
   uso: 'play <canción>',

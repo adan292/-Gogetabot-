@@ -3,6 +3,7 @@ import { bot } from '../../src/contexto.js'
 
 export default {
   nombres: ['qr'],
+  reaccion: '🔳',
   descripcion: 'genera un código QR',
   uso: 'qr texto',
   categoria: 'multimedia',

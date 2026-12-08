@@ -7,6 +7,7 @@ import { OWNER } from './_avanzado.js'
 
 export default {
   nombres: ['resetuser'],
+  reaccion: '♻️',
   ...OWNER,
   descripcion: 'borra las monedas y datos de un usuario',
   uso: 'resetuser @user',

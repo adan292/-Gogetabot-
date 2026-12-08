@@ -4,6 +4,7 @@ import { ADMIN } from './_admin.js'
 
 export default {
   nombres: ['link'],
+  reaccion: '🔗',
   ...ADMIN,
   descripcion: 'link de invitación',
   ejecutar: async (m) => {

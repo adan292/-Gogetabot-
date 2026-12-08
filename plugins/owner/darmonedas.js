@@ -7,6 +7,7 @@ import { OWNER } from './_avanzado.js'
 
 export default {
   nombres: ['darmonedas'],
+  reaccion: '💰',
   ...OWNER,
   descripcion: 'da o quita monedas',
   uso: 'darmonedas @user 500',

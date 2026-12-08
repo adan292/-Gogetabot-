@@ -1,7 +1,8 @@
 // Zyrix Bot © Axelix09
 import { dinero, sumar } from '../../src/economia.js'
+import { multiplicadorApuestas } from '../../src/mercado.js'
 import { entero } from '../../src/util.js'
-import { CAT, apuesta, titulo } from './_economia.js'
+import { CAT, apuesta, titulo, lineaMercado } from './_economia.js'
 
 const EMOJIS = { rojo: '🔴', negro: '⚫', verde: '🟢' }
 const COLORES = Object.keys(EMOJIS)
@@ -10,6 +11,7 @@ const historial = new Map()
 
 export default {
   nombres: ['ruleta', 'roulette'],
+  reaccion: '🎡',
   ...CAT,
   descripcion: 'ruleta de casino',
   uso: 'ruleta 100 rojo|negro|verde',
@@ -24,7 +26,8 @@ export default {
     const bola = entero(0, 36)
     const salio = bola === 0 ? 'verde' : bola % 2 === 0 ? 'negro' : 'rojo'
     const gana = salio === color
-    const ganancia = gana ? a.n * (color === 'verde' ? 13 : 1) : -a.n
+    const mult = multiplicadorApuestas()
+    const ganancia = gana ? a.n * (color === 'verde' ? 13 : 1) * mult : -a.n
     const total = sumar(a.id, ganancia)
     const anteriores = [`${EMOJIS[salio]}${bola}`, ...(historial.get(m.chat) || [])].slice(0, 8)
     historial.set(m.chat, anteriores)
@@ -34,7 +37,8 @@ export default {
       `Salió  ${EMOJIS[salio]} *${bola}*  _${salio}_`,
       gana ? `🎉 *GANASTE*   ▲ ${dinero(ganancia)}` : `💸 *PERDISTE*   ▼ ${dinero(a.n)}`,
       `💼 Saldo ▸ ${dinero(total)}`,
-      `📜 Últimos ▸ ${anteriores.join('  ')}`
-    ].join('\n'))
+      `📜 Últimos ▸ ${anteriores.join('  ')}`,
+      lineaMercado()
+    ].filter(Boolean).join('\n'))
   }
 }

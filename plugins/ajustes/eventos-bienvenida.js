@@ -1,7 +1,7 @@
 // Zyrix Bot © Axelix09
 import { grupo } from '../../src/settings.js'
 import { arroba } from '../../src/ui.js'
-import { esBot, usuario, fotoPerfil } from '../../src/util.js'
+import { esBot, usuario, fotoPerfil, candidatosFoto } from '../../src/util.js'
 import { sock, cfg } from '../../src/contexto.js'
 
 const esBloqueadoAlEntrar = (a, p) => {
@@ -17,13 +17,22 @@ const esBloqueadoAlEntrar = (a, p) => {
   return false
 }
 
-const candidatosDe = (jid, info) => {
-  const p = info?.find((x) => x.id === jid || x.jid === jid || x.lid === jid)
-  return [p?.jid, p?.id, p?.lid, p?.phoneNumber && `${p.phoneNumber}@s.whatsapp.net`].filter(Boolean)
-}
+const candidatosDe = (jid, info) =>
+  candidatosFoto(info?.find((x) => x.id === jid || x.jid === jid || x.lid === jid))
+
+const avisos = new Map()
 
 const alCambiar = async ({ id, action, participants, participantsInfo }) => {
   if (!['add', 'remove', 'leave'].includes(action)) return
+  const ahora = Date.now()
+  const clave = `${id}|${action === 'add' ? 'entra' : 'sale'}|${[...(participants || [])].sort().join(',')}`
+  if (ahora - (avisos.get(clave) || 0) < 30000) return
+  avisos.set(clave, ahora)
+  if (avisos.size > 200) {
+    for (const [k, t] of avisos) {
+      if (ahora - t > 120000) avisos.delete(k)
+    }
+  }
   const a = grupo(id)
   const activa = action === 'add' ? a.bienvenida : a.despedida ?? a.bienvenida
   if (!activa) return

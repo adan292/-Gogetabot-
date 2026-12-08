@@ -5,6 +5,7 @@ import { sock, cfg } from '../../src/contexto.js'
 
 export default {
   nombres: ['suerte'],
+  reaccion: '🍀',
   descripcion: 'tu suerte del día (no cambia hasta mañana)',
   categoria: 'diversion',
   ejecutar: (m) => {

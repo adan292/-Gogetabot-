@@ -1,8 +1,8 @@
 // Zyrix Bot © Axelix09
 import { readFileSync } from 'node:fs'
-import { azar, identidad, normalizar, mismo } from '../../src/util.js'
+import { azar, identidad, normalizar, mismo, entero, dormir } from '../../src/util.js'
 import { premiar } from '../../src/juegos.js'
-import { dinero } from '../../src/economia.js'
+import { cobrar, sumar, saldo, dinero } from '../../src/economia.js'
 import { negrita, chica } from '../../src/ui.js'
 import { bot, sock } from '../../src/contexto.js'
 import { jugar, analizar, tomar, soltar, anunciarCierre } from './_motor.js'
@@ -71,6 +71,88 @@ const SPEC = {
   mostrar: (q) => `${q.gana.name} (≈ ${METRICAS[q.clave].formato(Math.max(q.va, q.vb))} contra ≈ ${METRICAS[q.clave].formato(Math.min(q.va, q.vb))})`
 }
 
+const PALOS = ['♠', '♥', '♦', '♣']
+
+const LETRAS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']
+
+const MS_CARTA = 15000
+
+const MULTIPLICADOR = 1.4
+
+export const dibujo = (c) => [
+  '┌─────┐',
+  `│ ${c.palo}${c.letra === '10' ? '10' : `${c.letra} `} │`,
+  '└─────┘'
+].join('\n')
+
+export const mazoNuevo = () => {
+  const mazo = []
+  for (const palo of PALOS) for (let n = 1; n <= 13; n++) mazo.push({ palo, letra: LETRAS[n - 1], n })
+  for (let i = mazo.length - 1; i > 0; i--) {
+    const j = entero(0, i)
+    ;[mazo[i], mazo[j]] = [mazo[j], mazo[i]]
+  }
+  return mazo
+}
+
+const apuestaCartas = (args) => {
+  const bruto = args.map(String).find((a) => /^\d{2,7}$/.test(a))
+  return bruto ? Number(bruto) : 0
+}
+
+const modoCartas = async (m) => {
+  const apuesta = apuestaCartas(m.args || [])
+  const id = identidad(sock, m.sender)
+  if (!apuesta) return m.reply(`Uso: mayor cartas 100\n${chica('Adiviná si la próxima carta es mayor o menor. Acierto multiplica el pozo, fallo lo pierde. Cortá con basta.')}`)
+  if (apuesta < 15) return m.reply('La apuesta mínima es 15.')
+  if (apuesta > saldo(id)) return m.reply(`No te alcanza. Tenés ${dinero(saldo(id))}.`)
+  if (!tomar(m, 'Mayor o menor')) return
+  const chat = m.chat
+  const mazo = mazoNuevo()
+  let pot = apuesta
+  let racha = 0
+  try {
+    cobrar(id, apuesta)
+    let carta = mazo.pop()
+    while (mazo.length) {
+      await m.say(`${cabecera('🃏', 'Cartas', `racha ${racha}`, `🎲 pozo ${dinero(pot)}`, `${mazo.length} en el mazo`)}
+${dibujo(carta)}
+${chica('La próxima es mayor o menor? Respondé mas o menos, o basta para llevarte el pozo (15 s).')}`)
+      const r = await sock.waitForMessage((x) => x.chat === chat && mismo(sock, x.sender, m.sender) && !bot.parse(x.text) && /^(mas|más|mayor|\+|menos|menor|-|basta|parar|stop)$/i.test((x.text || '').trim()), MS_CARTA)
+      const texto = r ? normalizar(r.text).trim() : 'basta'
+      if (/^(basta|parar|stop)$/i.test(texto)) {
+        sumar(id, pot)
+        await m.say(`🎰 ${negrita('Te llevás el pozo')} ▸ ▲ ${dinero(pot)}${racha ? chica(` (${racha} aciertos)`) : ''}`)
+        return
+      }
+      const proxima = mazo.pop()
+      const subio = proxima.n > carta.n
+      const pidioArriba = /^(mas|más|mayor|\+)$/i.test(texto)
+      if (proxima.n === carta.n) {
+        await m.say(`${dibujo(proxima)}
+🤝 ${chica('Misma carta, el pozo no se mueve.')} ${negrita(`🎲 ${dinero(pot)}`)}`)
+        continue
+      }
+      if (subio === pidioArriba) {
+        racha++
+        pot = Math.floor(pot * MULTIPLICADOR)
+        await m.say(`✅ ${negrita('Acertó!')} ${dibujo(proxima)}
+> ${chica(`racha ${racha}`)}  🎲 ${negrita(dinero(pot))}`)
+        carta = proxima
+        await dormir(1200)
+      } else {
+        await m.say(`❌ ${negrita('Perdiste el pozo')}. ${dibujo(proxima)}
+> ${chica('era')} ${negrita(pidioArriba ? 'menor' : 'mayor')}`)
+        return
+      }
+    }
+    sumar(id, pot)
+    await m.say(`🃜 ${chica('Se acabó el mazo, se devuelve el pozo.')} ▲ ${dinero(pot)}`)
+  } finally {
+    soltar(m)
+  }
+}
+
 const RONDAS_SOLO = 10
 
 const STRIKES = 3
@@ -118,11 +200,13 @@ const modoStrikes = async (m) => {
 
 export default {
   nombres: ['mayor', 'mayormenor'],
-  descripcion: 'mayor o menor: habitantes, superficie o densidad (con modo strikes en solitario)',
-  uso: 'mayor [rondas] [poblacion|superficie|densidad] · mayor solo',
+  reaccion: '🔢',
+  descripcion: 'mayor o menor: habitantes, superficie o densidad (con modo strikes y modo cartas en solitario)',
+  uso: 'mayor [rondas] [poblacion|superficie|densidad] · mayor solo · mayor cartas 100',
   categoria: 'juegos',
   espera: 10,
   ejecutar: (m) => {
+    if ((m.args || []).some((a) => /^(carta|cartas|baraja)$/i.test(normalizar(a).trim()))) return modoCartas(m)
     if ((m.args || []).some((a) => /^(solo|vidas|strikes)$/i.test(normalizar(a).trim()))) return modoStrikes(m)
     return jugar(m, SPEC)
   }

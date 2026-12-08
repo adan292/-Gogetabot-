@@ -3,6 +3,7 @@ import { almacen, rec, temporizadores, propios } from './_herramientas.js'
 
 export default {
   nombres: ['quitarrecordatorio', 'norecordar'],
+  reaccion: '🗑️',
   descripcion: 'borra uno de tus recordatorios',
   uso: 'quitarrecordatorio 1',
   categoria: 'utilidad',

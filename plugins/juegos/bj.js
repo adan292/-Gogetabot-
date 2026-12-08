@@ -36,6 +36,7 @@ const jugando = new Set()
 
 export default {
   nombres: ['bj', 'blackjack'],
+  reaccion: '🃏',
   descripcion: 'blackjack contra la casa',
   uso: 'bj 100|todo',
   categoria: 'juegos',
