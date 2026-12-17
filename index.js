@@ -1,165 +1,133 @@
-// Zyrix Bot © Axelix09
-import fs from 'node:fs'
-import path from 'node:path'
-import { start, promptPhone } from '@axel-dev09/zyrix'
-import { createBot, vocabularioEs } from '@axel-dev09/zyrix/kit'
-import config from './src/config.js'
-import { banner, ok, aviso, error, info, cmd } from './src/consola.js'
-import { instalar as instalarInteractivo } from './src/interactivo.js'
-import { guardarTodo } from './src/store.js'
-import { mongoActivo, mongoCerrar } from './src/mongo.js'
-import { instalar as instalarControl } from './src/control.js'
-import { enlazar, conContexto } from './src/contexto.js'
-import { debeIgnorar } from './src/subbot-policy.js'
-import { definirSocketPrincipal } from './src/subbot-registry.js'
-import { arranqueAutomatico } from './src/subbots.js'
-import { instalarReacciones } from './src/reacciones.js'
+import {
+  makeWASocket,
+  useMultiFileAuthState,
+  DisconnectReason,
+  fetchLatestBaileysVersion
+} from '@whiskeysockets/baileys';
+import pino from 'pino';
+import readline from 'readline';
 
-process.on('unhandledRejection', (e) => error(e?.message || String(e)))
-process.on('uncaughtException', (e) => error(e?.message || String(e)))
-process.on('exit', guardarTodo)
+// Configuración de Gogeta-bot
+const BOT_NAME = 'Gogeta-bot';
+const PREFIX = '#';
+const OWNER_NUMBER = '584120299482'; // Sin el símbolo +
 
-info('Iniciando Zyrix Bot...')
+const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+const question = (text) => new Promise((resolve) => rl.question(text, resolve));
 
-if (!mongoActivo()) aviso('MongoDB no está configurado: los datos se guardan en JSON local')
-if (!config.duenos?.length) aviso('No hay dueños en src/config.js: los comandos de owner van a rechazar a todos.')
+async function startGogetaBot() {
+  const { state, saveCreds } = await useMultiFileAuthState('sesion_gogeta');
+  const { version } = await fetchLatestBaileysVersion();
 
-const sesionNueva = path.resolve('sesiones', 'main')
-if (fs.existsSync(path.resolve('session')) && !fs.existsSync(path.join(sesionNueva, 'state.json'))) {
-  fs.mkdirSync(path.dirname(sesionNueva), { recursive: true })
-  try {
-    fs.renameSync(path.resolve('session'), sesionNueva)
-  } catch {
-    fs.cpSync(path.resolve('session'), sesionNueva, { recursive: true })
-    fs.rmSync(path.resolve('session'), { recursive: true, force: true })
+  const sock = makeWASocket({
+    version,
+    logger: pino({ level: 'silent' }),
+    printQRInTerminal: false, // Desactivado para usar código de 8 dígitos
+    auth: state,
+    browser: ['Ubuntu', 'Chrome', '20.0.04']
+  });
+
+  // Solicitar código de vinculación de 8 dígitos si no hay sesión guardada
+  if (!sock.authState.creds.registered) {
+    console.log(`\n🔥 === VINCULACIÓN DE ${BOT_NAME.toUpperCase()} === 🔥`);
+    const phoneNumber = await question('📲 Ingresa el número de WhatsApp del bot (ej. 584121234567): ');
+    const cleanNumber = phoneNumber.replace(/[^0-9]/g, '');
+
+    setTimeout(async () => {
+      try {
+        const code = await sock.requestPairingCode(cleanNumber);
+        console.log(`\n🔑 TU CÓDIGO DE VINCULACIÓN ES: ${code}\n`);
+        console.log('👉 Ve a WhatsApp > Dispositivos vinculados > Vincular con el número de teléfono e ingresa el código.\n');
+      } catch (err) {
+        console.error('❌ Error al generar el código:', err);
+      }
+    }, 3000);
   }
-  aviso('Sesión principal migrada a sesiones/main')
+
+  sock.ev.on('creds.update', saveCreds);
+
+  // Control de conexión
+  sock.ev.on('connection.update', (update) => {
+    const { connection, lastDisconnect } = update;
+    if (connection === 'close') {
+      const shouldReconnect = lastDisconnect?.error?.output?.statusCode !== DisconnectReason.loggedOut;
+      console.log('⚠️ Conexión cerrada. Reconectando...', shouldReconnect);
+      if (shouldReconnect) startGogetaBot();
+    } else if (connection === 'open') {
+      console.log(`\n⚡ ¡${BOT_NAME} está en línea y listo para el combate! ⚡\n`);
+    }
+  });
+
+  // Manejador de mensajes y comandos
+  sock.ev.on('messages.upsert', async ({ messages, type }) => {
+    if (type !== 'notify') return;
+    const msg = messages[0];
+    if (!msg.message || msg.key.fromMe) return;
+
+    const from = msg.key.remoteJid;
+    const sender = msg.key.participant || from;
+    const isOwner = sender.includes(OWNER_NUMBER);
+
+    // Extraer texto del mensaje
+    const body =
+      msg.message.conversation ||
+      msg.message.extendedTextMessage?.text ||
+      msg.message.imageMessage?.caption ||
+      msg.message.videoMessage?.caption ||
+      '';
+
+    if (!body.startsWith(PREFIX)) return;
+
+    const args = body.slice(PREFIX.length).trim().split(/ +/);
+    const command = args.shift().toLowerCase();
+
+    switch (command) {
+      case 'menu':
+        const menuText = `
+╭━━━〔 ⚡ *${BOT_NAME}* ⚡ 〕━━━╮
+┃ 👋 ¡Hola! Soy la fusión definitiva.
+┃ 🔹 *Prefijo:* ${PREFIX}
+┃ 👑 *Creador:* Adán
+╰━━━━━━━━━━━━━━━━━━━━━━╯
+
+╭━━〔 🔥 *COMANDOS* 〕━━╮
+┃ ❯ *${PREFIX}menu* - Muestra este menú
+┃ ❯ *${PREFIX}ping* - Velocidad del bot
+┃ ❯ *${PREFIX}ki* - Mide tu nivel de pelea
+┃ ❯ *${PREFIX}fusion* - Prueba la danza Metamoru
+┃ ❯ *${PREFIX}owner* - Contacto del creador
+╰━━━━━━━━━━━━━━━━━━━━━━╯`.trim();
+
+        await sock.sendMessage(from, { text: menuText }, { quoted: msg });
+        break;
+
+      case 'ping':
+        const start = Date.now();
+        await sock.sendMessage(from, { text: '⚡ Calculando velocidad...' }, { quoted: msg });
+        const latency = Date.now() - start;
+        await sock.sendMessage(from, { text: `🚀 *Pong!* Velocidad de respuesta: *${latency}ms*` }, { quoted: msg });
+        break;
+
+      case 'ki':
+        const poder = Math.floor(Math.random() * 1000000) + 5000;
+        await sock.sendMessage(from, { text: `🔥 Tu nivel de Ki actual es de *${poder.toLocaleString()}* unidades.` }, { quoted: msg });
+        break;
+
+      case 'fusion':
+        await sock.sendMessage(from, { text: '👉 ¡Fuuuu... Sión... ¡HAAAA! 💥\n¡Ha nacido *Gogeta*!' }, { quoted: msg });
+        break;
+
+      case 'owner':
+        await sock.sendMessage(from, { text: `👑 *Owner de ${BOT_NAME}:* wa.me/${OWNER_NUMBER}` }, { quoted: msg });
+        break;
+
+      case 'restart':
+        if (!isOwner) return await sock.sendMessage(from, { text: '❌ Este comando es solo para el Owner.' }, { quoted: msg });
+        await sock.sendMessage(from, { text: '🔄 Reiniciando sistema de Gogeta-bot...' }, { quoted: msg });
+        process.exit(0);
+        break;
+    }
+  });
 }
 
-await start({
-  session: './sesiones/main',
-  phoneNumber: config.numero || (() => promptPhone('Número (con código de país, sin +): ')),
-  browser: ['Ubuntu', 'Chrome', '22.04.4'],
-  autoReset: true,
-  maxRelaunches: 12,
-  relaunchWindowMs: 10 * 60 * 1000,
-  relaunchDelayMs: 3000,
-  reconnect: true,
-  maxReconnectAttempts: Infinity,
-  signals: true,
-  setup: (sock) => {
-    const bot = createBot(sock, {
-      vocabulario: vocabularioEs,
-      prefijo: config.prefijos,
-      duenos: config.duenos,
-      espera: config.cooldown,
-      leerAuto: true,
-      mensajes: {
-        soloGrupo: '👨‍👩‍👧 Este comando es solo para grupos.',
-        soloPrivado: '💬 Este comando es solo para el privado.',
-        soloAdmin: '🛡️ Solo los admins pueden usarlo.',
-        soloDueno: '👑 Solo el dueño del bot.',
-        botAdmin: '🤖 Necesito ser admin para hacer eso.',
-        espera: (s) => `⏳ Esperá ${s}s antes de repetirlo.`,
-        error: '⚠️ Algo salió mal, probá de nuevo.'
-      }
-    })
-    bot.startedAt = Date.now()
-    bot.config = config
-    let pluginsListos
-    const pluginsListosPromise = new Promise((resolve) => { pluginsListos = resolve })
-    bot.use(async (_m, next) => {
-      await pluginsListosPromise
-      return next()
-    })
-    enlazar(bot)
-    definirSocketPrincipal(sock)
-
-    const originalHandler = bot.handler
-    const handlerConContexto = (m) => conContexto(bot, sock, async () => {
-      if (await debeIgnorar(sock, m.chat)) return
-      await originalHandler(m)
-    })
-    sock.off('message', originalHandler)
-    sock.on('message', handlerConContexto)
-    bot.handler = handlerConContexto
-
-    instalarReacciones(bot)
-
-    instalarInteractivo(bot)
-    instalarControl(bot)
-
-    const nombresGrupos = new Map()
-    const nombreGrupo = async (chat) => {
-      const cacheado = nombresGrupos.get(chat)
-      if (cacheado !== undefined) return cacheado
-      let nombre = null
-      try {
-        nombre = (await sock.groupMetadata(chat))?.subject || null
-      } catch {}
-      if (nombre) nombresGrupos.set(chat, nombre)
-      return nombre
-    }
-
-    bot.on('command', ({ m, command }) => {
-      const nombre = command?.names?.[0] || m.command || '?'
-      const usuario = m.pushName || m.number || m.sender
-      if (m.isGroup) {
-        nombreGrupo(m.chat).then((grupo) => cmd({
-          comando: `${m.prefix}${nombre}`,
-          usuario,
-          grupo: grupo || m.chat
-        })).catch(() => {})
-      } else {
-        cmd({ comando: `${m.prefix}${nombre}`, usuario })
-      }
-    })
-    bot.on('command.error', ({ m, command, error: e }) => {
-      error(`[${command?.names?.[0] ?? '?'}] ${e?.message || e}`)
-      m?.react?.('❌').catch(() => {})
-    })
-    bot.on('command.denied', ({ m }) => m.react('🚫').catch(() => {}))
-    bot.on('plugin.error', ({ file, error: e }) => error(`plugin ${file}: ${e?.message || e}`))
-
-    const inicioPlugins = Date.now()
-    bot.loadPlugins('./plugins', {
-      watch: process.env.NODE_ENV !== 'production',
-      recursive: true
-    }).then(({ loaded, failed }) => {
-      ok(`Plugins: ${loaded.length} cargados${failed.length ? `, ${failed.length} con error` : ''} en ${Date.now() - inicioPlugins} ms`)
-    }).catch((e) => {
-      error(`No se pudieron cargar los plugins: ${e?.message || e}`)
-    }).finally(() => pluginsListos())
-    return () => {
-      bot.stop()
-      Promise.allSettled(guardarTodo()).finally(() => mongoCerrar())
-    }
-  },
-  on: {
-    'pairing-code': (_c, formatted) => info(`Código de vinculación: ${formatted}`),
-    open: () => {
-      banner({
-        nombre: config.nombre,
-        prefijos: config.prefijos,
-        duenos: config.duenos,
-        mongo: mongoActivo()
-      })
-      ok('Conectado a WhatsApp')
-      arranqueAutomatico().catch((e) => error(`[subbots] arranque automático falló: ${e?.message || e}`))
-    },
-    status: ({ state, reason, name, restart }) => {
-      if (state !== 'reconnecting') return
-      const motivo = Number(reason) === 1006 ? 'cierre anormal del WebSocket (1006)' : name || reason
-      aviso(`Reconectando (${motivo}${restart ? ', reinicio requerido' : ''})...`)
-    },
-    issue: ({ type, code, name, hostname, error: e }) => {
-      const detalle = [type, code, name, hostname].filter(Boolean).join(' · ')
-      if (type === 'dns' || type === 'network' || type === 'websocket-handshake') {
-        aviso(`Problema de conexión (${detalle})${e?.message ? `: ${e.message}` : ''}. Zyrix reintentará.`)
-        return
-      }
-      error(`Problema de conexión (${detalle})${e?.message ? `: ${e.message}` : ''}`)
-    },
-    fatal: ({ reason }) => error(`Conexión perdida: ${reason}`)
-  }
-})
+startGogetaBot();
