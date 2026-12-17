@@ -4,12 +4,12 @@ import { config } from "./config.js"
 
 const commands = new Map()
 
-const load = (dir) => {
+const load = async (dir) => {
   for (const f of fs.readdirSync(dir)) {
     const p = path.join(dir, f)
-    if (fs.statSync(p).isDirectory()) return load(p)
+    if (fs.statSync(p).isDirectory()) { await load(p); continue }
     if (!f.endsWith(".js")) continue
-    const cmd = (await import(p)).default
+    const cmd = (await import(path.resolve(p))).default
     commands.set(cmd.name, cmd)
     cmd.alias?.forEach(a => commands.set(a, cmd))
   }
