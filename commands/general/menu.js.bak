@@ -14,7 +14,7 @@ export default {
       txt += "\n"
     }
     await sock.sendMessage(m.key.remoteJid, {
-      video: { url: "https://media.giphy.com/media/3kHGapiBbIMKhgKH2N/giphy.gif" },
+      video: { url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmCqHW9ApmjJM6OqZdan3mqO_1q2jTgR9Gve7iEwMCTQ&s=10" },
       gifPlayback: true,
       caption: txt
     }, { quoted: m })
