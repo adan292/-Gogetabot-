@@ -1,3 +1,5 @@
+import fs from "fs"
+if (!fs.existsSync("./subbots")) fs.mkdirSync("./subbots")
 import makeWASocket, { useMultiFileAuthState, DisconnectReason } from "@whiskeysockets/baileys"
 import pino from "pino"
 import { handleMessage, loadCommands } from "./handler.js"

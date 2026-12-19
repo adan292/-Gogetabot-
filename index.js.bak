@@ -11,7 +11,7 @@ async function start() {
   const sock = makeWASocket({
     auth: state,
     logger: pino({ level: "silent" }),
-    printQRInTerminal: false,
+    printQRInTerminal: true,
     browser: ["Gogeta-bot", "Chrome", "1.0"]
   })
 
