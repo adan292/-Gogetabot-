@@ -1,7 +1,7 @@
 import os from "os"
 import fs from "fs"
 import path from "path"
-import { Jimp, loadFont } from "jimp"
+import { createCanvas, loadImage } from "@napi-rs/canvas"
 
 export default {
   name: "ping",
@@ -53,83 +53,87 @@ export default {
       "💾 Disco: " + discoUsado + " / " + discoTotal + " GB (" + discoPorcentaje + "%)\n" +
       "⏱️ Uptime: " + uptime + " | 🕒 " + hora + " 🇻🇪"
 
-    // ===== BUSCAR IMAGEN: 1. local, 2. URL de Google =====
+    // Buscar imagen
     let bufferOriginal = null
-    let errorImg = ""
-
     const rutaPing = path.resolve("./media/ping.jpg")
     const rutaBanner = path.resolve("./media/banner.jpg")
-
     try {
-      if (fs.existsSync(rutaPing)) {
-        bufferOriginal = fs.readFileSync(rutaPing)
-        console.log("Ping: usando media/ping.jpg")
-      } else if (fs.existsSync(rutaBanner)) {
-        bufferOriginal = fs.readFileSync(rutaBanner)
-        console.log("Ping: usando media/banner.jpg")
-      } else {
-        console.log("Ping: no existe media/ping.jpg, usando URL")
-        const res = await fetch("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuInHkSC3c2OocYeTnhF2Sx-VGVCBiaQrizSjXcHl5lQ&s=10", {
-          headers: { "User-Agent": "Mozilla/5.0" }
-        })
-        if (!res.ok) throw new Error("Fetch imagen status " + res.status)
+      if (fs.existsSync(rutaPing)) bufferOriginal = fs.readFileSync(rutaPing)
+      else if (fs.existsSync(rutaBanner)) bufferOriginal = fs.readFileSync(rutaBanner)
+      else {
+        const res = await fetch("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuInHkSC3c2OocYeTnhF2Sx-VGVCBiaQrizSjXcHl5lQ&s=10", { headers: { "User-Agent": "Mozilla/5.0" } })
         bufferOriginal = Buffer.from(await res.arrayBuffer())
       }
     } catch (e) {
-      errorImg = e.message
-      console.log("Error consiguiendo imagen ping:", e.message)
-    }
-
-    if (!bufferOriginal) {
-      await sock.sendMessage(jid, { text: textoCaption + "\n\n⚠️ No se pudo cargar la imagen: " + errorImg + "\nSube la foto como media/ping.jpg" }, { quoted: m })
+      await sock.sendMessage(jid, { text: textoCaption }, { quoted: m })
       return
     }
 
-    // ===== DIBUJAR CON JIMP =====
     try {
-      const img = await Jimp.read(bufferOriginal)
-      img.resize({ w: 1080, h: 1080 })
+      const img = await loadImage(bufferOriginal)
+      const W = 1080, H = 1080
+      const canvas = createCanvas(W, H)
+      const ctx = canvas.getContext("2d")
 
-      const overlay = new Jimp({ width: 1080, height: 700, color: 0x000000B0 })
-      img.composite({ image: overlay, x: 0, y: 380 })
+      ctx.drawImage(img, 0, 0, W, H)
 
-      const fontTitulo = await loadFont(Jimp.FONT_SANS_64_WHITE)
-      const fontTexto = await loadFont(Jimp.FONT_SANS_32_WHITE)
+      // Degradado negro abajo
+      const grad = ctx.createLinearGradient(0, H * 0.35, 0, H)
+      grad.addColorStop(0, "rgba(0,0,0,0)")
+      grad.addColorStop(1, "rgba(0,0,0,0.92)")
+      ctx.fillStyle = grad
+      ctx.fillRect(0, 0, W, H)
 
-      img.print({ font: fontTitulo, x: 0, y: 20, text: "GOGETA BOT", maxWidth: 1080, alignmentX: Jimp.HORIZONTAL_ALIGN_CENTER })
+      // Borde
+      ctx.strokeStyle = "#00BFFF"
+      ctx.lineWidth = 8
+      ctx.strokeRect(10, 10, W - 20, H - 20)
 
+      // Título
+      ctx.fillStyle = "#00BFFF"
+      ctx.font = "bold 48px Sans"
+      ctx.textAlign = "center"
+      ctx.fillText("⚡ GOGETA BOT ⚡", W / 2, 70)
+
+      // Datos
+      ctx.textAlign = "left"
+      ctx.font = "bold 30px Sans"
       const lineas = [
-        "PING: " + ping + " ms  |  " + hora + " VE",
-        "UPTIME: " + uptime,
-        "",
-        "CPU: " + cpuModelo,
-        "Nucleos: " + cpuNucleos + "  |  Uso: " + cpuPromedio + "%",
-        "",
-        "RAM: " + ramUsada + " / " + ramTotal + " GB (" + ramPorcentaje + "%)",
-        "Libre: " + ramLibre + " GB",
-        "",
-        "DISCO: " + discoUsado + " / " + discoTotal + " GB (" + discoPorcentaje + "%)",
-        "Libre: " + discoLibre + " GB",
-        "",
-        plataforma + " | Node " + nodeVersion,
-        "Memoria Bot: " + procesoMemoria,
-        "",
-        "BY SAKURAJIMA"
+        ["🏓 PING: " + ping + " ms  |  " + hora + " VE", "#00FF7F"],
+        ["⏱️ UPTIME: " + uptime, "#FFFFFF"],
+        ["", "#FFFFFF"],
+        ["🖥️ CPU: " + cpuModelo, "#00BFFF"],
+        ["Nucleos: " + cpuNucleos + "  |  Uso: " + cpuPromedio + "%", "#FFFFFF"],
+        ["", "#FFFFFF"],
+        ["🧠 RAM: " + ramUsada + " / " + ramTotal + " GB (" + ramPorcentaje + "%)", "#FF69B4"],
+        ["Libre: " + ramLibre + " GB", "#FFFFFF"],
+        ["", "#FFFFFF"],
+        ["💾 DISCO: " + discoUsado + " / " + discoTotal + " GB (" + discoPorcentaje + "%)", "#FFD700"],
+        ["Libre: " + discoLibre + " GB", "#FFFFFF"],
+        ["", "#FFFFFF"],
+        ["⚙️ " + plataforma + " | Node " + nodeVersion, "#AAAAAA"],
+        ["Memoria Bot: " + procesoMemoria, "#AAAAAA"],
       ]
 
-      let y = 410
-      for (const linea of lineas) {
-        if (linea === "") { y += 15; continue }
-        img.print({ font: fontTexto, x: 50, y: y, text: linea, maxWidth: 1000 })
+      let y = 480
+      for (const [linea, color] of lineas) {
+        if (linea === "") { y += 18; continue }
+        ctx.fillStyle = color
+        ctx.fillText(linea, 60, y)
         y += 42
       }
 
-      const buffer = await img.getBuffer("image/jpeg")
-      await sock.sendMessage(jid, { image: buffer, caption: textoCaption }, { quoted: m })
+      ctx.fillStyle = "#FFD700"
+      ctx.font = "bold 32px Sans"
+      ctx.textAlign = "center"
+      ctx.fillText("👑 BY SAKURAJIMA", W / 2, y + 20)
+
+      const buffer = await canvas.encode("jpeg")
+      await sock.sendMessage(jid, { image: Buffer.from(buffer), caption: textoCaption }, { quoted: m })
 
     } catch (e) {
-      console.log("Error jimp ping:", e.message)
-      await sock.sendMessage(jid, { text: textoCaption + "\n\n⚠️ Error dibujando imagen: " + e.message }, { quoted: m })
+      console.log("Error canvas ping:", e.message)
+      await sock.sendMessage(jid, { text: textoCaption + "\n\n⚠️ Error dibujando: " + e.message }, { quoted: m })
     }
   }
 }
