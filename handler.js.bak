@@ -4,7 +4,7 @@ import { pathToFileURL } from "url"
 import { config } from "./config.js"
 
 export const commands = new Map()
-let loaded = false
+let loaded = true
 
 export async function loadCommands(dir = "./commands") {
   if (loaded) return
