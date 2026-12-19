@@ -1,7 +1,7 @@
 import os from "os"
 import fs from "fs"
 import path from "path"
-import Jimp from "jimp"
+import { Jimp, loadFont } from "jimp"
 
 export default {
   name: "ping",
@@ -12,7 +12,6 @@ export default {
     const jid = m.key.remoteJid
     const inicio = Date.now()
 
-    // ===== DATOS REALES =====
     const cpus = os.cpus()
     const cpuModelo = (cpus[0]?.model || "Desconocido").replace("Intel(R)", "").replace("AMD", "").trim().slice(0, 28)
     const cpuNucleos = cpus.length
@@ -54,26 +53,21 @@ export default {
       "💾 Disco: " + discoUsado + " / " + discoTotal + " GB (" + discoPorcentaje + "%)\n" +
       "⏱️ Uptime: " + uptime + " | 🕒 " + hora + " 🇻🇪"
 
-    // ===== DIBUJAR CON JIMP (sin canvas) =====
     try {
       const rutaPing = path.resolve("./media/ping.jpg")
       if (!fs.existsSync(rutaPing)) throw new Error("No existe media/ping.jpg")
 
       const img = await Jimp.read(rutaPing)
-      img.resize(1080, 1080)
+      img.resize({ w: 1080, h: 1080 })
 
-      // Oscurecer la parte de abajo con un rectángulo negro semi-transparente
-      const overlay = new Jimp(1080, 700, 0x000000B0)
-      img.composite(overlay, 0, 380)
+      const overlay = new Jimp({ width: 1080, height: 700, color: 0x000000B0 })
+      img.composite({ image: overlay, x: 0, y: 380 })
 
-      const fontTitulo = await Jimp.loadFont(Jimp.FONT_SANS_64_WHITE)
-      const fontTexto = await Jimp.loadFont(Jimp.FONT_SANS_32_WHITE)
-      const fontChico = await Jimp.loadFont(Jimp.FONT_SANS_16_WHITE)
+      const fontTitulo = await loadFont(Jimp.FONT_SANS_64_WHITE)
+      const fontTexto = await loadFont(Jimp.FONT_SANS_32_WHITE)
 
-      // Título
-      img.print(fontTitulo, 0, 20, { text: "GOGETA BOT", alignmentX: Jimp.HORIZONTAL_ALIGN_CENTER }, 1080)
+      img.print({ font: fontTitulo, x: 0, y: 20, text: "GOGETA BOT", maxWidth: 1080, alignmentX: Jimp.HORIZONTAL_ALIGN_CENTER })
 
-      // Líneas
       const lineas = [
         "PING: " + ping + " ms  |  " + hora + " VE",
         "UPTIME: " + uptime,
@@ -96,11 +90,11 @@ export default {
       let y = 410
       for (const linea of lineas) {
         if (linea === "") { y += 15; continue }
-        img.print(fontTexto, 50, y, linea, 1000)
+        img.print({ font: fontTexto, x: 50, y: y, text: linea, maxWidth: 1000 })
         y += 42
       }
 
-      const buffer = await img.getBufferAsync(Jimp.MIME_JPEG)
+      const buffer = await img.getBuffer("image/jpeg")
       await sock.sendMessage(jid, { image: buffer, caption: textoCaption }, { quoted: m })
 
     } catch (e) {

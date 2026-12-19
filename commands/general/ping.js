@@ -53,11 +53,41 @@ export default {
       "💾 Disco: " + discoUsado + " / " + discoTotal + " GB (" + discoPorcentaje + "%)\n" +
       "⏱️ Uptime: " + uptime + " | 🕒 " + hora + " 🇻🇪"
 
-    try {
-      const rutaPing = path.resolve("./media/ping.jpg")
-      if (!fs.existsSync(rutaPing)) throw new Error("No existe media/ping.jpg")
+    // ===== BUSCAR IMAGEN: 1. local, 2. URL de Google =====
+    let bufferOriginal = null
+    let errorImg = ""
 
-      const img = await Jimp.read(rutaPing)
+    const rutaPing = path.resolve("./media/ping.jpg")
+    const rutaBanner = path.resolve("./media/banner.jpg")
+
+    try {
+      if (fs.existsSync(rutaPing)) {
+        bufferOriginal = fs.readFileSync(rutaPing)
+        console.log("Ping: usando media/ping.jpg")
+      } else if (fs.existsSync(rutaBanner)) {
+        bufferOriginal = fs.readFileSync(rutaBanner)
+        console.log("Ping: usando media/banner.jpg")
+      } else {
+        console.log("Ping: no existe media/ping.jpg, usando URL")
+        const res = await fetch("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuInHkSC3c2OocYeTnhF2Sx-VGVCBiaQrizSjXcHl5lQ&s=10", {
+          headers: { "User-Agent": "Mozilla/5.0" }
+        })
+        if (!res.ok) throw new Error("Fetch imagen status " + res.status)
+        bufferOriginal = Buffer.from(await res.arrayBuffer())
+      }
+    } catch (e) {
+      errorImg = e.message
+      console.log("Error consiguiendo imagen ping:", e.message)
+    }
+
+    if (!bufferOriginal) {
+      await sock.sendMessage(jid, { text: textoCaption + "\n\n⚠️ No se pudo cargar la imagen: " + errorImg + "\nSube la foto como media/ping.jpg" }, { quoted: m })
+      return
+    }
+
+    // ===== DIBUJAR CON JIMP =====
+    try {
+      const img = await Jimp.read(bufferOriginal)
       img.resize({ w: 1080, h: 1080 })
 
       const overlay = new Jimp({ width: 1080, height: 700, color: 0x000000B0 })
@@ -84,7 +114,7 @@ export default {
         plataforma + " | Node " + nodeVersion,
         "Memoria Bot: " + procesoMemoria,
         "",
-        "BY adánzx7"
+        "BY SAKURAJIMA"
       ]
 
       let y = 410
@@ -99,7 +129,7 @@ export default {
 
     } catch (e) {
       console.log("Error jimp ping:", e.message)
-      await sock.sendMessage(jid, { text: textoCaption }, { quoted: m })
+      await sock.sendMessage(jid, { text: textoCaption + "\n\n⚠️ Error dibujando imagen: " + e.message }, { quoted: m })
     }
   }
 }
