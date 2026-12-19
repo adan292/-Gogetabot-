@@ -2,15 +2,16 @@ import fs from "fs"
 import path from "path"
 import { config } from "./config.js"
 
-export const commands = new Map()
+const commands = new Map()
 
 const load = async (dir) => {
   for (const f of fs.readdirSync(dir)) {
     const p = path.join(dir, f)
     if (fs.statSync(p).isDirectory()) { await load(p); continue }
     if (!f.endsWith(".js")) continue
-    const cmd = (await import(p)).default
+    const cmd = (await import(path.resolve(p))).default
     commands.set(cmd.name, cmd)
+    cmd.alias?.forEach(a => commands.set(a, cmd))
   }
 }
 await load("./commands")
