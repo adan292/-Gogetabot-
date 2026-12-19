@@ -23,16 +23,16 @@ async function start() {
 
   sock.ev.on("creds.update", saveCreds)
 
-  sock.ev.on("messages.upsert", async ({ messages }) => {
-    const m = messages[0]
-    console.log("MENSAJE RECIBIDO:", m.key.fromMe, m.key.remoteJid)
-    if (!m.message || m.key.fromMe) return
-    try {
-      await handleMessage(sock, m)
-    } catch (e) {
-      console.log("ERROR EN COMANDO:", e)
-    }
-  })
+sock.ev.on("messages.upsert", async ({ messages }) => {
+  const m = messages[0]
+  console.log("MENSAJE RECIBIDO:", m.key.fromMe, m.key.remoteJid, "TIPO:", Object.keys(m.message || {}))
+  if (!m.message || m.key.fromMe) return
+  try {
+    await handleMessage(sock, m)
+  } catch (e) {
+    console.log("ERROR EN COMANDO:", e)
+  }
+})
 
   sock.ev.on("connection.update", ({ connection, lastDisconnect }) => {
     console.log("CONEXION:", connection)

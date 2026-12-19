@@ -16,7 +16,7 @@ async function start() {
   })
 
   if (!sock.authState.creds.registered) {
-    const number = "584000000000" // TU NUMERO SIN +
+    const number = "639641354739" // TU NUMERO SIN +
     const code = await sock.requestPairingCode(number)
     console.log("CODIGO DE VINCULACION:", code)
   }
