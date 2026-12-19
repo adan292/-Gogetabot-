@@ -4,9 +4,19 @@ export default {
   name: "menu",
   category: "general",
   async execute(sock, m) {
+    let txt = "⚡ *GOGETA-BOT - MENÚ* ⚡\n\n"
+    for (const cat of fs.readdirSync("./commands")) {
+      if (!fs.statSync(`./commands/${cat}`).isDirectory()) continue
+      txt += `*${cat.toUpperCase()}*\n`
+      for (const f of fs.readdirSync(`./commands/${cat}`)) {
+        if (f.endsWith(".js")) txt += `  • .${f.replace(".js","")}\n`
+      }
+      txt += "\n"
+    }
     await sock.sendMessage(m.key.remoteJid, {
-      image: fs.readFileSync("./assets/banner.jpg"),
-      caption: "⚡ *GOGETA-BOT - MENÚ* ⚡\n\n• .ping\n• .dado\n• .ship\n• .meme\n• .play\n• .tiktok\n• .gogeta"
+      video: { url: "https://media.giphy.com/media/3kHGapiBbIMKhgKH2N/giphy.gif" },
+      gifPlayback: true,
+      caption: txt
     }, { quoted: m })
   }
 }
