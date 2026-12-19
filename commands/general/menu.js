@@ -65,6 +65,17 @@ export default {
       "> ✦ Escribe .gogeta + tu pregunta\n" +
       "> ✦ Dale con todo, guerrero 💥"
 
-    await sock.sendMessage(jid, { text: texto }, { quoted: m })
+    await sock.sendMessage(jid, {
+  image: { url: "https://i.imgur.com/3YQZ8Zf.jpeg" },
+  caption: texto,
+  contextInfo: {
+    externalAdReply: {
+      title: "⚡ GOGETA BOT ⚡",
+      body: "SSJ BLUE MODE",
+      thumbnailUrl: "https://i.imgur.com/3YQZ8Zf.jpeg",
+      sourceUrl: "https://wa.me/584123456789",
+      mediaType: 1,
+      renderLargerThumbnail: true
+    }
   }
-}
+}, { quoted: m })
