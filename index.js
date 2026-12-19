@@ -2,12 +2,13 @@ import { makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaile
 import pino from "pino"
 import fs from "fs"
 import path from "path"
+import { pathToFileURL } from "url"
 
 const comandos = new Map()
 const subbots = new Map()
 const subbotsPendientes = new Map()
 
-function cargarComandos() {
+async function cargarComandos() {
   const base = "./commands"
   if (!fs.existsSync(base)) fs.mkdirSync(base, { recursive: true })
   const carpetas = fs.readdirSync(base)
@@ -16,14 +17,17 @@ function cargarComandos() {
     if (!fs.statSync(rutaCarpeta).isDirectory()) continue
     const archivos = fs.readdirSync(rutaCarpeta).filter(f => f.endsWith(".js"))
     for (const archivo of archivos) {
-      const ruta = path.join(rutaCarpeta, archivo)
-      import(ruta + "?t=" + Date.now()).then(mod => {
+      const ruta = path.resolve(rutaCarpeta, archivo)
+      try {
+        const mod = await import(pathToFileURL(ruta).href)
         const cmd = mod.default
-        if (!cmd?.name) return
+        if (!cmd?.name) continue
         comandos.set(cmd.name, cmd)
         if (cmd.alias) cmd.alias.forEach(a => comandos.set(a, cmd))
         console.log(`✅ Comando cargado: ${cmd.name}`)
-      }).catch(e => console.log("Error comando", archivo, e.message))
+      } catch (e) {
+        console.log("Error comando", archivo, e.message)
+      }
     }
   }
 }
@@ -155,7 +159,7 @@ async function iniciarSubBot(sockPrincipal, m, numero) {
 }
 
 async function iniciarBot() {
-  cargarComandos()
+  await cargarComandos()
   if (!fs.existsSync("./subbots")) fs.mkdirSync("./subbots")
   if (!fs.existsSync("./session")) fs.mkdirSync("./session")
 
