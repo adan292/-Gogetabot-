@@ -12,6 +12,8 @@ export default {
     const hora = new Date().toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit" })
     const fecha = new Date().toLocaleDateString("es-VE", { day: "2-digit", month: "long", year: "numeric" })
 
+    const BANNER_URL = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuInHkSC3c2OocYeTnhF2Sx-VGVCBiaQrizSjXcHl5lQ&s=10"
+
     const categorias = {}
     for (const cmd of comandos.values()) {
       if (!cmd || !cmd.name) continue
@@ -70,21 +72,30 @@ export default {
       "┃ es el mas fuerte?\n" +
       "┗━━━━━━━━━━━━━━┛\n\n" +
       "╔════════════════════╗\n" +
-      "║  👑 *BY SAKURAJIMA* 👑  ║\n" +
+      "║  💢 *BY adánzx7* 💢  ║\n" +
       "║  💥 *FUSIÓN PERFECTA* 💥  ║\n" +
       "╚════════════════════╝\n" +
       "> ✦ Escribe .menu para volver aquí\n" +
       "> ✦ Dale con todo, guerrero 🔥"
 
-    // Banner local
-    const rutaBanner = path.resolve("./media/banner.jpg")
-    if (fs.existsSync(rutaBanner)) {
+    // Descargar banner con headers de navegador y mandarlo como buffer
+    try {
+      const res = await fetch(BANNER_URL, {
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+          "Referer": "https://www.google.com/"
+        }
+      })
+      if (!res.ok) throw new Error("Status " + res.status)
+      const buffer = Buffer.from(await res.arrayBuffer())
+
       await sock.sendMessage(jid, {
-        image: fs.readFileSync(rutaBanner),
+        image: buffer,
         caption: texto
       }, { quoted: m })
-    } else {
-      console.log("No existe ./media/banner.jpg, mando solo texto")
+
+    } catch (e) {
+      console.log("Banner falló, mando solo texto:", e.message)
       await sock.sendMessage(jid, { text: texto }, { quoted: m })
     }
   }
