@@ -4,17 +4,19 @@ import { pathToFileURL } from "url"
 import { config } from "./config.js"
 
 export const commands = new Map()
+let loaded = false
 
-const load = async (dir) => {
+export async function loadCommands(dir = "./commands") {
+  if (loaded) return
+  loaded = true
   for (const f of fs.readdirSync(dir)) {
     const p = path.join(dir, f)
-    if (fs.statSync(p).isDirectory()) { await load(p); continue }
+    if (fs.statSync(p).isDirectory()) { await loadCommands(p); continue }
     if (!f.endsWith(".js")) continue
     const cmd = (await import(pathToFileURL(p))).default
     commands.set(cmd.name, cmd)
   }
 }
-await load("./commands")
 
 export async function handleMessage(sock, m) {
   const text = m.message.conversation || m.message.extendedTextMessage?.text || ""
