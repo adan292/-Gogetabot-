@@ -1,5 +1,6 @@
 import fs from "fs"
 import path from "path"
+import { pathToFileURL } from "url"
 import { config } from "./config.js"
 
 export const commands = new Map()
@@ -9,7 +10,7 @@ const load = async (dir) => {
     const p = path.join(dir, f)
     if (fs.statSync(p).isDirectory()) { await load(p); continue }
     if (!f.endsWith(".js")) continue
-    const cmd = (await import(p)).default
+    const cmd = (await import(pathToFileURL(p))).default
     commands.set(cmd.name, cmd)
   }
 }
