@@ -8,6 +8,8 @@ export default {
     const nombre = m.pushName || "Usuario"
     const hora = new Date().toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit" })
 
+    const BANNER = "https://i.imgur.com/3YQZ8Zf.jpeg"
+
     const categorias = {}
     for (const cmd of comandos.values()) {
       if (!cmd || !cmd.name) continue
@@ -40,42 +42,44 @@ export default {
 
     const texto =
       "╭━━━━━━━━━━━━━━━━━━╮\n" +
-      "┃  ⚡ GOGETA BOT ⚡  ┃\n" +
-      "┃   SSJ BLUE MODE   ┃\n" +
+      "┃  ⚡ *GOGETA BOT* ⚡  ┃\n" +
+      "┃   *SSJ BLUE MODE*   ┃\n" +
       "╰━━━━━━━━━━━━━━━━━━╯\n\n" +
-      "╭─👤 USUARIO ─╮\n" +
+      "╭─👤 *USUARIO* ─╮\n" +
       "│ Nombre: " + nombre + "\n" +
       "│ Hora: " + hora + "\n" +
       "│ Prefijo: .\n" +
       "│ Bot: Activo ✅\n" +
       "╰─────────────╯\n\n" +
-      "╭─📜 COMANDOS ─╮\n" +
+      "╭─📜 *COMANDOS* ─╮\n" +
       "│\n" +
       lista +
       "╰─────────────╯\n\n" +
-      "╭─⚡ SUB-BOTS ─╮\n" +
+      "╭─⚡ *SUB-BOTS* ─╮\n" +
       "│ .serbot 584...\n" +
       "│ Conecta tu numero\n" +
       "│ como sub-bot ⚡\n" +
       "╰─────────────╯\n\n" +
-      "╭─👑 CREADOR ─╮\n" +
+      "╭─👑 *CREADOR* ─╮\n" +
       "│ Gogeta Bot\n" +
-      "│ by adánzx7\n" +
+      "│ by Sakurajima\n" +
       "╰─────────────╯\n\n" +
       "> ✦ Escribe .gogeta + tu pregunta\n" +
       "> ✦ Dale con todo, guerrero 💥"
 
     await sock.sendMessage(jid, {
-  image: { url: "https://i.imgur.com/3YQZ8Zf.jpeg" },
-  caption: texto,
-  contextInfo: {
-    externalAdReply: {
-      title: "⚡ GOGETA BOT ⚡",
-      body: "SSJ BLUE MODE",
-      thumbnailUrl: "https://i.imgur.com/3YQZ8Zf.jpeg",
-      sourceUrl: "https://wa.me/584123456789",
-      mediaType: 1,
-      renderLargerThumbnail: true
-    }
+      image: { url: BANNER },
+      caption: texto,
+      contextInfo: {
+        externalAdReply: {
+          title: "⚡ GOGETA BOT - SSJ BLUE ⚡",
+          body: "Hola " + nombre + ", elige tu comando",
+          thumbnailUrl: BANNER,
+          sourceUrl: "https://wa.me/584123456789",
+          mediaType: 1,
+          renderLargerThumbnail: true
+        }
+      }
+    }, { quoted: m })
   }
-}, { quoted: m })
+}
