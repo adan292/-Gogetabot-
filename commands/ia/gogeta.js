@@ -1,7 +1,7 @@
 // ===== CONFIGURA AQUÍ TU API =====
 const PROVEEDOR = "custom" // groq | gemini | openai | pollinations | custom
-const API_KEY = "Miku_michi"
-const API_URL = "https://api.alyacore.xyz" // SOLO si usas custom
+const API_KEY = "oxu_100tv28d06_nX9dOK5Cpg3GvLmsUWn9reZvbDn9rGrgHf8A5oGp"
+const API_URL = "https://ctrl.orbitxspace.com" // SOLO si usas custom
 const MODELO = "llama-3.3-70b-versatile" // SOLO si usas groq / openai / custom
 // =================================
 
