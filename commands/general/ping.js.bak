@@ -1,7 +1,7 @@
 import os from "os"
 import fs from "fs"
 import path from "path"
-import { createCanvas, loadImage } from "canvas"
+import Jimp from "jimp"
 
 export default {
   name: "ping",
@@ -47,108 +47,65 @@ export default {
     const hora = new Date().toLocaleTimeString("es-VE", { timeZone: "America/Caracas", hour: "2-digit", minute: "2-digit", hour12: true })
     const ping = Date.now() - inicio
 
-    // ===== TEXTO QUE VA DENTRO DE LA IMAGEN =====
-    const lineas = [
-      "⚡ GOGETA BOT - SSJ BLUE",
-      "",
-      "🏓 PING: " + ping + " ms  |  ⏰ " + hora + " 🇻🇪",
-      "⏱️ UPTIME: " + uptime,
-      "",
-      "🖥️ CPU: " + cpuModelo,
-      "Nucleos: " + cpuNucleos + "  |  Uso: " + cpuPromedio + "%",
-      "",
-      "🧠 RAM: " + ramUsada + " / " + ramTotal + " GB  (" + ramPorcentaje + "%)",
-      "Libre: " + ramLibre + " GB",
-      "",
-      "💾 DISCO: " + discoUsado + " / " + discoTotal + " GB  (" + discoPorcentaje + "%)",
-      "Libre: " + discoLibre + " GB",
-      "",
-      "⚙️ " + plataforma + "  |  Node " + nodeVersion,
-      "Memoria Bot: " + procesoMemoria,
-      "",
-      "👑 BY SAKURAJIMA"
-    ]
+    const textoCaption =
+      "🏓 Ping: " + ping + " ms\n" +
+      "🖥️ CPU: " + cpuPromedio + "% | " + cpuNucleos + " nucleos\n" +
+      "🧠 RAM: " + ramUsada + " / " + ramTotal + " GB (" + ramPorcentaje + "%)\n" +
+      "💾 Disco: " + discoUsado + " / " + discoTotal + " GB (" + discoPorcentaje + "%)\n" +
+      "⏱️ Uptime: " + uptime + " | 🕒 " + hora + " 🇻🇪"
 
-    // ===== DIBUJAR SOBRE LA IMAGEN =====
+    // ===== DIBUJAR CON JIMP (sin canvas) =====
     try {
       const rutaPing = path.resolve("./media/ping.jpg")
       if (!fs.existsSync(rutaPing)) throw new Error("No existe media/ping.jpg")
 
-      const img = await loadImage(rutaPing)
-      const W = 1080, H = 1080
-      const canvas = createCanvas(W, H)
-      const ctx = canvas.getContext("2d")
+      const img = await Jimp.read(rutaPing)
+      img.resize(1080, 1080)
 
-      // Fondo: foto completa
-      ctx.drawImage(img, 0, 0, W, H)
+      // Oscurecer la parte de abajo con un rectángulo negro semi-transparente
+      const overlay = new Jimp(1080, 700, 0x000000B0)
+      img.composite(overlay, 0, 380)
 
-      // Oscurecer abajo para que se lea el texto
-      const grad = ctx.createLinearGradient(0, H * 0.35, 0, H)
-      grad.addColorStop(0, "rgba(0,0,0,0)")
-      grad.addColorStop(1, "rgba(0,0,0,0.92)")
-      ctx.fillStyle = grad
-      ctx.fillRect(0, 0, W, H)
-
-      // Borde azul
-      ctx.strokeStyle = "#00BFFF"
-      ctx.lineWidth = 8
-      ctx.strokeRect(10, 10, W - 20, H - 20)
+      const fontTitulo = await Jimp.loadFont(Jimp.FONT_SANS_64_WHITE)
+      const fontTexto = await Jimp.loadFont(Jimp.FONT_SANS_32_WHITE)
+      const fontChico = await Jimp.loadFont(Jimp.FONT_SANS_16_WHITE)
 
       // Título
-      ctx.fillStyle = "#00BFFF"
-      ctx.font = "bold 42px Sans"
-      ctx.textAlign = "center"
-      ctx.fillText("⚡ GOGETA BOT ⚡", W / 2, 70)
+      img.print(fontTitulo, 0, 20, { text: "GOGETA BOT", alignmentX: Jimp.HORIZONTAL_ALIGN_CENTER }, 1080)
 
-      // Líneas de datos
-      ctx.textAlign = "left"
-      let y = 480
+      // Líneas
+      const lineas = [
+        "PING: " + ping + " ms  |  " + hora + " VE",
+        "UPTIME: " + uptime,
+        "",
+        "CPU: " + cpuModelo,
+        "Nucleos: " + cpuNucleos + "  |  Uso: " + cpuPromedio + "%",
+        "",
+        "RAM: " + ramUsada + " / " + ramTotal + " GB (" + ramPorcentaje + "%)",
+        "Libre: " + ramLibre + " GB",
+        "",
+        "DISCO: " + discoUsado + " / " + discoTotal + " GB (" + discoPorcentaje + "%)",
+        "Libre: " + discoLibre + " GB",
+        "",
+        plataforma + " | Node " + nodeVersion,
+        "Memoria Bot: " + procesoMemoria,
+        "",
+        "BY adánzx7"
+      ]
+
+      let y = 410
       for (const linea of lineas) {
-        if (linea === "") { y += 18; continue }
-        if (linea.includes("GOGETA BOT")) continue
-        if (linea.includes("BY SAKURAJIMA")) {
-          ctx.fillStyle = "#FFD700"
-          ctx.font = "bold 30px Sans"
-          ctx.textAlign = "center"
-          ctx.fillText(linea, W / 2, y + 20)
-          continue
-        }
-        ctx.fillStyle = "#FFFFFF"
-        ctx.font = "bold 30px Sans"
-        ctx.textAlign = "left"
-        // Color por tipo
-        if (linea.startsWith("🏓")) ctx.fillStyle = "#00FF7F"
-        if (linea.startsWith("🖥️")) ctx.fillStyle = "#00BFFF"
-        if (linea.startsWith("🧠")) ctx.fillStyle = "#FF69B4"
-        if (linea.startsWith("💾")) ctx.fillStyle = "#FFD700"
-        if (linea.startsWith("⚙️")) ctx.fillStyle = "#AAAAAA"
-        ctx.fillText(linea, 60, y)
+        if (linea === "") { y += 15; continue }
+        img.print(fontTexto, 50, y, linea, 1000)
         y += 42
       }
 
-      const buffer = canvas.toBuffer("image/jpeg")
-
-      // Manda la imagen YA con el texto dentro + también en caption por si no se lee
-      const textoCaption =
-        "🏓 Ping: " + ping + " ms\n" +
-        "🖥️ CPU: " + cpuPromedio + "% | " + cpuNucleos + " núcleos\n" +
-        "🧠 RAM: " + ramUsada + " / " + ramTotal + " GB (" + ramPorcentaje + "%)\n" +
-        "💾 Disco: " + discoUsado + " / " + discoTotal + " GB (" + discoPorcentaje + "%)\n" +
-        "⏱️ Uptime: " + uptime + " | 🕒 " + hora + " 🇻🇪"
-
+      const buffer = await img.getBufferAsync(Jimp.MIME_JPEG)
       await sock.sendMessage(jid, { image: buffer, caption: textoCaption }, { quoted: m })
 
     } catch (e) {
-      console.log("Error generando imagen ping:", e.message)
-      // Si falla canvas, manda solo texto
-      const texto =
-        "🏓 Ping: " + ping + " ms\n" +
-        "🖥️ CPU: " + cpuModelo + " | " + cpuNucleos + " núcleos | " + cpuPromedio + "%\n" +
-        "🧠 RAM: " + ramUsada + " / " + ramTotal + " GB (" + ramPorcentaje + "%)\n" +
-        "💾 Disco: " + discoUsado + " / " + discoTotal + " GB (" + discoPorcentaje + "%)\n" +
-        "⚙️ " + plataforma + " | Node " + nodeVersion + "\n" +
-        "⏱️ Uptime: " + uptime + " | 🕒 " + hora + " 🇻🇪"
-      await sock.sendMessage(jid, { text: texto }, { quoted: m })
+      console.log("Error jimp ping:", e.message)
+      await sock.sendMessage(jid, { text: textoCaption }, { quoted: m })
     }
   }
 }
