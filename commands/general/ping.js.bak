@@ -126,7 +126,7 @@ export default {
       ctx.fillStyle = "#FFD700"
       ctx.font = "bold 32px Sans"
       ctx.textAlign = "center"
-      ctx.fillText("👑 BY SAKURAJIMA", W / 2, y + 20)
+      ctx.fillText("👑 BY adánzx7", W / 2, y + 20)
 
       const buffer = await canvas.encode("jpeg")
       await sock.sendMessage(jid, { image: Buffer.from(buffer), caption: textoCaption }, { quoted: m })
