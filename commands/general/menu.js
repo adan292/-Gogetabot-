@@ -1,3 +1,6 @@
+import fs from "fs"
+import path from "path"
+
 export default {
   name: "menu",
   category: "general",
@@ -8,8 +11,6 @@ export default {
     const nombre = m.pushName || "Usuario"
     const hora = new Date().toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit" })
     const fecha = new Date().toLocaleDateString("es-VE", { day: "2-digit", month: "long", year: "numeric" })
-
-    const BANNER = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuInHkSC3c2OocYeTnhF2Sx-VGVCBiaQrizSjXcHl5lQ&s=10"
 
     const categorias = {}
     for (const cmd of comandos.values()) {
@@ -75,23 +76,15 @@ export default {
       "> ✦ Escribe .menu para volver aquí\n" +
       "> ✦ Dale con todo, guerrero 🔥"
 
-    try {
+    // Banner local
+    const rutaBanner = path.resolve("./media/banner.jpg")
+    if (fs.existsSync(rutaBanner)) {
       await sock.sendMessage(jid, {
-        image: { url: BANNER },
-        caption: texto,
-        contextInfo: {
-          externalAdReply: {
-            title: "⚡ GOGETA BOT - SSJ BLUE ⚡",
-            body: "Hola " + nombre + " | " + fecha,
-            thumbnailUrl: BANNER,
-            sourceUrl: "https://wa.me/584123456789",
-            mediaType: 1,
-            renderLargerThumbnail: true
-          }
-        }
+        image: fs.readFileSync(rutaBanner),
+        caption: texto
       }, { quoted: m })
-    } catch (e) {
-      console.log("Banner falló:", e.message)
+    } else {
+      console.log("No existe ./media/banner.jpg, mando solo texto")
       await sock.sendMessage(jid, { text: texto }, { quoted: m })
     }
   }

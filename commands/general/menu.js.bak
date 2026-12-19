@@ -69,7 +69,7 @@ export default {
       "┃ es el mas fuerte?\n" +
       "┗━━━━━━━━━━━━━━┛\n\n" +
       "╔════════════════════╗\n" +
-      "║  👑 *BY Adánzx7* 👑  ║\n" +
+      "║  👑 *BY SAKURAJIMA* 👑  ║\n" +
       "║  💥 *FUSIÓN PERFECTA* 💥  ║\n" +
       "╚════════════════════╝\n" +
       "> ✦ Escribe .menu para volver aquí\n" +
@@ -84,7 +84,7 @@ export default {
             title: "⚡ GOGETA BOT - SSJ BLUE ⚡",
             body: "Hola " + nombre + " | " + fecha,
             thumbnailUrl: BANNER,
-            sourceUrl: "https://wa.me/584120299482",
+            sourceUrl: "https://wa.me/584123456789",
             mediaType: 1,
             renderLargerThumbnail: true
           }
