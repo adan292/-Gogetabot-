@@ -10,16 +10,13 @@ export default {
     const jid = m.key.remoteJid
     const nombre = m.pushName || "Usuario"
 
-    // 🇻🇪 HORA VENEZUELA FIJA
+    // 🇻🇪 HORA VENEZUELA
     const hora = new Date().toLocaleTimeString("es-VE", { timeZone: "America/Caracas", hour: "2-digit", minute: "2-digit", hour12: true })
     const fecha = new Date().toLocaleDateString("es-VE", { timeZone: "America/Caracas", day: "2-digit", month: "long", year: "numeric" })
-    const saludo = new Date().toLocaleString("es-VE", { timeZone: "America/Caracas", hour: "numeric", hour12: false })
-    const horaNum = parseInt(saludo.split(",")[1] || saludo)
+    const horaNum = parseInt(new Date().toLocaleString("es-VE", { timeZone: "America/Caracas", hour: "numeric", hour12: false }).split(",")[1] || "12")
     let saludoTexto = "🌙 Buenas noches"
     if (horaNum >= 6 && horaNum < 12) saludoTexto = "🌅 Buenos días"
     else if (horaNum >= 12 && horaNum < 19) saludoTexto = "☀️ Buenas tardes"
-
-    const BANNER_URL = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuInHkSC3c2OocYeTnhF2Sx-VGVCBiaQrizSjXcHl5lQ&s=10"
 
     const categorias = {}
     for (const cmd of comandos.values()) {
@@ -79,24 +76,30 @@ export default {
       "┃ es el mas fuerte?\n" +
       "┗━━━━━━━━━━━━━━┛\n\n" +
       "╔════════════════════╗\n" +
-      "║  💢 *BY adánzx7* 💢  ║\n" +
+      "║  👑 *BY adánzx7* 👑  ║\n" +
       "║  💥 *FUSIÓN PERFECTA* 💥  ║\n" +
       "╚════════════════════╝\n" +
       "> ✦ Escribe .menu para volver aquí\n" +
       "> ✦ Dale con todo, guerrero 🔥"
 
+    // Banner: primero busca local, si no usa la URL de Google
     try {
-      const res = await fetch(BANNER_URL, {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-          "Referer": "https://www.google.com/"
-        }
-      })
-      if (!res.ok) throw new Error("Status " + res.status)
-      const buffer = Buffer.from(await res.arrayBuffer())
+      const rutaBanner = path.resolve("./media/banner.jpg")
+      const rutaPing = path.resolve("./media/ping.jpg")
+      let buffer = null
+
+      if (fs.existsSync(rutaBanner)) buffer = fs.readFileSync(rutaBanner)
+      else if (fs.existsSync(rutaPing)) buffer = fs.readFileSync(rutaPing)
+      else {
+        const res = await fetch("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuInHkSC3c2OocYeTnhF2Sx-VGVCBiaQrizSjXcHl5lQ&s=10", {
+          headers: { "User-Agent": "Mozilla/5.0" }
+        })
+        buffer = Buffer.from(await res.arrayBuffer())
+      }
+
       await sock.sendMessage(jid, { image: buffer, caption: texto }, { quoted: m })
     } catch (e) {
-      console.log("Banner falló:", e.message)
+      console.log("Banner menu falló:", e.message)
       await sock.sendMessage(jid, { text: texto }, { quoted: m })
     }
   }
