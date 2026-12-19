@@ -7,8 +7,9 @@ export default {
     const jid = m.key.remoteJid
     const nombre = m.pushName || "Usuario"
     const hora = new Date().toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit" })
+    const fecha = new Date().toLocaleDateString("es-VE", { day: "2-digit", month: "long", year: "numeric" })
 
-    const BANNER = "https://pin.it/h2GckUq2G"
+    const BANNER = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuInHkSC3c2OocYeTnhF2Sx-VGVCBiaQrizSjXcHl5lQ&s=10"
 
     const categorias = {}
     for (const cmd of comandos.values()) {
@@ -33,53 +34,65 @@ export default {
     let lista = ""
     for (const cat of Object.keys(categorias)) {
       const icono = iconos[cat] || "✨"
-      lista += "╭─ " + icono + " *" + cat.toUpperCase() + "* ─╮\n"
+      lista += "┏━ " + icono + "  *" + cat.toUpperCase() + "*  ━━┓\n"
       for (const c of categorias[cat]) {
-        lista += "│ ✦ ." + c + "\n"
+        lista += "┃ ✦  ." + c + "\n"
       }
-      lista += "╰──────────────╯\n\n"
+      lista += "┗━━━━━━━━━━━━━━┛\n\n"
     }
 
     const texto =
-      "╭━━━━━━━━━━━━━━━━━━╮\n" +
-      "┃  ⚡ *GOGETA BOT* ⚡  ┃\n" +
-      "┃   *SSJ BLUE MODE*   ┃\n" +
-      "╰━━━━━━━━━━━━━━━━━━╯\n\n" +
-      "╭─👤 *USUARIO* ─╮\n" +
-      "│ Nombre: " + nombre + "\n" +
-      "│ Hora: " + hora + "\n" +
-      "│ Prefijo: .\n" +
-      "│ Bot: Activo ✅\n" +
-      "╰─────────────╯\n\n" +
-      "╭─📜 *COMANDOS* ─╮\n" +
-      "│\n" +
+      "╔════════════════════╗\n" +
+      "║  ⚡ *GOGETA  BOT* ⚡  ║\n" +
+      "║  🔵 *SSJ BLUE MODE* 🔵  ║\n" +
+      "╚════════════════════╝\n\n" +
+      "┏━ 👤 *PERFIL* ━━━━━┓\n" +
+      "┃ 🧑 Nombre: " + nombre + "\n" +
+      "┃ 🕒 Hora: " + hora + "\n" +
+      "┃ 📅 Fecha: " + fecha + "\n" +
+      "┃ ⚡ Estado: En línea ✅\n" +
+      "┃ 🔤 Prefijo: [ . ]\n" +
+      "┗━━━━━━━━━━━━━━┛\n\n" +
+      "┏━ 📜 *MENÚ DE COMANDOS* ━┓\n" +
+      "┃\n" +
       lista +
-      "╰─────────────╯\n\n" +
-      "╭─⚡ *SUB-BOTS* ─╮\n" +
-      "│ .serbot 584...\n" +
-      "│ Conecta tu numero\n" +
-      "│ como sub-bot ⚡\n" +
-      "╰─────────────╯\n\n" +
-      "╭─👑 *CREADOR* ─╮\n" +
-      "│ Gogeta Bot\n" +
-      "│ by Sakurajima\n" +
-      "╰─────────────╯\n\n" +
-      "> ✦ Escribe .gogeta + tu pregunta\n" +
-      "> ✦ Dale con todo, guerrero 💥"
+      "┗━━━━━━━━━━━━━━━━┛\n\n" +
+      "┏━ ⚡ *SUB-BOTS* ━━━┓\n" +
+      "┃ ✦ .serbot 584...\n" +
+      "┃ ✦ .delsubbot 584...\n" +
+      "┃ Conecta tu número\n" +
+      "┃ y úsalo como bot ⚡\n" +
+      "┗━━━━━━━━━━━━━━┛\n\n" +
+      "┏━ 🤖 *IA GOGETA* ━━┓\n" +
+      "┃ .gogeta + pregunta\n" +
+      "┃ Ej: .gogeta quien\n" +
+      "┃ es el mas fuerte?\n" +
+      "┗━━━━━━━━━━━━━━┛\n\n" +
+      "╔════════════════════╗\n" +
+      "║  👑 *BY Adánzx7* 👑  ║\n" +
+      "║  💥 *FUSIÓN PERFECTA* 💥  ║\n" +
+      "╚════════════════════╝\n" +
+      "> ✦ Escribe .menu para volver aquí\n" +
+      "> ✦ Dale con todo, guerrero 🔥"
 
-    await sock.sendMessage(jid, {
-      image: { url: BANNER },
-      caption: texto,
-      contextInfo: {
-        externalAdReply: {
-          title: "⚡ GOGETA BOT - SSJ BLUE ⚡",
-          body: "Hola " + nombre + ", elige tu comando",
-          thumbnailUrl: BANNER,
-          sourceUrl: "https://wa.me/584123456789",
-          mediaType: 1,
-          renderLargerThumbnail: true
+    try {
+      await sock.sendMessage(jid, {
+        image: { url: BANNER },
+        caption: texto,
+        contextInfo: {
+          externalAdReply: {
+            title: "⚡ GOGETA BOT - SSJ BLUE ⚡",
+            body: "Hola " + nombre + " | " + fecha,
+            thumbnailUrl: BANNER,
+            sourceUrl: "https://wa.me/584120299482",
+            mediaType: 1,
+            renderLargerThumbnail: true
+          }
         }
-      }
-    }, { quoted: m })
+      }, { quoted: m })
+    } catch (e) {
+      console.log("Banner falló:", e.message)
+      await sock.sendMessage(jid, { text: texto }, { quoted: m })
+    }
   }
 }
