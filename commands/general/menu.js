@@ -9,8 +9,15 @@ export default {
   async execute(sock, m, { comandos }) {
     const jid = m.key.remoteJid
     const nombre = m.pushName || "Usuario"
-    const hora = new Date().toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit" })
-    const fecha = new Date().toLocaleDateString("es-VE", { day: "2-digit", month: "long", year: "numeric" })
+
+    // 🇻🇪 HORA VENEZUELA FIJA
+    const hora = new Date().toLocaleTimeString("es-VE", { timeZone: "America/Caracas", hour: "2-digit", minute: "2-digit", hour12: true })
+    const fecha = new Date().toLocaleDateString("es-VE", { timeZone: "America/Caracas", day: "2-digit", month: "long", year: "numeric" })
+    const saludo = new Date().toLocaleString("es-VE", { timeZone: "America/Caracas", hour: "numeric", hour12: false })
+    const horaNum = parseInt(saludo.split(",")[1] || saludo)
+    let saludoTexto = "🌙 Buenas noches"
+    if (horaNum >= 6 && horaNum < 12) saludoTexto = "🌅 Buenos días"
+    else if (horaNum >= 12 && horaNum < 19) saludoTexto = "☀️ Buenas tardes"
 
     const BANNER_URL = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuInHkSC3c2OocYeTnhF2Sx-VGVCBiaQrizSjXcHl5lQ&s=10"
 
@@ -50,8 +57,8 @@ export default {
       "║  🔵 *SSJ BLUE MODE* 🔵  ║\n" +
       "╚════════════════════╝\n\n" +
       "┏━ 👤 *PERFIL* ━━━━━┓\n" +
-      "┃ 🧑 Nombre: " + nombre + "\n" +
-      "┃ 🕒 Hora: " + hora + "\n" +
+      "┃ " + saludoTexto + " " + nombre + "\n" +
+      "┃ 🕒 Hora: " + hora + " 🇻🇪\n" +
       "┃ 📅 Fecha: " + fecha + "\n" +
       "┃ ⚡ Estado: En línea ✅\n" +
       "┃ 🔤 Prefijo: [ . ]\n" +
@@ -78,7 +85,6 @@ export default {
       "> ✦ Escribe .menu para volver aquí\n" +
       "> ✦ Dale con todo, guerrero 🔥"
 
-    // Descargar banner con headers de navegador y mandarlo como buffer
     try {
       const res = await fetch(BANNER_URL, {
         headers: {
@@ -88,14 +94,9 @@ export default {
       })
       if (!res.ok) throw new Error("Status " + res.status)
       const buffer = Buffer.from(await res.arrayBuffer())
-
-      await sock.sendMessage(jid, {
-        image: buffer,
-        caption: texto
-      }, { quoted: m })
-
+      await sock.sendMessage(jid, { image: buffer, caption: texto }, { quoted: m })
     } catch (e) {
-      console.log("Banner falló, mando solo texto:", e.message)
+      console.log("Banner falló:", e.message)
       await sock.sendMessage(jid, { text: texto }, { quoted: m })
     }
   }
