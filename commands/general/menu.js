@@ -8,7 +8,7 @@ export default {
     const nombre = m.pushName || "Usuario"
     const hora = new Date().toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit" })
 
-    const BANNER = "https://i.imgur.com/3YQZ8Zf.jpeg"
+    const BANNER = "https://pin.it/h2GckUq2G"
 
     const categorias = {}
     for (const cmd of comandos.values()) {
