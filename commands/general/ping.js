@@ -90,8 +90,8 @@ export default {
       const img = await Jimp.read(bufferOriginal)
       img.resize({ w: 1080, h: 1080 })
 
-      const overlay = new Jimp({ width: 1080, height: 700, color: 0x000000B0 })
-      img.composite({ image: overlay, x: 0, y: 380 })
+
+const overlay = await new Jimp({ width: 1080, height: 700, color: 0x000000B0 })
 
       const fontTitulo = await loadFont(Jimp.FONT_SANS_64_WHITE)
       const fontTexto = await loadFont(Jimp.FONT_SANS_32_WHITE)
