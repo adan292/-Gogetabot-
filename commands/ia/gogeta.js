@@ -9,7 +9,7 @@ export default {
     await sock.sendMessage(m.key.remoteJid, { text: "⚡ Gogeta está pensando..." }, { quoted: m })
 
     try {
-      const res = await fetch("https://text.pollinations.ai/" + encodeURIComponent(`Eres Gogeta de Dragon Ball, poderoso, confiado, gracioso, hablas como saiyajin, respondes corto y con energía. Pregunta: ${pregunta}`), {
+      const res = await fetch("https://text.pollinations.ai/" + encodeURIComponent(`Eres Gogeta de Dragon Ball, poderoso, confiado, gracioso, hablas como saiyajin, respondes corto y con energía. Pregunta: ${pregunta}`) + "?model=openai") + encodeURIComponent(`Eres Gogeta de Dragon Ball, poderoso, confiado, gracioso, hablas como saiyajin, respondes corto y con energía. Pregunta: ${pregunta}`), {
         headers: { "Accept": "text/plain" }
       })
       const respuesta = await res.text()
