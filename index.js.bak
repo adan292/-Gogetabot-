@@ -4,13 +4,13 @@ import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
 import { handleWelcome } from "./events/welcome.js"
-import { OWNER_NUMBER, BOT_NAME, CREADOR, PREFIX, CANAL, PIXABAY_API_KEY } from "./config.js"
+import { OWNER_NUMBER, BOT_NUMBER, BOT_NAME, CREADOR, PREFIX, CANAL, PIXABAY_API_KEY } from "./config.js"
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-// 👇 Número para vincular con código de 8 dígitos - tu número de dueño
-const NUMERO_PARA_VINCULAR = OWNER_NUMBER
+// 🤖 NÚMERO DEL BOT - el que se vincula con código de 8 dígitos
+const NUMERO_PARA_VINCULAR = BOT_NUMBER // 639641354739
 
 if (!fs.existsSync("./media")) fs.mkdirSync("./media", { recursive: true })
 if (!fs.existsSync("./sessions")) fs.mkdirSync("./sessions", { recursive: true })
@@ -85,7 +85,7 @@ async function procesarMensaje(sock, m) {
       } catch {}
     }
 
-    // 👑 DUEÑO - tu número: +63 955 960 3767
+    // 👑 DUEÑO - tu número personal: +63 955 960 3767
     const isOwner = m.key.fromMe || numeroSender === OWNER_NUMBER || sender.includes(OWNER_NUMBER)
 
     console.log("📩 Comando: " + comandoNombre + " | De: " + numeroSender + " | Grupo: " + esGrupo + " | Owner: " + isOwner)
@@ -114,7 +114,8 @@ async function procesarMensaje(sock, m) {
       creador: CREADOR,
       canal: CANAL,
       pixabayKey: PIXABAY_API_KEY,
-      ownerNumber: OWNER_NUMBER
+      ownerNumber: OWNER_NUMBER,
+      botNumber: BOT_NUMBER
     })
 
   } catch (e) {
@@ -142,7 +143,7 @@ async function conectarBot() {
 
   sock.ev.on("creds.update", saveCreds)
 
-  // ===== CODIGO DE 8 DIGITOS =====
+  // ===== CODIGO DE 8 DIGITOS PARA EL BOT =====
   if (!sock.authState.creds.registered) {
     setTimeout(async () => {
       try {
@@ -150,10 +151,11 @@ async function conectarBot() {
         console.log("╔══════════════════════════════╗")
         console.log("║  🔑 TU CODIGO DE VINCULACION  ║")
         console.log("║                                ║")
+        console.log("║  🤖 Bot: 639641354739         ║")
         console.log("║  👉  " + code + "  👈  ║")
         console.log("║                                ║")
-        console.log("║  Ponlo en WhatsApp >          ║")
-        console.log("║  Dispositivos vinculados >    ║")
+        console.log("║  Ponlo en WhatsApp del BOT >   ║")
+        console.log("║  Dispositivos vinculados >     ║")
         console.log("║  Vincular con numero          ║")
         console.log("╚══════════════════════════════╝")
       } catch (e) {
@@ -179,8 +181,9 @@ async function conectarBot() {
     if (connection === "open") {
       console.log("╔════════════════════════════╗")
       console.log("║  ⚡ " + BOT_NAME + " CONECTADO ⚡  ║")
-      console.log("║  👑 Creador: " + CREADOR + "       ║")
+      console.log("║  🤖 Bot: 639641354739       ║")
       console.log("║  👑 Dueño: +63 955 960 3767  ║")
+      console.log("║  👑 Creador: " + CREADOR + "       ║")
       console.log("║  🔵 SSJ BLUE MODE          ║")
       console.log("╚════════════════════════════╝")
       console.log("✅ Bot listo. Escribe .menu")
@@ -211,4 +214,4 @@ setInterval(() => {
 }, 1000 * 60 * 30)
 
 process.on("uncaughtException", (e) => console.log("Uncaught:", e.message))
-process.on("unhandledRejection", (e) => console.log("Unhandled:", e?.message))?.message))
+process.on("unhandledRejection", (e) => console.log("Unhandled:", e?.message))
