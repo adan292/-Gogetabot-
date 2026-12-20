@@ -1,108 +1,88 @@
-import fs from "fs"
-import path from "path"
-
 export default {
   name: "menu",
+  alias: ["help", "menú", "commands"],
   category: "general",
-  alias: ["help", "ayuda", "menú"],
-
+  desc: "Muestra el menú del bot",
   async execute(sock, m, { comandos }) {
-    const jid = m.key.remoteJid
-    const nombre = m.pushName || "Usuario"
-
-    const hora = new Date().toLocaleTimeString("es-VE", { timeZone: "America/Caracas", hour: "2-digit", minute: "2-digit", hour12: true })
-    const fecha = new Date().toLocaleDateString("es-VE", { timeZone: "America/Caracas", day: "2-digit", month: "long", year: "numeric" })
-    const horaNum = parseInt(new Date().toLocaleString("es-VE", { timeZone: "America/Caracas", hour: "numeric", hour12: false }).split(",")[1] || "12")
-    let saludo = "🌙 Buenas noches"
-    if (horaNum >= 6 && horaNum < 12) saludo = "🌅 Buenos días"
-    else if (horaNum >= 12 && horaNum < 19) saludo = "☀️ Buenas tardes"
-
-    const categorias = {}
-    for (const cmd of comandos.values()) {
-      if (!cmd || !cmd.name) continue
-      const cat = (cmd.category || "otros").toLowerCase()
-      if (!categorias[cat]) categorias[cat] = new Set()
-      categorias[cat].add(cmd.name)
-    }
-
-    const iconos = {
-      general: "🌐",
-      ia: "🤖",
-      subbot: "⚡",
-      grupo: "👥",
-      fun: "🎮",
-      descargas: "📥",
-      admin: "🛡️",
-      owner: "👑",
-      otros: "✨"
-    }
-
-    // Lista en 2 columnas estilo preview
-    let lista = ""
-    for (const cat of Object.keys(categorias)) {
-      const icono = iconos[cat] || "✨"
-      const cmds = [...categorias[cat]]
-      lista += "╭─ " + icono + "  *" + cat.toUpperCase() + "*\n"
-      for (let i = 0; i < cmds.length; i += 2) {
-        const izq = "✦ ." + cmds[i]
-        const der = cmds[i + 1] ? "✦ ." + cmds[i + 1] : ""
-        lista += "│  " + izq.padEnd(16, " ") + der + "\n"
-      }
-      lista += "╰───────────────\n\n"
-    }
-
-    const texto =
-      "✦・━━━━━━━━━━━━━━━・✦\n" +
-      "   ⚡ *GOGETA BOT* ⚡\n" +
-      "   🔵 *SSJ BLUE MODE* 🔵\n" +
-      "✦・━━━━━━━━━━━━━━━・✦\n\n" +
-      "╭─ 👤 *PERFIL* ───────╮\n" +
-      "│ " + saludo + " " + nombre + "\n" +
-      "│ 🕒 Hora: " + hora + " 🇻🇪\n" +
-      "│ 📅 Fecha: " + fecha + "\n" +
-      "│ ● En línea  •  Prefijo [ . ]\n" +
-      "│ ⚡ Bot Activo ✅\n" +
-      "╰─────────────────╯\n\n" +
-      "╭─ 📜 *MENÚ PRINCIPAL* ─╮\n" +
-      "│\n" +
-      lista +
-      "╰─────────────────╯\n\n" +
-      "╭─ ⚡ *SUB-BOTS* ──────╮\n" +
-      "│ ✦ .serbot 584...\n" +
-      "│ ✦ .delsubbot 584...\n" +
-      "│ Conecta tu número\n" +
-      "│ y úsalo como bot ⚡\n" +
-      "╰─────────────────╯\n\n" +
-      "╭─ 🤖 *IA GOGETA* ─────╮\n" +
-      "│ .gogeta + pregunta\n" +
-      "│ Ej: .gogeta quien\n" +
-      "│ es el mas fuerte?\n" +
-      "╰─────────────────╯\n\n" +
-      "✦・━━━━━━━━━━━━━━━・✦\n" +
-      "   👑 *BY adánzx7* 👑\n" +
-      "   💥 *FUSIÓN PERFECTA* 💥\n" +
-      "✦・━━━━━━━━━━━━━━━・✦\n" +
-      "> Dale con todo, guerrero 🔥"
-
-    // Banner SIN EDITAR - tal cual está el archivo
     try {
-      const rutaBanner = path.resolve("./media/banner.jpg")
-      const rutaPing = path.resolve("./media/ping.jpg")
-      let buffer = null
+      const jid = m.key.remoteJid
+      const sender = m.key.participant || m.key.remoteJid
+      const nombre = sender.split("@")[0]
 
-      if (fs.existsSync(rutaBanner)) buffer = fs.readFileSync(rutaBanner)
-      else if (fs.existsSync(rutaPing)) buffer = fs.readFileSync(rutaPing)
-      else {
-        const res = await fetch("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuInHkSC3c2OocYeTnhF2Sx-VGVCBiaQrizSjXcHl5lQ&s=10", {
-          headers: { "User-Agent": "Mozilla/5.0" }
-        })
-        buffer = Buffer.from(await res.arrayBuffer())
-      }
+      // Link de tu canal
+      const CANAL = "https://whatsapp.com/channel/0029Vb7OVMwJf05bKntqZx1G"
 
-      await sock.sendMessage(jid, { image: buffer, caption: texto }, { quoted: m })
+      const texto = 
+`╔════════════════════════════╗
+║  ⚡ *GOGETA BOT* ⚡  ║
+║  🔵 *SSJ BLUE MODE*  ║
+║  👑 Creador: *adánzx7*  ║
+╚════════════════════════════╝
+
+👋 Hola @${nombre}!
+📢 *ÚNETE A NUESTRO CANAL:*
+${CANAL}
+
+┏━━━━━━━━━━━━━━━━━━┓
+┃  📋 *MENU GENERAL*
+┗━━━━━━━━━━━━━━━━━━┛
+╠ .menu - Ver este menú
+╠ .ping - Velocidad del bot
+╠ .welcome - Probar bienvenida
+
+┏━━━━━━━━━━━━━━━━━━┓
+┃  🎮 *DIVERSIÓN*
+┗━━━━━━━━━━━━━━━━━━┛
+╠ .sticker / .s - Foto a sticker
+╠ .toimg - Sticker a foto
+╠ .tovideo - Sticker animado a video
+╠ .brat + texto - Sticker estilo BRAT
+╠ .meme - Meme random
+╠ .ship @user @user - Ship de pareja
+╠ .dado - Lanzar dado
+
+┏━━━━━━━━━━━━━━━━━━┓
+┃  📥 *DESCARGAS*
+┗━━━━━━━━━━━━━━━━━━┛
+╠ .play + nombre - Música YouTube
+╠ .play2 + nombre - Video YouTube
+╠ .ytmp3 + link - Audio por link YT
+╠ .ytmp4 + link - Video por link YT
+╠ .tiktok + link - TikTok sin marca
+╠ .ig / .instagram + link - Reel IG
+╠ .pin + búsqueda - 10 imágenes
+
+┏━━━━━━━━━━━━━━━━━━┓
+┃  🤖 *IA*
+┗━━━━━━━━━━━━━━━━━━┛
+╠ .gogeta + pregunta - Habla con Gogeta
+
+┏━━━━━━━━━━━━━━━━━━┓
+┃  🛡️ *ADMIN GRUPO*
+┗━━━━━━━━━━━━━━━━━━┛
+╠ .kick @user - Expulsar
+╠ .promote @user - Hacer admin
+╠ .demote @user - Quitar admin
+
+┏━━━━━━━━━━━━━━━━━━┓
+┃  👑 *DUEÑO*
+┗━━━━━━━━━━━━━━━━━━┛
+╠ .update - Actualizar bot
+
+━━━━━━━━━━━━━━━━━━━━
+📢 *NO TE PIERDAS NADA:*
+🔗 ${CANAL}
+👆 *Síguenos en el canal para más comandos y actualizaciones*
+
+💥 *GOGETA BOT - By adánzx7* 💥`
+
+      await sock.sendMessage(jid, {
+        text: texto,
+        mentions: [sender]
+      }, { quoted: m })
+
     } catch (e) {
-      console.log("Banner menu falló:", e.message)
-      await sock.sendMessage(jid, { text: texto }, { quoted: m })
+      console.log("Error menu:", e)
     }
   }
 }
