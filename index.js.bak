@@ -68,8 +68,21 @@ async function procesarMensaje(sock, m) {
 
     const jid = m.key.remoteJid
     const esGrupo = jid.endsWith("@g.us")
+       // 👑 DETECTAR DUEÑO - con LID y número real
     const sender = m.key.participant || m.key.remoteJid
+    const senderAlt = m.key.participantAlt || m.key.remoteJidAlt || ""
     const numeroSender = sender.split("@")[0].replace(/[^0-9]/g, "")
+    const numeroSenderAlt = senderAlt.split("@")[0].replace(/[^0-9]/g, "")
+    const jidSender = m.key.remoteJid || ""
+
+    console.log("🔍 DEBUG DUEÑO | sender:", sender, "| alt:", senderAlt, "| remoteJid:", jidSender, "| pushName:", m.pushName)
+
+    const isOwner = m.key.fromMe ||
+      numeroSender === OWNER_NUMBER ||
+      numeroSenderAlt === OWNER_NUMBER ||
+      sender.includes(OWNER_NUMBER) ||
+      senderAlt.includes(OWNER_NUMBER) ||
+      jidSender.includes(OWNER_NUMBER)
 
     let metadata = null
     let isAdmin = false
