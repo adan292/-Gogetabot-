@@ -2,25 +2,10 @@ import fs from "fs"
 import path from "path"
 import { createCanvas, loadImage } from "@napi-rs/canvas"
 
-// Guardar qué grupos tienen welcome activado
-const DB_PATH = "./database/welcome.json"
-function getDB() {
-  try {
-    if (!fs.existsSync(DB_PATH)) return {}
-    return JSON.parse(fs.readFileSync(DB_PATH, "utf-8"))
-  } catch { return {} }
-}
-export function isWelcomeOn(groupId) {
-  const db = getDB()
-  // Por defecto ACTIVADO en todos. Si quieres que sea solo con .welcome on, cambia a: return db[groupId] === true
-  return db[groupId] !== false
-}
-
 export async function handleWelcome(sock, update) {
   try {
     const { id, participants, action } = update
     if (action !== "add") return
-    if (!isWelcomeOn(id)) return
 
     const metadata = await sock.groupMetadata(id)
     const groupName = metadata.subject || "Grupo"
@@ -33,10 +18,8 @@ export async function handleWelcome(sock, update) {
         const contact = await sock.getContactById?.(userJid).catch(() => null)
         if (contact?.notify) pushName = contact.notify
       } catch {}
-      // Cortar nombre si es muy largo
       const nombreCorto = pushName.length > 18 ? pushName.slice(0, 18) + "..." : pushName
 
-      // ===== FOTO DE PERFIL =====
       let pfpBuffer = null
       try {
         const url = await sock.profilePictureUrl(userJid, "image")
@@ -46,7 +29,6 @@ export async function handleWelcome(sock, update) {
         pfpBuffer = null
       }
 
-      // ===== FONDO =====
       let fondoBuffer = null
       const rutaBanner = path.resolve("./media/banner.jpg")
       const rutaWelcome = path.resolve("./media/welcome.jpg")
@@ -66,7 +48,6 @@ export async function handleWelcome(sock, update) {
       ctx.fillStyle = "rgba(0,0,0,0.45)"
       ctx.fillRect(0, 0, W, H)
 
-      // Borde exterior
       ctx.strokeStyle = "#00BFFF"
       ctx.lineWidth = 6
       ctx.strokeRect(8, 8, W - 16, H - 16)
@@ -74,9 +55,7 @@ export async function handleWelcome(sock, update) {
       ctx.lineWidth = 2
       ctx.strokeRect(20, 20, W - 40, H - 40)
 
-      // ===== FOTO CIRCULAR =====
       const cx = W / 2, cy = 310, radio = 170
-      // Anillo azul brillante
       ctx.beginPath()
       ctx.arc(cx, cy, radio + 12, 0, Math.PI * 2)
       ctx.fillStyle = "#00BFFF"
@@ -86,7 +65,6 @@ export async function handleWelcome(sock, update) {
       ctx.fillStyle = "#FFD700"
       ctx.fill()
 
-      // Recortar en círculo
       ctx.save()
       ctx.beginPath()
       ctx.arc(cx, cy, radio, 0, Math.PI * 2)
@@ -104,7 +82,6 @@ export async function handleWelcome(sock, update) {
       }
       ctx.restore()
 
-      // ===== TEXTOS =====
       ctx.textAlign = "center"
       ctx.fillStyle = "#FFFFFF"
       ctx.font = "900 36px Sans"
@@ -122,7 +99,6 @@ export async function handleWelcome(sock, update) {
       ctx.font = "900 78px Sans"
       ctx.fillText(nombreCorto, W / 2, 840)
 
-      // Badge Miembro #...
       ctx.fillStyle = "rgba(0,0,0,0.75)"
       ctx.beginPath()
       ctx.roundRect(W / 2 - 230, 875, 460, 62, 30)
@@ -136,12 +112,10 @@ export async function handleWelcome(sock, update) {
       ctx.font = "bold 34px Sans"
       ctx.fillText("👤  Miembro #" + total, W / 2, 917)
 
-      // Nombre del grupo
       ctx.fillStyle = "#00BFFF"
       ctx.font = "bold 30px Sans"
       ctx.fillText("👥  " + groupName.slice(0, 30), W / 2, 990)
 
-      // 3 iconos abajo
       ctx.fillStyle = "#FFFFFF"
       ctx.font = "28px Sans"
       ctx.fillText("😊          🛡️          ⚔️", W / 2, 1060)
@@ -150,7 +124,6 @@ export async function handleWelcome(sock, update) {
       ctx.fillText("Disfruta    respeta       Dale con", W / 2, 1095)
       ctx.fillText("               las reglas    todo guerrero", W / 2, 1125)
 
-      // Footer creador
       ctx.fillStyle = "#FFD700"
       ctx.font = "900 30px Sans"
       ctx.fillText("👑  CREADOR: adánzx7  👑", W / 2, 1210)

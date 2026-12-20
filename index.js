@@ -10,9 +10,7 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 if (!fs.existsSync("./media")) fs.mkdirSync("./media", { recursive: true })
-if (!fs.existsSync("./database")) fs.mkdirSync("./database", { recursive: true })
 if (!fs.existsSync("./sessions")) fs.mkdirSync("./sessions", { recursive: true })
-if (!fs.existsSync("./sessions/subbots")) fs.mkdirSync("./sessions/subbots", { recursive: true })
 
 const comandos = new Map()
 
@@ -173,6 +171,7 @@ async function conectarBot() {
     }
   })
 
+  // ===== BIENVENIDA AUTOMATICA =====
   sock.ev.on("group-participants.update", async (update) => {
     await handleWelcome(sock, update)
   })
