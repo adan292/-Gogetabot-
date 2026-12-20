@@ -4,24 +4,18 @@ export default {
   category: "fun",
   desc: "Reacciones anime con gifs",
 
-  async execute(sock, m, { comandoNombre, texto, args }) {
+  async execute(sock, m, { comandoNombre, args }) {
     const jid = m.key.remoteJid
     const senderName = m.pushName || "Alguien"
 
-    // Si respondes a alguien o lo mencionas, lo agarra como objetivo
     const mentioned = m.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0] || m.message?.extendedTextMessage?.contextInfo?.participant || null
     const quotedName = m.message?.extendedTextMessage?.contextInfo?.pushName || null
 
     let objetivo = ""
-    if (mentioned) {
-      objetivo = "@" + mentioned.split("@")[0]
-    } else if (quotedName) {
-      objetivo = "*" + quotedName + "*"
-    } else if (args[0] && args[0].startsWith("@")) {
-      objetivo = args[0]
-    }
+    if (mentioned) objetivo = "@" + mentioned.split("@")[0]
+    else if (quotedName) objetivo = "*" + quotedName + "*"
+    else if (args[0] && args[0].startsWith("@")) objetivo = args[0]
 
-    // Textos por reacción
     const textos = {
       happy: ["está feliz", "está super feliz"],
       sad: ["está triste", "está deprimido"],
@@ -60,44 +54,63 @@ export default {
 
     const accion = textos[comandoNombre] || ["hace"]
     const frase = accion[Math.floor(Math.random() * accion.length)]
+    const categoria = comandoNombre
 
-    // Mapear a la API de waifu.pics
-    const apiMap = {
-      happy: "happy", sad: "sad", angry: "angry", hug: "hug", kiss: "kiss",
-      slap: "slap", cry: "cry", dance: "dance", pat: "pat", blush: "blush",
-      laugh: "laugh", sleep: "sleep", love: "love", bite: "bite", bonk: "bonk",
-      wave: "wave", wink: "wink", poke: "poke", cuddle: "cuddle",
-      highfive: "highfive", kill: "kill", bully: "bully", yeet: "yeet",
-      smile: "smile", pout: "pout", smug: "smug", shrug: "shrug",
-      nom: "nom", lick: "lick", tickle: "tickle", handhold: "handhold",
-      cringe: "cringe", awoo: "awoo"
+    // 🔄 Función para buscar gif con 3 APIs de respaldo
+    async function buscarGif(cat) {
+      // 1. Intento: nekos.best - la más estable
+      try {
+        const r1 = await fetch("https://nekos.best/api/v2/" + cat, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10000) })
+        const d1 = await r1.json()
+        if (d1?.results?.[0]?.url) return d1.results[0].url
+      } catch (e) { console.log("nekos.best falló:", e.message) }
+
+      // 2. Intento: waifu.pics
+      try {
+        const r2 = await fetch("https://api.waifu.pics/sfw/" + cat, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10000) })
+        const d2 = await r2.json()
+        if (d2?.url) return d2.url
+      } catch (e) { console.log("waifu.pics falló:", e.message) }
+
+      // 3. Intento: waifu.im
+      try {
+        const r3 = await fetch("https://api.waifu.im/search?included_tags=" + cat, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10000) })
+        const d3 = await r3.json()
+        if (d3?.images?.[0]?.url) return d3.images[0].url
+      } catch (e) { console.log("waifu.im falló:", e.message) }
+
+      return null
     }
-
-    const categoria = apiMap[comandoNombre] || "happy"
 
     try {
       await sock.sendMessage(jid, { react: { text: "✨", key: m.key } })
 
-      const res = await fetch("https://api.waifu.pics/sfw/" + categoria)
-      const data = await res.json()
-      if (!data.url) throw new Error("Sin gif")
+      const gifUrl = await buscarGif(categoria)
+      if (!gifUrl) throw new Error("Sin gif en las 3 APIs")
 
-      const imgRes = await fetch(data.url)
+      console.log("GIF " + categoria + ":", gifUrl)
+
+      const imgRes = await fetch(gifUrl, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) })
+      if (!imgRes.ok) throw new Error("No se pudo bajar gif")
       const buffer = Buffer.from(await imgRes.arrayBuffer())
+      if (buffer.length < 3000) throw new Error("Gif muy pequeño")
 
       let caption = ""
-      if (objetivo) {
-        caption = "💫 *" + senderName + "* " + frase + " " + objetivo + " 💫\n\n✦ *" + comandoNombre.toUpperCase() + "* ✦\n👑 *GOGETA BOT*"
-      } else {
-        caption = "💫 *" + senderName + "* " + frase + " 💫\n\n✦ *" + comandoNombre.toUpperCase() + "* ✦\n👑 *GOGETA BOT*"
-      }
+      if (objetivo) caption = "💫 *" + senderName + "* " + frase + " " + objetivo + " 💫\n\n✦ *" + comandoNombre.toUpperCase() + "* ✦\n👑 *GOGETA BOT*"
+      else caption = "💫 *" + senderName + "* " + frase + " 💫\n\n✦ *" + comandoNombre.toUpperCase() + "* ✦\n👑 *GOGETA BOT*"
 
       const mentions = mentioned ? [mentioned] : []
-      await sock.sendMessage(jid, { image: buffer, caption, mentions }, { quoted: m })
+
+      // Si es gif, lo manda como video para que se mueva
+      if (gifUrl.endsWith(".gif")) {
+        await sock.sendMessage(jid, { video: buffer, gifPlayback: true, caption, mentions }, { quoted: m })
+      } else {
+        await sock.sendMessage(jid, { image: buffer, caption, mentions }, { quoted: m })
+      }
 
     } catch (e) {
       console.log("Error reaccion " + comandoNombre + ":", e.message)
-      await sock.sendMessage(jid, { text: "❌ No encontré gif de *" + comandoNombre + "*, intenta de nuevo." }, { quoted: m })
+      await sock.sendMessage(jid, { text: "❌ No encontré gif de *" + comandoNombre + "*, intenta de nuevo.\n\nError: " + e.message }, { quoted: m })
     }
   }
 }

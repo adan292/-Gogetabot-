@@ -54,30 +54,26 @@ export default {
 
     const accion = textos[comandoNombre] || ["hace"]
     const frase = accion[Math.floor(Math.random() * accion.length)]
-    const categoria = comandoNombre
 
-    // 🔄 Función para buscar gif con 3 APIs de respaldo
     async function buscarGif(cat) {
-      // 1. Intento: nekos.best - la más estable
+      // 1. TENOR - el que sí funciona en hosting, busca "anime hug", "anime happy", etc.
       try {
-        const r1 = await fetch("https://nekos.best/api/v2/" + cat, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10000) })
-        const d1 = await r1.json()
-        if (d1?.results?.[0]?.url) return d1.results[0].url
-      } catch (e) { console.log("nekos.best falló:", e.message) }
+        const q = encodeURIComponent("anime " + cat)
+        const r = await fetch("https://g.tenor.com/v1/search?q=" + q + "&key=LIVDSRZULELA&limit=8&media_filter=gif", { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) })
+        const d = await r.json()
+        if (d?.results?.length > 0) {
+          const pick = d.results[Math.floor(Math.random() * d.results.length)]
+          const url = pick?.media_formats?.gif?.url || pick?.media_formats?.tinygif?.url || pick?.url
+          if (url) return url
+        }
+      } catch (e) { console.log("Tenor falló:", e.message) }
 
-      // 2. Intento: waifu.pics
+      // 2. OT AKU GIFS - directo, sin JSON raro
       try {
-        const r2 = await fetch("https://api.waifu.pics/sfw/" + cat, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10000) })
+        const r2 = await fetch("https://api.otakugifs.xyz/gif?reaction=" + cat, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) })
         const d2 = await r2.json()
         if (d2?.url) return d2.url
-      } catch (e) { console.log("waifu.pics falló:", e.message) }
-
-      // 3. Intento: waifu.im
-      try {
-        const r3 = await fetch("https://api.waifu.im/search?included_tags=" + cat, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10000) })
-        const d3 = await r3.json()
-        if (d3?.images?.[0]?.url) return d3.images[0].url
-      } catch (e) { console.log("waifu.im falló:", e.message) }
+      } catch (e) { console.log("otakugifs falló:", e.message) }
 
       return null
     }
@@ -85,10 +81,10 @@ export default {
     try {
       await sock.sendMessage(jid, { react: { text: "✨", key: m.key } })
 
-      const gifUrl = await buscarGif(categoria)
-      if (!gifUrl) throw new Error("Sin gif en las 3 APIs")
+      const gifUrl = await buscarGif(comandoNombre)
+      if (!gifUrl) throw new Error("Sin gif")
 
-      console.log("GIF " + categoria + ":", gifUrl)
+      console.log("GIF " + comandoNombre + ":", gifUrl)
 
       const imgRes = await fetch(gifUrl, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) })
       if (!imgRes.ok) throw new Error("No se pudo bajar gif")
@@ -100,17 +96,11 @@ export default {
       else caption = "💫 *" + senderName + "* " + frase + " 💫\n\n✦ *" + comandoNombre.toUpperCase() + "* ✦\n👑 *GOGETA BOT*"
 
       const mentions = mentioned ? [mentioned] : []
-
-      // Si es gif, lo manda como video para que se mueva
-      if (gifUrl.endsWith(".gif")) {
-        await sock.sendMessage(jid, { video: buffer, gifPlayback: true, caption, mentions }, { quoted: m })
-      } else {
-        await sock.sendMessage(jid, { image: buffer, caption, mentions }, { quoted: m })
-      }
+      await sock.sendMessage(jid, { video: buffer, gifPlayback: true, caption, mentions }, { quoted: m })
 
     } catch (e) {
       console.log("Error reaccion " + comandoNombre + ":", e.message)
-      await sock.sendMessage(jid, { text: "❌ No encontré gif de *" + comandoNombre + "*, intenta de nuevo.\n\nError: " + e.message }, { quoted: m })
+      await sock.sendMessage(jid, { text: "❌ No encontré gif de *" + comandoNombre + "*, intenta de nuevo." }, { quoted: m })
     }
   }
 }
