@@ -4,12 +4,13 @@ import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
 import { handleWelcome } from "./events/welcome.js"
+import { OWNER_NUMBER, BOT_NUMBER, BOT_NAME, CREADOR, PREFIX, CANAL, PIXABAY_API_KEY } from "./config.js"
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-// 👇👇 PON TU NUMERO AQUI SIN + Y SIN ESPACIOS - Ej: 584241234567
-const NUMERO_PARA_VINCULAR = "639641354739"
+// 🤖 NÚMERO DEL BOT - el que se vincula con código de 8 dígitos
+const NUMERO_PARA_VINCULAR = BOT_NUMBER // 639641354739
 
 if (!fs.existsSync("./media")) fs.mkdirSync("./media", { recursive: true })
 if (!fs.existsSync("./sessions")) fs.mkdirSync("./sessions", { recursive: true })
@@ -58,7 +59,7 @@ async function procesarMensaje(sock, m) {
       ""
 
     if (!texto) return
-    if (!texto.startsWith(".")) return
+    if (!texto.startsWith(PREFIX)) return
 
     const args = texto.slice(1).trim().split(/ +/)
     const comandoNombre = args.shift().toLowerCase()
@@ -68,7 +69,7 @@ async function procesarMensaje(sock, m) {
     const jid = m.key.remoteJid
     const esGrupo = jid.endsWith("@g.us")
     const sender = m.key.participant || m.key.remoteJid
-    const numeroSender = sender.split("@")[0]
+    const numeroSender = sender.split("@")[0].replace(/[^0-9]/g, "")
 
     let metadata = null
     let isAdmin = false
@@ -84,12 +85,13 @@ async function procesarMensaje(sock, m) {
       } catch {}
     }
 
-    const isOwner = m.key.fromMe
+    // 👑 DUEÑO - tu número personal: +63 955 960 3767
+    const isOwner = m.key.fromMe || numeroSender === OWNER_NUMBER || sender.includes(OWNER_NUMBER)
 
-    console.log("📩 Comando: " + comandoNombre + " | De: " + numeroSender + " | Grupo: " + esGrupo)
+    console.log("📩 Comando: " + comandoNombre + " | De: " + numeroSender + " | Grupo: " + esGrupo + " | Owner: " + isOwner)
 
     if (cmd.category === "owner" && !isOwner) {
-      await sock.sendMessage(jid, { text: "❌ Este comando solo lo puede usar el dueño 👑" }, { quoted: m })
+      await sock.sendMessage(jid, { text: "❌ Este comando solo lo puede usar el dueño 👑\n\nDueño: +63 955 960 3767" }, { quoted: m })
       return
     }
 
@@ -107,9 +109,13 @@ async function procesarMensaje(sock, m) {
       isAdmin,
       isBotAdmin,
       metadata,
-      prefix: ".",
-      botName: "GOGETA BOT",
-      creador: "adánzx7"
+      prefix: PREFIX,
+      botName: BOT_NAME,
+      creador: CREADOR,
+      canal: CANAL,
+      pixabayKey: PIXABAY_API_KEY,
+      ownerNumber: OWNER_NUMBER,
+      botNumber: BOT_NUMBER
     })
 
   } catch (e) {
@@ -130,14 +136,14 @@ async function conectarBot() {
     },
     logger: pino({ level: "silent" }),
     printQRInTerminal: false,
-    browser: ["GOGETA BOT", "Chrome", "1.0.0"],
+    browser: [BOT_NAME, "Chrome", "1.0.0"],
     markOnlineOnConnect: true,
     syncFullHistory: false
   })
 
   sock.ev.on("creds.update", saveCreds)
 
-  // ===== CODIGO DE 8 DIGITOS =====
+  // ===== CODIGO DE 8 DIGITOS PARA EL BOT =====
   if (!sock.authState.creds.registered) {
     setTimeout(async () => {
       try {
@@ -145,10 +151,11 @@ async function conectarBot() {
         console.log("╔══════════════════════════════╗")
         console.log("║  🔑 TU CODIGO DE VINCULACION  ║")
         console.log("║                                ║")
+        console.log("║  🤖 Bot: 639641354739         ║")
         console.log("║  👉  " + code + "  👈  ║")
         console.log("║                                ║")
-        console.log("║  Ponlo en WhatsApp >          ║")
-        console.log("║  Dispositivos vinculados >    ║")
+        console.log("║  Ponlo en WhatsApp del BOT >   ║")
+        console.log("║  Dispositivos vinculados >     ║")
         console.log("║  Vincular con numero          ║")
         console.log("╚══════════════════════════════╝")
       } catch (e) {
@@ -173,8 +180,10 @@ async function conectarBot() {
 
     if (connection === "open") {
       console.log("╔════════════════════════════╗")
-      console.log("║  ⚡ GOGETA BOT CONECTADO ⚡  ║")
-      console.log("║  👑 Creador: adánzx7       ║")
+      console.log("║  ⚡ " + BOT_NAME + " CONECTADO ⚡  ║")
+      console.log("║  🤖 Bot: 639641354739       ║")
+      console.log("║  👑 Dueño: +63 955 960 3767  ║")
+      console.log("║  👑 Creador: " + CREADOR + "       ║")
       console.log("║  🔵 SSJ BLUE MODE          ║")
       console.log("╚════════════════════════════╝")
       console.log("✅ Bot listo. Escribe .menu")

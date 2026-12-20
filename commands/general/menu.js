@@ -18,7 +18,8 @@ export default {
   async execute(sock, m, { comandos }) {
     const jid = m.key.remoteJid
     const nombre = m.pushName || "Usuario"
-    const CANAL = "https://whatsapp.com/channel/0029Vb7OVMwJf05bKntqZx1G"
+    
+   import { CANAL, CREADOR, BOT_NAME } from "../../config.js"
 
     const hora = new Date().toLocaleTimeString("es-VE", { timeZone: "America/Caracas", hour: "2-digit", minute: "2-digit", hour12: true })
     const fecha = new Date().toLocaleDateString("es-VE", { timeZone: "America/Caracas", day: "2-digit", month: "long", year: "numeric" })
