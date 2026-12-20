@@ -18,16 +18,15 @@ export default {
 
       let encontradas = []
 
-      // 1. Danbooru - MEJOR para anime (Gogeta, Goku, etc)
+      // 1. Danbooru - para anime
       try {
         const tag = busqueda.toLowerCase().replace(/ /g, "_")
         const res = await fetch("https://danbooru.donmai.us/posts.json?tags=" + encodeURIComponent(tag) + "&limit=20&random=true", {
-          headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" }
+          headers: { "User-Agent": "Mozilla/5.0" }
         })
         const posts = await res.json()
         if (Array.isArray(posts)) {
           for (const p of posts) {
-            // Usar large_file_url que es el que SI deja descargar, file_url a veces bloquea
             if (p.large_file_url) encontradas.push(p.large_file_url)
             else if (p.file_url) encontradas.push(p.file_url)
             else if (p.preview_file_url) encontradas.push(p.preview_file_url)
@@ -36,25 +35,21 @@ export default {
         console.log("Danbooru encontro:", encontradas.length)
       } catch (e) { console.log("Error Danbooru:", e.message) }
 
-      // 2. Openverse - para cosas generales
+      // 2. Openverse
       if (encontradas.length < 10) {
         try {
           const res2 = await fetch("https://api.openverse.org/v1/images/?q=" + encodeURIComponent(busqueda) + "&page_size=20", {
             headers: { "User-Agent": "Mozilla/5.0" }
           })
           const text = await res2.text()
-          // Si viene HTML en vez de JSON, lo salto, no rompo el comando
           if (text.trim().startsWith("{")) {
             const data = JSON.parse(text)
-            if (data.results) {
-              for (const r of data.results) if (r.url) encontradas.push(r.url)
-            }
+            if (data.results) for (const r of data.results) if (r.url) encontradas.push(r.url)
           }
-          console.log("Openverse total:", encontradas.length)
-        } catch (e) { console.log("Error Openverse:", e.message) }
+        } catch {}
       }
 
-      // 3. Wikimedia - para cosas reales como pianos
+      // 3. Wikimedia
       if (encontradas.length < 10) {
         try {
           const res3 = await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=" + encodeURIComponent(busqueda) + "&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url&iiurlwidth=800&origin=*")
@@ -68,7 +63,7 @@ export default {
       }
 
       encontradas = [...new Set(encontradas)].filter(u => u.startsWith("https://")).slice(0, 10)
-      console.log("Total final para enviar:", encontradas.length)
+      console.log("Total final:", encontradas.length)
 
       if (encontradas.length === 0) {
         await sock.sendMessage(jid, { text: "❌ No encontré imágenes de *" + busqueda + "*." }, { quoted: m })
@@ -79,16 +74,21 @@ export default {
 
       let enviadas = 0
       for (let i = 0; i < encontradas.length; i++) {
+        const original = encontradas[i]
+        // 👇 PROXY: si es de Danbooru (que da 403), pasarlo por wsrv.nl
+        let urlParaDescargar = original
+        if (original.includes("cdn.donmai.us")) {
+          // wsrv.nl baja la foto por ti y te la entrega sin 403
+          urlParaDescargar = "https://wsrv.nl/?url=" + original.replace("https://", "") + "&output=jpg"
+        }
+
         try {
-          console.log("Descargando pin " + i + ": " + encontradas[i].slice(0, 80))
-          const imgRes = await fetch(encontradas[i], {
-            headers: {
-              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-              "Referer": "https://danbooru.donmai.us/"
-            },
+          console.log("Descargando pin " + i + " via proxy: " + urlParaDescargar.slice(0, 90))
+          const imgRes = await fetch(urlParaDescargar, {
+            headers: { "User-Agent": "Mozilla/5.0" },
             signal: AbortSignal.timeout(20000)
           })
-          console.log("Status pin " + i + ":", imgRes.status, "Tipo:", imgRes.headers.get("content-type"))
+          console.log("Status pin " + i + ":", imgRes.status)
           if (!imgRes.ok) continue
           const buffer = Buffer.from(await imgRes.arrayBuffer())
           console.log("Tamaño pin " + i + ":", buffer.length)
@@ -108,7 +108,7 @@ export default {
 
       console.log("Enviadas:", enviadas)
       if (enviadas === 0) {
-        await sock.sendMessage(jid, { text: "❌ Encontré los links pero WhatsApp no me dejó descargar las fotos. Intenta de nuevo con *.pin goku*" }, { quoted: m })
+        await sock.sendMessage(jid, { text: "❌ No pude descargar las fotos, intenta de nuevo." }, { quoted: m })
         return
       }
 

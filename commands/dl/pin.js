@@ -2,7 +2,7 @@ export default {
   name: "pin",
   alias: ["pinterest", "pinterestimg"],
   category: "dl",
-  desc: "Busca 10 imágenes",
+  desc: "Busca 10 imágenes y las envía en álbum",
   async execute(sock, m, { args }) {
     try {
       const jid = m.key.remoteJid
@@ -14,110 +14,134 @@ export default {
       }
 
       await sock.sendMessage(jid, { react: { text: "📌", key: m.key } })
-      await sock.sendMessage(jid, { text: "🔍 Buscando * " + busqueda + "*..." }, { quoted: m })
+      await sock.sendMessage(jid, { text: `🔍 Buscando *${busqueda}*...` }, { quoted: m })
+
+      const headersApi = {
+        "User-Agent": "GogetaBot/4.5.0 (WhatsApp Bot; Node.js)"
+      }
 
       let encontradas = []
 
-      // 1. Danbooru - para anime
+      // 1. Danbooru (Anime) - Solo imágenes seguras (g / s)
       try {
-        const tag = busqueda.toLowerCase().replace(/ /g, "_")
-        const res = await fetch("https://danbooru.donmai.us/posts.json?tags=" + encodeURIComponent(tag) + "&limit=20&random=true", {
-          headers: { "User-Agent": "Mozilla/5.0" }
-        })
-        const posts = await res.json()
-        if (Array.isArray(posts)) {
-          for (const p of posts) {
-            if (p.large_file_url) encontradas.push(p.large_file_url)
-            else if (p.file_url) encontradas.push(p.file_url)
-            else if (p.preview_file_url) encontradas.push(p.preview_file_url)
+        const tag = busqueda.toLowerCase().replace(/\s+/g, "_")
+        const urlDanbooru = `https://donmai.us{encodeURIComponent(tag)}+rating:g,s&limit=20&random=true`
+        const res = await fetch(urlDanbooru, { headers: headersApi })
+        
+        if (res.ok) {
+          const posts = await res.json()
+          if (Array.isArray(posts)) {
+            for (const p of posts) {
+              if (p.file_ext === "mp4" || p.file_ext === "zip") continue
+              const imgUrl = p.large_file_url || p.file_url
+              if (imgUrl) encontradas.push(imgUrl)
+            }
           }
         }
-        console.log("Danbooru encontro:", encontradas.length)
-      } catch (e) { console.log("Error Danbooru:", e.message) }
-
-      // 2. Openverse
-      if (encontradas.length < 10) {
-        try {
-          const res2 = await fetch("https://api.openverse.org/v1/images/?q=" + encodeURIComponent(busqueda) + "&page_size=20", {
-            headers: { "User-Agent": "Mozilla/5.0" }
-          })
-          const text = await res2.text()
-          if (text.trim().startsWith("{")) {
-            const data = JSON.parse(text)
-            if (data.results) for (const r of data.results) if (r.url) encontradas.push(r.url)
-          }
-        } catch {}
+      } catch (e) {
+        console.log("Error Danbooru:", e.message)
       }
 
-      // 3. Wikimedia
+      // 2. Openverse (Respaldo general)
       if (encontradas.length < 10) {
         try {
-          const res3 = await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=" + encodeURIComponent(busqueda) + "&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url&iiurlwidth=800&origin=*")
-          const data3 = await res3.json()
-          const pages = data3.query?.pages || {}
-          for (const key in pages) {
-            const url = pages[key].imageinfo?.[0]?.thumburl || pages[key].imageinfo?.[0]?.url
-            if (url) encontradas.push(url)
+          const urlOpenverse = `https://openverse.org{encodeURIComponent(busqueda)}&page_size=20&mature=false`
+          const res2 = await fetch(urlOpenverse, { headers: headersApi })
+          
+          if (res2.ok) {
+            const data = await res2.json()
+            if (Array.isArray(data.results)) {
+              for (const r of data.results) {
+                if (r.url && !r.url.endsWith(".svg")) {
+                  encontradas.push(r.url)
+                }
+              }
+            }
           }
-        } catch {}
+        } catch (e) {
+          console.log("Error Openverse:", e.message)
+        }
       }
 
-      encontradas = [...new Set(encontradas)].filter(u => u.startsWith("https://")).slice(0, 10)
-      console.log("Total final:", encontradas.length)
+      // 3. Wikimedia Commons (Respaldo)
+      if (encontradas.length < 10) {
+        try {
+          const urlWiki = `https://wikimedia.org{encodeURIComponent(busqueda)}&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url&iiurlwidth=800&origin=*`
+          const res3 = await fetch(urlWiki, { headers: headersApi })
+          
+          if (res3.ok) {
+            const data3 = await res3.json()
+            const pages = data3.query?.pages || {}
+            for (const key in pages) {
+              const url = pages[key].imageinfo?.[0]?.thumburl || pages[key].imageinfo?.[0]?.url
+              if (url && !url.endsWith(".svg")) {
+                encontradas.push(url)
+              }
+            }
+          }
+        } catch (e) {
+          console.log("Error Wikimedia:", e.message)
+        }
+      }
+
+      encontradas = [...new Set(encontradas)]
+        .filter(u => typeof u === "string" && u.startsWith("https://"))
+        .slice(0, 10)
 
       if (encontradas.length === 0) {
-        await sock.sendMessage(jid, { text: "❌ No encontré imágenes de *" + busqueda + "*." }, { quoted: m })
+        await sock.sendMessage(jid, { text: `❌ No encontré imágenes de *${busqueda}*.` }, { quoted: m })
         return
       }
 
-      await sock.sendMessage(jid, { text: "📌 Encontré " + encontradas.length + " imágenes de *" + busqueda + "*, te las mando..." }, { quoted: m })
+      // Descargar todas las imágenes en paralelo para armar el álbum rápido
+      const descargas = await Promise.all(
+        encontradas.map(async (original) => {
+          try {
+            const urlProxy = `https://wsrv.nl{encodeURIComponent(original)}&output=jpg&q=85`
+            const imgRes = await fetch(urlProxy, {
+              headers: headersApi,
+              signal: AbortSignal.timeout(15000)
+            })
+            if (!imgRes.ok) return null
+            const buffer = Buffer.from(await imgRes.arrayBuffer())
+            return buffer.length >= 5000 ? buffer : null
+          } catch {
+            return null
+          }
+        })
+      )
 
-      let enviadas = 0
-      for (let i = 0; i < encontradas.length; i++) {
-        const original = encontradas[i]
-        // 👇 PROXY: si es de Danbooru (que da 403), pasarlo por wsrv.nl
-        let urlParaDescargar = original
-        if (original.includes("cdn.donmai.us")) {
-          // wsrv.nl baja la foto por ti y te la entrega sin 403
-          urlParaDescargar = "https://wsrv.nl/?url=" + original.replace("https://", "") + "&output=jpg"
-        }
+      const buffersValidos = descargas.filter(Boolean)
 
-        try {
-          console.log("Descargando pin " + i + " via proxy: " + urlParaDescargar.slice(0, 90))
-          const imgRes = await fetch(urlParaDescargar, {
-            headers: { "User-Agent": "Mozilla/5.0" },
-            signal: AbortSignal.timeout(20000)
-          })
-          console.log("Status pin " + i + ":", imgRes.status)
-          if (!imgRes.ok) continue
-          const buffer = Buffer.from(await imgRes.arrayBuffer())
-          console.log("Tamaño pin " + i + ":", buffer.length)
-          if (buffer.length < 5000) continue
-
-          await sock.sendMessage(jid, {
-            image: buffer,
-            caption: i === 0 ? "📌 *" + busqueda + "*\n📷 Imagen " + (i + 1) + "/" + encontradas.length + "\n\n👑 *GOGETA BOT*" : "📷 Imagen " + (i + 1) + "/" + encontradas.length
-          }, { quoted: m })
-
-          enviadas++
-          await new Promise(r => setTimeout(r, 700))
-        } catch (e) {
-          console.log("Error mandando pin " + i + ":", e.message)
-        }
-      }
-
-      console.log("Enviadas:", enviadas)
-      if (enviadas === 0) {
-        await sock.sendMessage(jid, { text: "❌ No pude descargar las fotos, intenta de nuevo." }, { quoted: m })
+      if (buffersValidos.length === 0) {
+        await sock.sendMessage(jid, { text: "❌ No pude descargar las imágenes, intenta de nuevo." }, { quoted: m })
         return
       }
 
-      await sock.sendMessage(jid, { text: "✅ Listo! Te mandé " + enviadas + " imágenes de *" + busqueda + "* 📌" }, { quoted: m })
+      // Preparar estructura del álbum (solo la primera lleva caption)
+      const mediaAlbum = buffersValidos.map((buffer, index) => ({
+        image: buffer,
+        ...(index === 0 && {
+          caption: `📌 *Resultados para:* ${busqueda}\n📷 *Total:* ${buffersValidos.length} imágenes\n\n👑 *GOGETA BOT*`
+        })
+      }))
+
+      // Enviar como álbum si está disponible en tu versión de Baileys
+      if (typeof sock.sendAlbumMessage === "function" && mediaAlbum.length > 1) {
+        await sock.sendAlbumMessage(jid, mediaAlbum, { quoted: m })
+      } else {
+        // Respaldo individual si solo hay 1 imagen o sendAlbumMessage no existe
+        for (let i = 0; i < mediaAlbum.length; i++) {
+          await sock.sendMessage(jid, mediaAlbum[i], { quoted: m })
+          await new Promise(r => setTimeout(r, 600))
+        }
+      }
+
       await sock.sendMessage(jid, { react: { text: "✅", key: m.key } })
 
     } catch (e) {
-      console.log("Error pin:", e)
-      await sock.sendMessage(m.key.remoteJid, { text: "❌ Error buscando. Intenta de nuevo." }, { quoted: m })
+      console.log("Error general pin:", e)
+      await sock.sendMessage(m.key.remoteJid, { text: "❌ Error al buscar o enviar el álbum." }, { quoted: m })
     }
   }
 }
