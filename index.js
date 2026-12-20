@@ -3,11 +3,13 @@ import pino from "pino"
 import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
-import qrcode from "qrcode-terminal"
 import { handleWelcome } from "./events/welcome.js"
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
+
+// 👇👇 PON TU NUMERO AQUI SIN + Y SIN ESPACIOS - Ej: 584241234567
+const NUMERO_PARA_VINCULAR = "639641354739"
 
 if (!fs.existsSync("./media")) fs.mkdirSync("./media", { recursive: true })
 if (!fs.existsSync("./sessions")) fs.mkdirSync("./sessions", { recursive: true })
@@ -135,13 +137,28 @@ async function conectarBot() {
 
   sock.ev.on("creds.update", saveCreds)
 
-  sock.ev.on("connection.update", async (update) => {
-    const { connection, lastDisconnect, qr } = update
+  // ===== CODIGO DE 8 DIGITOS =====
+  if (!sock.authState.creds.registered) {
+    setTimeout(async () => {
+      try {
+        const code = await sock.requestPairingCode(NUMERO_PARA_VINCULAR)
+        console.log("╔══════════════════════════════╗")
+        console.log("║  🔑 TU CODIGO DE VINCULACION  ║")
+        console.log("║                                ║")
+        console.log("║  👉  " + code + "  👈  ║")
+        console.log("║                                ║")
+        console.log("║  Ponlo en WhatsApp >          ║")
+        console.log("║  Dispositivos vinculados >    ║")
+        console.log("║  Vincular con numero          ║")
+        console.log("╚══════════════════════════════╝")
+      } catch (e) {
+        console.log("❌ Error pidiendo codigo:", e.message)
+      }
+    }, 3000)
+  }
 
-    if (qr) {
-      console.log("📱 ESCANEA EL QR:")
-      qrcode.generate(qr, { small: true })
-    }
+  sock.ev.on("connection.update", async (update) => {
+    const { connection, lastDisconnect } = update
 
     if (connection === "close") {
       const code = lastDisconnect?.error?.output?.statusCode
@@ -150,7 +167,7 @@ async function conectarBot() {
       if (debeReconectar) {
         setTimeout(() => conectarBot(), 3000)
       } else {
-        console.log("❌ Sesión cerrada. Borra ./sessions/main y vuelve a escanear.")
+        console.log("❌ Sesión cerrada. Borra ./sessions/main y vuelve a vincular con codigo.")
       }
     }
 
