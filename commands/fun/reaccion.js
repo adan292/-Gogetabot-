@@ -55,31 +55,48 @@ export default {
     const accion = textos[comandoNombre] || ["hace"]
     const frase = accion[Math.floor(Math.random() * accion.length)]
 
+    async function buscarGif(cat) {
+      // 1. TENOR - el que sí funciona en hosting, busca "anime hug", "anime happy", etc.
+      try {
+        const q = encodeURIComponent("anime " + cat)
+        const r = await fetch("https://g.tenor.com/v1/search?q=" + q + "&key=LIVDSRZULELA&limit=8&media_filter=gif", { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) })
+        const d = await r.json()
+        if (d?.results?.length > 0) {
+          const pick = d.results[Math.floor(Math.random() * d.results.length)]
+          const url = pick?.media_formats?.gif?.url || pick?.media_formats?.tinygif?.url || pick?.url
+          if (url) return url
+        }
+      } catch (e) { console.log("Tenor falló:", e.message) }
+
+      // 2. OT AKU GIFS - directo, sin JSON raro
+      try {
+        const r2 = await fetch("https://api.otakugifs.xyz/gif?reaction=" + cat, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) })
+        const d2 = await r2.json()
+        if (d2?.url) return d2.url
+      } catch (e) { console.log("otakugifs falló:", e.message) }
+
+      return null
+    }
+
     try {
       await sock.sendMessage(jid, { react: { text: "✨", key: m.key } })
 
-      // Buscar en Tenor
-      const q = encodeURIComponent("anime " + comandoNombre)
-      const r = await fetch("https://g.tenor.com/v1/search?q=" + q + "&key=LIVDSRZULELA&limit=10&media_filter=gif", { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) })
-      const d = await r.json()
-      if (!d?.results?.length) throw new Error("Sin resultados")
-
-      const pick = d.results[Math.floor(Math.random() * d.results.length)]
-      // 👇 GIF chiquito pero que WhatsApp sí puede bajar
-      const gifUrl = pick?.media_formats?.tinygif?.url || pick?.media_formats?.gif?.url || pick?.url
-      if (!gifUrl) throw new Error("Sin URL")
+      const gifUrl = await buscarGif(comandoNombre)
+      if (!gifUrl) throw new Error("Sin gif")
 
       console.log("GIF " + comandoNombre + ":", gifUrl)
+
+      const imgRes = await fetch(gifUrl, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) })
+      if (!imgRes.ok) throw new Error("No se pudo bajar gif")
+      const buffer = Buffer.from(await imgRes.arrayBuffer())
+      if (buffer.length < 3000) throw new Error("Gif muy pequeño")
 
       let caption = ""
       if (objetivo) caption = "💫 *" + senderName + "* " + frase + " " + objetivo + " 💫\n\n✦ *" + comandoNombre.toUpperCase() + "* ✦\n👑 *GOGETA BOT*"
       else caption = "💫 *" + senderName + "* " + frase + " 💫\n\n✦ *" + comandoNombre.toUpperCase() + "* ✦\n👑 *GOGETA BOT*"
 
       const mentions = mentioned ? [mentioned] : []
-
-      // 👇 ARREGLO: mandar por URL directo, NO por buffer
-      // Así WhatsApp lo descarga desde Tenor, no desde el bot
-      await sock.sendMessage(jid, { video: { url: gifUrl }, gifPlayback: true, caption, mentions, fileName: comandoNombre + ".mp4" }, { quoted: m })
+      await sock.sendMessage(jid, { video: buffer, gifPlayback: true, caption, mentions }, { quoted: m })
 
     } catch (e) {
       console.log("Error reaccion " + comandoNombre + ":", e.message)
