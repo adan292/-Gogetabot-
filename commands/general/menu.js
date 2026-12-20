@@ -10,6 +10,9 @@ export default {
     const jid = m.key.remoteJid
     const nombre = m.pushName || "Usuario"
 
+    // 👇 TU CANAL
+    const CANAL = "https://whatsapp.com/channel/0029Vb7OVMwJf05bKntqZx1G"
+
     const hora = new Date().toLocaleTimeString("es-VE", { timeZone: "America/Caracas", hour: "2-digit", minute: "2-digit", hour12: true })
     const fecha = new Date().toLocaleDateString("es-VE", { timeZone: "America/Caracas", day: "2-digit", month: "long", year: "numeric" })
     const horaNum = parseInt(new Date().toLocaleString("es-VE", { timeZone: "America/Caracas", hour: "numeric", hour12: false }).split(",")[1] || "12")
@@ -32,12 +35,12 @@ export default {
       grupo: "👥",
       fun: "🎮",
       descargas: "📥",
+      dl: "📥",
       admin: "🛡️",
       owner: "👑",
       otros: "✨"
     }
 
-    // Lista en 2 columnas estilo preview
     let lista = ""
     for (const cat of Object.keys(categorias)) {
       const icono = iconos[cat] || "✨"
@@ -82,9 +85,9 @@ export default {
       "   👑 *BY adánzx7* 👑\n" +
       "   💥 *FUSIÓN PERFECTA* 💥\n" +
       "✦・━━━━━━━━━━━━━━━・✦\n" +
+      "👇 *Dale al botón para unirte al canal* 👇\n" +
       "> Dale con todo, guerrero 🔥"
 
-    // Banner SIN EDITAR - tal cual está el archivo
     try {
       const rutaBanner = path.resolve("./media/banner.jpg")
       const rutaPing = path.resolve("./media/ping.jpg")
@@ -99,10 +102,33 @@ export default {
         buffer = Buffer.from(await res.arrayBuffer())
       }
 
-      await sock.sendMessage(jid, { image: buffer, caption: texto }, { quoted: m })
+      // 👇 MENSAJE CON IMAGEN + BOTON QUE LLEVA AL CANAL
+      await sock.sendMessage(jid, {
+        image: buffer,
+        caption: texto,
+        footer: "GOGETA BOT - By adánzx7 👑",
+        templateButtons: [
+          {
+            index: 1,
+            urlButton: {
+              displayText: "📢 UNIRSE AL CANAL",
+              url: CANAL
+            }
+          },
+          {
+            index: 2,
+            quickReplyButton: {
+              displayText: "⚡ VER COMANDOS",
+              id: ".menu"
+            }
+          }
+        ]
+      }, { quoted: m })
+
     } catch (e) {
       console.log("Banner menu falló:", e.message)
-      await sock.sendMessage(jid, { text: texto }, { quoted: m })
+      // Si el botón falla, manda el menú normal con el link
+      await sock.sendMessage(jid, { text: texto + "\n\n📢 CANAL: " + CANAL }, { quoted: m })
     }
   }
 }
