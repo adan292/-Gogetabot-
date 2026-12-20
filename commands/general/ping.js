@@ -19,23 +19,23 @@ export default {
       const total = Object.values(c.times).reduce((a, b) => a + b, 0)
       return ((total - c.times.idle) / total * 100)
     })
-    const cpuPromedio = (cpuUso.reduce((a, b) => a + b, 0) / cpuUso.length).toFixed(1)
+    const cpuPromedio = parseFloat((cpuUso.reduce((a, b) => a + b, 0) / cpuUso.length).toFixed(1))
 
-    const ramTotal = (os.totalmem() / 1024 / 1024 / 1024).toFixed(2)
-    const ramLibre = (os.freemem() / 1024 / 1024 / 1024).toFixed(2)
-    const ramUsada = (ramTotal - ramLibre).toFixed(2)
-    const ramPorcentaje = ((ramUsada / ramTotal) * 100).toFixed(1)
+    const ramTotal = parseFloat((os.totalmem() / 1024 / 1024 / 1024).toFixed(2))
+    const ramLibre = parseFloat((os.freemem() / 1024 / 1024 / 1024).toFixed(2))
+    const ramUsada = parseFloat((ramTotal - ramLibre).toFixed(2))
+    const ramPorcentaje = parseFloat(((ramUsada / ramTotal) * 100).toFixed(1))
 
-    let discoTotal = "N/A", discoLibre = "N/A", discoUsado = "N/A", discoPorcentaje = "0"
+    let discoTotal = 0, discoLibre = 0, discoUsado = 0, discoPorcentaje = 0
     try {
       const stats = fs.statfsSync("./")
       const total = stats.blocks * stats.bsize
       const libre = stats.bfree * stats.bsize
       const usado = total - libre
-      discoTotal = (total / 1024 / 1024 / 1024).toFixed(2)
-      discoLibre = (libre / 1024 / 1024 / 1024).toFixed(2)
-      discoUsado = (usado / 1024 / 1024 / 1024).toFixed(2)
-      discoPorcentaje = ((usado / total) * 100).toFixed(1)
+      discoTotal = parseFloat((total / 1024 / 1024 / 1024).toFixed(2))
+      discoLibre = parseFloat((libre / 1024 / 1024 / 1024).toFixed(2))
+      discoUsado = parseFloat((usado / 1024 / 1024 / 1024).toFixed(2))
+      discoPorcentaje = parseFloat(((usado / total) * 100).toFixed(1))
     } catch {}
 
     const uptimeSeg = os.uptime()
@@ -72,127 +72,165 @@ export default {
 
     try {
       const img = await loadImage(bufferOriginal)
-      const W = 1080, H = 1080
+      const W = 1080, H = 1420
       const canvas = createCanvas(W, H)
       const ctx = canvas.getContext("2d")
 
-      // Foto de fondo
+      // Fondo
       ctx.drawImage(img, 0, 0, W, H)
-
-      // Oscurecer todo un poco
       ctx.fillStyle = "rgba(0,0,0,0.35)"
       ctx.fillRect(0, 0, W, H)
 
-      // ===== PANEL CENTRAL =====
-      const panelX = 50, panelY = 150, panelW = 980, panelH = 780
-      ctx.fillStyle = "rgba(0,0,0,0.78)"
-      ctx.beginPath()
-      ctx.roundRect(panelX, panelY, panelW, panelH, 30)
-      ctx.fill()
-
-      // Borde azul brillante
+      // Borde exterior azul
       ctx.strokeStyle = "#00BFFF"
-      ctx.lineWidth = 4
-      ctx.beginPath()
-      ctx.roundRect(panelX, panelY, panelW, panelH, 30)
-      ctx.stroke()
+      ctx.lineWidth = 6
+      ctx.strokeRect(8, 8, W - 16, H - 16)
 
-      // Borde interior dorado fino
-      ctx.strokeStyle = "rgba(255,215,0,0.6)"
-      ctx.lineWidth = 1.5
-      ctx.beginPath()
-      ctx.roundRect(panelX + 10, panelY + 10, panelW - 20, panelH - 20, 24)
-      ctx.stroke()
-
-      // ===== TÍTULO =====
+      // ===== HEADER =====
       ctx.textAlign = "center"
-      ctx.fillStyle = "#00BFFF"
-      ctx.font = "900 52px Sans"
+      ctx.shadowColor = "#00BFFF"
+      ctx.shadowBlur = 20
+      ctx.fillStyle = "#FFFFFF"
+      ctx.font = "900 58px Sans"
       ctx.fillText("⚡ GOGETA BOT ⚡", W / 2, 95)
+      ctx.shadowBlur = 0
+      ctx.fillStyle = "#00BFFF"
+      ctx.font = "900 32px Sans"
+      ctx.fillText("🔵  SSJ BLUE MODE  🔵", W / 2, 140)
 
-      ctx.fillStyle = "#FFD700"
-      ctx.font = "bold 26px Sans"
-      ctx.fillText("—  SSJ BLUE MODE  —", W / 2, 132)
-
-      // ===== DATOS =====
-      ctx.textAlign = "left"
-      let y = 230
-
-      function titulo(texto, color) {
-        ctx.fillStyle = color
-        ctx.font = "900 30px Sans"
-        ctx.fillText(texto, 90, y)
-        y += 38
-      }
-      function dato(texto) {
-        ctx.fillStyle = "#FFFFFF"
-        ctx.font = "28px Sans"
-        ctx.fillText(texto, 90, y)
-        y += 38
-      }
-      function barra(porcentaje, color) {
-        const bx = 90, bw = 900, bh = 12
-        ctx.fillStyle = "rgba(255,255,255,0.15)"
+      // Helper para cajitas como el preview
+      function caja(y, h, bordeColor) {
+        ctx.fillStyle = "rgba(0,0,0,0.78)"
         ctx.beginPath()
-        ctx.roundRect(bx, y, bw, bh, 6)
+        ctx.roundRect(50, y, 980, h, 22)
         ctx.fill()
-        ctx.fillStyle = color
+        ctx.strokeStyle = bordeColor
+        ctx.lineWidth = 2.5
         ctx.beginPath()
-        ctx.roundRect(bx, y, bw * (porcentaje / 100), bh, 6)
-        ctx.fill()
-        y += 30
-      }
-      function separador() {
-        ctx.strokeStyle = "rgba(255,255,255,0.12)"
-        ctx.lineWidth = 1
-        ctx.beginPath()
-        ctx.moveTo(90, y)
-        ctx.lineTo(990, y)
+        ctx.roundRect(50, y, 980, h, 22)
         ctx.stroke()
-        y += 28
+        return y
+      }
+      function barra(x, y, w, porcentaje, color) {
+        ctx.fillStyle = "rgba(255,255,255,0.18)"
+        ctx.beginPath()
+        ctx.roundRect(x, y, w, 16, 8)
+        ctx.fill()
+        ctx.fillStyle = color
+        if (porcentaje > 0) {
+          ctx.beginPath()
+          ctx.roundRect(x, y, w * Math.min(porcentaje, 100) / 100, 16, 8)
+          ctx.fill()
+        }
       }
 
-      // Velocidad
-      titulo("🏓  VELOCIDAD", "#00FF7F")
-      dato("Ping: " + ping + " ms  •  " + estado)
-      dato("Hora: " + hora + "  🇻🇪  •  Uptime: " + uptime)
-      separador()
+      ctx.textAlign = "left"
 
-      // CPU
-      titulo("🖥️  CPU", "#00BFFF")
-      dato(cpuModelo)
-      dato("Núcleos: " + cpuNucleos + "  •  Uso: " + cpuPromedio + "%")
-      barra(cpuPromedio, "#00BFFF")
-      separador()
-
-      // RAM
-      titulo("🧠  RAM", "#FF69B4")
-      dato("Usada: " + ramUsada + " GB  /  Total: " + ramTotal + " GB")
-      dato("Libre: " + ramLibre + " GB  •  " + ramPorcentaje + "%")
-      barra(ramPorcentaje, "#FF69B4")
-      separador()
-
-      // Disco
-      titulo("💾  ALMACENAMIENTO", "#FFD700")
-      dato("Usado: " + discoUsado + " GB  /  Total: " + discoTotal + " GB")
-      dato("Libre: " + discoLibre + " GB  •  " + discoPorcentaje + "%")
-      barra(discoPorcentaje, "#FFD700")
-      separador()
-
-      // Sistema
-      ctx.fillStyle = "#AAAAAA"
+      // ===== VELOCIDAD =====
+      let y = 175
+      caja(y, 150, "#00FF7F")
+      ctx.fillStyle = "#00FF7F"
+      ctx.font = "900 30px Sans"
+      ctx.fillText("🏓  VELOCIDAD", 90, y + 42)
+      ctx.fillStyle = "#FFFFFF"
+      ctx.font = "bold 38px Sans"
+      ctx.fillText(ping + " ms", 90, y + 92)
+      ctx.fillStyle = "#00FF7F"
+      ctx.font = "bold 28px Sans"
+      ctx.fillText("•  " + estado, 280, y + 92)
+      ctx.fillStyle = "rgba(255,255,255,0.75)"
       ctx.font = "24px Sans"
-      ctx.fillText("⚙️  " + plataforma + "  •  Node " + nodeVersion + "  •  Bot: " + procesoMemoria, 90, y)
-      y += 40
+      ctx.fillText("⏱️ Uptime: " + uptime + "  •  🕒 " + hora + "  🇻🇪", 90, y + 130)
+
+      // ===== CPU =====
+      y = 350
+      caja(y, 165, "#00BFFF")
+      ctx.fillStyle = "#00BFFF"
+      ctx.font = "900 30px Sans"
+      ctx.fillText("🖥️  CPU", 90, y + 42)
+      ctx.fillStyle = "#FFFFFF"
+      ctx.font = "28px Sans"
+      ctx.fillText(cpuModelo, 90, y + 78)
+      ctx.fillStyle = "#00BFFF"
+      ctx.font = "bold 30px Sans"
+      ctx.fillText(cpuPromedio + "%", 90, y + 118)
+      ctx.fillStyle = "rgba(255,255,255,0.8)"
+      ctx.font = "24px Sans"
+      ctx.fillText(cpuNucleos + " núcleos  •  Uso total", 230, y + 118)
+      barra(90, y + 135, 900, cpuPromedio, "#00BFFF")
+
+      // ===== RAM =====
+      y = 540
+      caja(y, 165, "#FF69B4")
+      ctx.fillStyle = "#FF69B4"
+      ctx.font = "900 30px Sans"
+      ctx.fillText("🧠  RAM", 90, y + 42)
+      ctx.fillStyle = "#FFFFFF"
+      ctx.font = "28px Sans"
+      ctx.fillText("Usada: " + ramUsada + " GB  /  Total: " + ramTotal + " GB", 90, y + 78)
+      ctx.fillStyle = "#FF69B4"
+      ctx.font = "bold 30px Sans"
+      ctx.fillText(ramPorcentaje + "%", 90, y + 118)
+      ctx.fillStyle = "rgba(255,255,255,0.8)"
+      ctx.font = "24px Sans"
+      ctx.fillText("Libre: " + ramLibre + " GB  •  Bot: " + procesoMemoria, 230, y + 118)
+      barra(90, y + 135, 900, ramPorcentaje, "#FF69B4")
+
+      // ===== DISCO =====
+      y = 730
+      caja(y, 165, "#FFD700")
+      ctx.fillStyle = "#FFD700"
+      ctx.font = "900 30px Sans"
+      ctx.fillText("💾  ALMACENAMIENTO", 90, y + 42)
+      ctx.fillStyle = "#FFFFFF"
+      ctx.font = "28px Sans"
+      ctx.fillText("Usado: " + discoUsado + " GB  /  Total: " + discoTotal + " GB", 90, y + 78)
+      ctx.fillStyle = "#FFD700"
+      ctx.font = "bold 30px Sans"
+      ctx.fillText(discoPorcentaje + "%", 90, y + 118)
+      ctx.fillStyle = "rgba(255,255,255,0.8)"
+      ctx.font = "24px Sans"
+      ctx.fillText("Libre: " + discoLibre + " GB  •  " + plataforma, 230, y + 118)
+      barra(90, y + 135, 900, discoPorcentaje, "#FFD700")
+
+      // ===== SISTEMA =====
+      y = 920
+      caja(y, 120, "rgba(255,255,255,0.3)")
+      ctx.fillStyle = "#AAAAAA"
+      ctx.font = "900 26px Sans"
+      ctx.fillText("⚙️  SISTEMA", 90, y + 42)
+      ctx.fillStyle = "#FFFFFF"
+      ctx.font = "26px Sans"
+      ctx.fillText(plataforma + "  •  Node " + nodeVersion + "  •  Bot: " + procesoMemoria, 90, y + 82)
 
       // ===== FOOTER =====
       ctx.textAlign = "center"
+      ctx.fillStyle = "rgba(0,0,0,0.75)"
+      ctx.beginPath()
+      ctx.roundRect(50, 1080, 980, 110, 22)
+      ctx.fill()
+      ctx.strokeStyle = "#FFD700"
+      ctx.lineWidth = 2
+      ctx.beginPath()
+      ctx.roundRect(50, 1080, 980, 110, 22)
+      ctx.stroke()
+
       ctx.fillStyle = "#FFD700"
-      ctx.font = "900 30px Sans"
-      ctx.fillText("👑  CREADOR: adánzx7  👑", W / 2, 980)
-      ctx.fillStyle = "rgba(255,255,255,0.7)"
+      ctx.font = "900 32px Sans"
+      ctx.fillText("👑  CREADOR: adánzx7  👑", W / 2, 1125)
+      ctx.fillStyle = "rgba(255,255,255,0.75)"
+      ctx.font = "24px Sans"
+      ctx.fillText("Fusión Perfecta  •  Dale con todo, guerrero 💥", W / 2, 1162)
+
+      ctx.fillStyle = "#FFFFFF"
+      ctx.font = "bold 28px Sans"
+      ctx.fillText("⚡  GOGETA BOT  •  SSJ BLUE  ⚡", W / 2, 1260)
+      ctx.fillStyle = "rgba(255,255,255,0.6)"
       ctx.font = "22px Sans"
-      ctx.fillText("Fusión Perfecta  •  Dale con todo, guerrero 💥", W / 2, 1012)
+      ctx.fillText("Escribe .menu para ver todos los comandos", W / 2, 1295)
+      ctx.fillStyle = "#FFD700"
+      ctx.font = "900 26px Sans"
+      ctx.fillText("💥  FUSIÓN PERFECTA  💥", W / 2, 1355)
 
       const buffer = await canvas.encode("jpeg")
       await sock.sendMessage(jid, { image: Buffer.from(buffer), caption: textoCaption }, { quoted: m })
