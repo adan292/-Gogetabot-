@@ -2,16 +2,14 @@ export default {
   name: "pin",
   alias: ["pinterest", "pinterestimg"],
   category: "dl",
-  desc: "Busca 10 imágenes en Pinterest",
+  desc: "Busca 10 imágenes",
   async execute(sock, m, { args }) {
     try {
       const jid = m.key.remoteJid
-      const busqueda = args.join(" ")
+      const busqueda = args.join(" ").trim()
 
       if (!busqueda) {
-        await sock.sendMessage(jid, {
-          text: "⚠️ *Escribe qué quieres buscar:*\n\nEj: *.pin pianos*\nEj: *.pin goku ultra instinto*"
-        }, { quoted: m })
+        await sock.sendMessage(jid, { text: "⚠️ *Escribe qué quieres buscar:*\n\nEj: *.pin Gogeta*\nEj: *.pin pianos*" }, { quoted: m })
         return
       }
 
@@ -20,43 +18,56 @@ export default {
 
       let encontradas = []
 
-      // INTENTO 1: Bing Images (el que más funciona)
+      // INTENTO 1: Openverse - API libre de fotos, sin key, no bloquea
       try {
-        const bingUrl = "https://www.bing.com/images/search?q=" + encodeURIComponent(busqueda + " pinterest") + "&form=HDRSC2"
-        const res = await fetch(bingUrl, {
-          headers: {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
-          }
+        const res = await fetch("https://api.openverse.org/v1/images/?q=" + encodeURIComponent(busqueda) + "&page_size=20", {
+          headers: { "User-Agent": "GOGETA-BOT/1.0" }
         })
-        const html = await res.text()
-        const regex = /"murl":"(https:\/\/[^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"/g
-        let match
-        while ((match = regex.exec(html)) !== null) {
-          encontradas.push(match[1])
+        const data = await res.json()
+        if (data.results) {
+          for (const r of data.results) {
+            if (r.url) encontradas.push(r.url)
+          }
         }
-      } catch (e) { console.log("Error Bing:", e.message) }
+        console.log("Openverse encontro:", encontradas.length)
+      } catch (e) { console.log("Error Openverse:", e.message) }
 
-      // INTENTO 2: Si Bing dio poco, usar Pinterest por proxy
+      // INTENTO 2: Danbooru - para anime como Gogeta, Goku, etc. Es la mejor para eso
       if (encontradas.length < 10) {
         try {
-          const proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent("https://www.pinterest.com/search/pins/?q=" + encodeURIComponent(busqueda))
-          const res2 = await fetch(proxyUrl, { headers: { "User-Agent": "Mozilla/5.0" } })
-          const html2 = await res2.text()
-          const regex2 = /https:\/\/i\.pinimg\.com\/[^"'\s\\]+/g
-          let mas = html2.match(regex2) || []
-          mas = mas.filter(u => u.includes("/736x/") || u.includes("/564x/")).map(u => u.replace(/\/\d+x\//, "/736x/"))
-          encontradas = [...encontradas, ...mas]
-        } catch (e) { console.log("Error Pinterest proxy:", e.message) }
+          const tag = busqueda.toLowerCase().replace(/ /g, "_")
+          const res2 = await fetch("https://danbooru.donmai.us/posts.json?tags=" + encodeURIComponent(tag) + "&limit=20&random=true", {
+            headers: { "User-Agent": "GOGETA-BOT/1.0" }
+          })
+          const posts = await res2.json()
+          if (Array.isArray(posts)) {
+            for (const p of posts) {
+              if (p.file_url) encontradas.push(p.file_url)
+              else if (p.large_file_url) encontradas.push(p.large_file_url)
+            }
+          }
+          console.log("Danbooru encontro total:", encontradas.length)
+        } catch (e) { console.log("Error Danbooru:", e.message) }
       }
 
-      // Limpiar duplicadas y links malos
-      encontradas = [...new Set(encontradas)]
-        .filter(u => u.startsWith("https://") && !u.includes("bing.com") && !u.includes("logo") && !u.includes("avatar"))
-        .slice(0, 10)
+      // INTENTO 3: Wikimedia Commons - para cosas reales como pianos, carros
+      if (encontradas.length < 10) {
+        try {
+          const res3 = await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=" + encodeURIComponent(busqueda) + "&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url&iiurlwidth=800&origin=*")
+          const data3 = await res3.json()
+          const pages = data3.query?.pages || {}
+          for (const key in pages) {
+            const url = pages[key].imageinfo?.[0]?.thumburl || pages[key].imageinfo?.[0]?.url
+            if (url) encontradas.push(url)
+          }
+          console.log("Wikimedia encontro total:", encontradas.length)
+        } catch (e) { console.log("Error Wikimedia:", e.message) }
+      }
+
+      encontradas = [...new Set(encontradas)].filter(u => u.startsWith("https://")).slice(0, 10)
 
       if (encontradas.length === 0) {
-        await sock.sendMessage(jid, { text: "❌ No encontré imágenes de *" + busqueda + "*. Intenta con otra palabra, ej: *.pin piano* sin S." }, { quoted: m })
+        await sock.sendMessage(jid, { text: "❌ No encontré imágenes de *" + busqueda + "*.\n\nPrueba con:\n*.pin goku*\n*.pin dragon ball*\n*.pin piano*" }, { quoted: m })
         return
       }
 
@@ -66,12 +77,12 @@ export default {
       for (let i = 0; i < encontradas.length; i++) {
         try {
           const imgRes = await fetch(encontradas[i], {
-            headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" },
-            signal: AbortSignal.timeout(10000)
+            headers: { "User-Agent": "Mozilla/5.0" },
+            signal: AbortSignal.timeout(15000)
           })
           if (!imgRes.ok) continue
           const buffer = Buffer.from(await imgRes.arrayBuffer())
-          if (buffer.length < 5000) continue // muy chiquita, la salto
+          if (buffer.length < 5000) continue
 
           await sock.sendMessage(jid, {
             image: buffer,
@@ -79,9 +90,9 @@ export default {
           }, { quoted: m })
 
           enviadas++
-          await new Promise(r => setTimeout(r, 800))
+          await new Promise(r => setTimeout(r, 700))
         } catch (e) {
-          console.log("Error mandando imagen pin " + i + ":", e.message)
+          console.log("Error mandando pin " + i + ":", e.message)
         }
       }
 
@@ -95,7 +106,7 @@ export default {
 
     } catch (e) {
       console.log("Error pin:", e)
-      await sock.sendMessage(m.key.remoteJid, { text: "❌ Error buscando. Intenta de nuevo.\n\nError: " + e.message }, { quoted: m })
+      await sock.sendMessage(m.key.remoteJid, { text: "❌ Error buscando. Intenta de nuevo." }, { quoted: m })
     }
   }
 }
