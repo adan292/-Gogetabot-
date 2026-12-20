@@ -4,12 +4,12 @@
   "dependencies": {
     "@napi-rs/canvas": "latest",
     "@whiskeysockets/baileys": "latest",
-    "instagram-url-direct": "^2.0.7",
+    "instagram-url-direct": "latest",
     "pino": "latest",
-    "play-dl": "^1.9.7",
+    "play-dl": "latest",
     "qrcode-terminal": "latest",
-    "sharp": "^0.35.6",
-    "wa-sticker-formatter": "^5.0.0",
-    "yt-search": "^2.13.1"
+    "sharp": "latest",
+    "wa-sticker-formatter": "latest",
+    "yt-search": "latest"
   }
 }
