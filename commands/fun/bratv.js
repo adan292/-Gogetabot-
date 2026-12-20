@@ -5,44 +5,56 @@ const run = promisify(exec)
 
 export default {
   name: "bratv",
-  alias: ["bratvideo", "bratvid"],
+  alias: ["bratvideo", "bratvid", "bratsticker"],
   category: "fun",
-  desc: "Video estilo BRAT verde",
+  desc: "Sticker BRAT con movimiento",
 
   async execute(sock, m, { args }) {
     const jid = m.key.remoteJid
     const texto = args.join(" ").trim()
 
     if (!texto) {
-      return await sock.sendMessage(jid, { text: "💚 *BRATV*\n\nUsa:\n`.bratv hola cracks`\n`.bratv soy brat`\n\nTe hago un video verde limón estilo BRAT con tu texto." }, { quoted: m })
+      return await sock.sendMessage(jid, { text: "💚 *BRATV CON MOVIMIENTO*\n\nUsa:\n`.bratv hola cracks`\n`.bratv soy brat`\n\nSticker verde BRAT que se mueve, tiembla y rebota." }, { quoted: m })
     }
 
-    // Limitar texto para que se vea bien en el video
-    const textoLimpio = texto.slice(0, 30).replace(/'/g, "").replace(/"/g, "").replace(/:/g, "").toLowerCase()
+    const textoLimpio = texto.slice(0, 25).replace(/'/g, "").replace(/"/g, "").replace(/:/g, "").toLowerCase()
     const tmp = "./tmp"
     if (!fs.existsSync(tmp)) fs.mkdirSync(tmp, { recursive: true })
     const id = Date.now()
-    const out = tmp + "/bratv_" + id + ".mp4"
+    const out = tmp + "/bratv_" + id + ".webp"
 
     try {
       await sock.sendMessage(jid, { react: { text: "💚", key: m.key } })
 
-      // 👇 Video 512x512, 5 seg, fondo verde BRAT #8ACE00, texto negro Arial, con zoom
-      // drawtext necesita fuente, usa DejaVu que ya viene en el hosting
-      const cmd = `ffmpeg -y -f lavfi -i color=c=0x8ACE00:s=512x512:d=5 -vf "zoompan=z='min(zoom+0.0015,1.2)':d=125:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=512x512:fps=25,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${textoLimpio}':fontcolor=black:fontsize=58:x=(w-text_w)/2:y=(h-text_h)/2:box=0" -c:v libx264 -pix_fmt yuv420p -t 5 "${out}"`
+      // 👇 MOVIMIENTO:
+      // - zoom que entra y sale
+      // - texto se mueve de lado a lado: 20*sin(t)
+      // - texto tiembla / rebota: 10*sin(t*10) + rebote vertical
+      // - rotación leve del fondo
+      const vf = `zoompan=z='1+0.08*sin(2*PI*t)':d=75:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=512x512:fps=25,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${textoLimpio}':fontcolor=black:fontsize=62:x=(w-text_w)/2+25*sin(2*PI*t*1.5):y=(h-text_h)/2+18*sin(2*PI*t*3)+8*sin(2*PI*t*12),split[a][b];[a]palettegen=reserve_transparent=on:transparency_color=ffffff[p];[b][p]paletteuse`
 
+      const cmd = `ffmpeg -y -f lavfi -i color=c=0x8ACE00:s=512x512:d=3 -vf "${vf}" -loop 0 -t 3 "${out}"`
       await run(cmd)
 
-      if (!fs.existsSync(out)) throw new Error("No se creó el video")
+      if (!fs.existsSync(out)) throw new Error("No se creó el sticker")
 
       const buffer = fs.readFileSync(out)
-      await sock.sendMessage(jid, { video: buffer, mimetype: "video/mp4", caption: "💚 *" + texto + "*\n\n👑 *GOGETA BOT* | BRAT" }, { quoted: m })
-
+      await sock.sendMessage(jid, { sticker: buffer }, { quoted: m })
       fs.unlinkSync(out)
 
     } catch (e) {
-      console.log("Error bratv:", e.message)
-      await sock.sendMessage(jid, { text: "❌ No pude hacer el bratv.\nError: " + e.message + "\n\nPrueba: `.bratv hola`" }, { quoted: m })
+      console.log("Error bratv movimiento:", e.message)
+      try {
+        // Fallback sin fontfile
+        const vf2 = `zoompan=z='1+0.08*sin(2*PI*t)':d=75:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=512x512:fps=25,drawtext=text='${textoLimpio}':fontcolor=black:fontsize=62:x=(w-text_w)/2+25*sin(2*PI*t*1.5):y=(h-text_h)/2+18*sin(2*PI*t*3)+8*sin(2*PI*t*12),split[a][b];[a]palettegen=reserve_transparent=on:transparency_color=ffffff[p];[b][p]paletteuse`
+        const cmd2 = `ffmpeg -y -f lavfi -i color=c=0x8ACE00:s=512x512:d=3 -vf "${vf2}" -loop 0 -t 3 "${out}"`
+        await run(cmd2)
+        const buffer2 = fs.readFileSync(out)
+        await sock.sendMessage(jid, { sticker: buffer2 }, { quoted: m })
+        fs.unlinkSync(out)
+      } catch (e2) {
+        await sock.sendMessage(jid, { text: "❌ No pude hacer el brat con movimiento.\nError: " + e2.message }, { quoted: m })
+      }
     }
   }
 }
