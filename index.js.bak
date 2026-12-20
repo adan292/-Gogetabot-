@@ -9,7 +9,7 @@ import { OWNER_NUMBER, BOT_NUMBER, BOT_NAME, CREADOR, PREFIX, CANAL, PIXABAY_API
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-// 🤖 NÚMERO DEL BOT - el que se vincula con código de 8 dígitos
+// 🤖 NÚMERO DEL BOT - el que se vincula con código
 const NUMERO_PARA_VINCULAR = BOT_NUMBER // 639641354739
 
 if (!fs.existsSync("./media")) fs.mkdirSync("./media", { recursive: true })
@@ -68,15 +68,14 @@ async function procesarMensaje(sock, m) {
 
     const jid = m.key.remoteJid
     const esGrupo = jid.endsWith("@g.us")
-       // 👑 DETECTAR DUEÑO - con LID y número real
     const sender = m.key.participant || m.key.remoteJid
     const senderAlt = m.key.participantAlt || m.key.remoteJidAlt || ""
     const numeroSender = sender.split("@")[0].replace(/[^0-9]/g, "")
-    const numeroSenderAlt = senderAlt.split("@")[0].replace(/[^0-9]/g, "")
+    const numeroSenderAlt = senderAlt ? senderAlt.split("@")[0].replace(/[^0-9]/g, "") : ""
     const jidSender = m.key.remoteJid || ""
 
-    console.log("🔍 DEBUG DUEÑO | sender:", sender, "| alt:", senderAlt, "| remoteJid:", jidSender, "| pushName:", m.pushName)
-
+    // 👑 DUEÑO - arreglo LID: WhatsApp a veces manda LID en vez de número
+    // Tu número: +63 955 960 3767
     const isOwner = m.key.fromMe ||
       numeroSender === OWNER_NUMBER ||
       numeroSenderAlt === OWNER_NUMBER ||
@@ -84,13 +83,19 @@ async function procesarMensaje(sock, m) {
       senderAlt.includes(OWNER_NUMBER) ||
       jidSender.includes(OWNER_NUMBER)
 
+    // Log para ver si te detecta bien
+    console.log("📩 Comando: " + comandoNombre + " | De: " + numeroSender + " | Alt: " + numeroSenderAlt + " | Grupo: " + esGrupo + " | Owner: " + isOwner)
+    if (comandoNombre === "update" || comandoNombre === "id") {
+      console.log("🔍 DEBUG DUEÑO | sender:", sender, "| alt:", senderAlt, "| remoteJid:", jidSender, "| pushName:", m.pushName, "| fromMe:", m.key.fromMe)
+    }
+
     let metadata = null
     let isAdmin = false
     let isBotAdmin = false
     if (esGrupo) {
       try {
         metadata = await sock.groupMetadata(jid)
-        const participante = metadata.participants.find(p => p.id === sender)
+        const participante = metadata.participants.find(p => p.id === sender || p.id === senderAlt || p.lid === sender || p.lid === senderAlt)
         isAdmin = participante?.admin === "admin" || participante?.admin === "superadmin"
         const botId = jidNormalizedUser(sock.user.id)
         const botPart = metadata.participants.find(p => p.id === botId)
@@ -98,13 +103,8 @@ async function procesarMensaje(sock, m) {
       } catch {}
     }
 
-    // 👑 DUEÑO - tu número personal: +63 955 960 3767
-    const isOwner = m.key.fromMe || numeroSender === OWNER_NUMBER || sender.includes(OWNER_NUMBER)
-
-    console.log("📩 Comando: " + comandoNombre + " | De: " + numeroSender + " | Grupo: " + esGrupo + " | Owner: " + isOwner)
-
     if (cmd.category === "owner" && !isOwner) {
-      await sock.sendMessage(jid, { text: "❌ Este comando solo lo puede usar el dueño 👑\n\nDueño: +63 955 960 3767" }, { quoted: m })
+      await sock.sendMessage(jid, { text: "❌ Este comando solo lo puede usar el dueño 👑\n\nDueño: +63 955 960 3767\n\nTu ID: " + sender + "\nManda .id para ver tu ID real" }, { quoted: m })
       return
     }
 

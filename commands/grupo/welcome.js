@@ -1,20 +1,30 @@
-import fs from "fs"
-const DB_PATH = "./database/welcome.json"
 export default {
   name: "welcome",
+  alias: ["bienvenida", "setwelcome"],
   category: "grupo",
-  alias: ["bienvenida"],
+  desc: "Activa/desactiva bienvenida con imagen",
+
   async execute(sock, m, { args }) {
     const jid = m.key.remoteJid
-    if (!jid.endsWith("@g.us")) return sock.sendMessage(jid, { text: "❌ Este comando solo es en grupos" }, { quoted: m })
-    const opt = (args[0] || "").toLowerCase()
-    if (opt !== "on" && opt !== "off") return sock.sendMessage(jid, { text: "⚡ Uso: *.welcome on* / *.welcome off*" }, { quoted: m })
+    // Aquí usa tu sistema de config, ejemplo simple con archivo json
+    // Si ya tienes un welcome.js, reemplázalo por este
+    const fs = await import("fs")
+    const path = "./data/welcome.json"
+    if (!fs.existsSync("./data")) fs.mkdirSync("./data", { recursive: true })
+    let data = {}
+    if (fs.existsSync(path)) data = JSON.parse(fs.readFileSync(path))
 
-    let db = {}
-    try { if (fs.existsSync(DB_PATH)) db = JSON.parse(fs.readFileSync(DB_PATH, "utf-8")) } catch {}
-    if (!fs.existsSync("./database")) fs.mkdirSync("./database", { recursive: true })
-    db[jid] = opt === "on"
-    fs.writeFileSync(DB_PATH, JSON.stringify(db))
-    await sock.sendMessage(jid, { text: opt === "on" ? "✅ Bienvenida activada" : "❌ Bienvenida desactivada" }, { quoted: m })
+    const accion = (args[0] || "").toLowerCase()
+    if (accion === "on") {
+      data[jid] = true
+      fs.writeFileSync(path, JSON.stringify(data))
+      return await sock.sendMessage(jid, { text: "✅ *WELCOME ACTIVADO*\n\nCuando entre alguien le mando su imagen con su foto + nombre estilo Gogeta Blue." }, { quoted: m })
+    }
+    if (accion === "off") {
+      data[jid] = false
+      fs.writeFileSync(path, JSON.stringify(data))
+      return await sock.sendMessage(jid, { text: "❌ *WELCOME DESACTIVADO*" }, { quoted: m })
+    }
+    return await sock.sendMessage(jid, { text: "👋 *WELCOME*\n\n`.welcome on` - Activar\n`.welcome off` - Desactivar\n\nCuando entre alguien, le genera su imagen con su foto y su nombre." }, { quoted: m })
   }
 }
