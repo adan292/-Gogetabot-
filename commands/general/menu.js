@@ -1,5 +1,6 @@
 import fs from "fs"
 import path from "path"
+import { generateWAMessageFromContent, prepareWAMessageMedia, proto } from "@whiskeysockets/baileys"
 
 export default {
   name: "menu",
@@ -9,8 +10,6 @@ export default {
   async execute(sock, m, { comandos }) {
     const jid = m.key.remoteJid
     const nombre = m.pushName || "Usuario"
-
-    // 👇 TU CANAL
     const CANAL = "https://whatsapp.com/channel/0029Vb7OVMwJf05bKntqZx1G"
 
     const hora = new Date().toLocaleTimeString("es-VE", { timeZone: "America/Caracas", hour: "2-digit", minute: "2-digit", hour12: true })
@@ -29,16 +28,8 @@ export default {
     }
 
     const iconos = {
-      general: "🌐",
-      ia: "🤖",
-      subbot: "⚡",
-      grupo: "👥",
-      fun: "🎮",
-      descargas: "📥",
-      dl: "📥",
-      admin: "🛡️",
-      owner: "👑",
-      otros: "✨"
+      general: "🌐", ia: "🤖", subbot: "⚡", grupo: "👥",
+      fun: "🎮", descargas: "📥", dl: "📥", admin: "🛡️", owner: "👑", otros: "✨"
     }
 
     let lista = ""
@@ -73,62 +64,81 @@ export default {
       "╭─ ⚡ *SUB-BOTS* ──────╮\n" +
       "│ ✦ .serbot 584...\n" +
       "│ ✦ .delsubbot 584...\n" +
-      "│ Conecta tu número\n" +
-      "│ y úsalo como bot ⚡\n" +
       "╰─────────────────╯\n\n" +
       "╭─ 🤖 *IA GOGETA* ─────╮\n" +
       "│ .gogeta + pregunta\n" +
-      "│ Ej: .gogeta quien\n" +
-      "│ es el mas fuerte?\n" +
       "╰─────────────────╯\n\n" +
       "✦・━━━━━━━━━━━━━━━・✦\n" +
       "   👑 *BY adánzx7* 👑\n" +
-      "   💥 *FUSIÓN PERFECTA* 💥\n" +
       "✦・━━━━━━━━━━━━━━━・✦\n" +
-      "👇 *Dale al botón para unirte al canal* 👇\n" +
-      "> Dale con todo, guerrero 🔥"
+      "👇 *Dale al botón para unirte* 👇"
 
     try {
       const rutaBanner = path.resolve("./media/banner.jpg")
       const rutaPing = path.resolve("./media/ping.jpg")
       let buffer = null
-
       if (fs.existsSync(rutaBanner)) buffer = fs.readFileSync(rutaBanner)
       else if (fs.existsSync(rutaPing)) buffer = fs.readFileSync(rutaPing)
       else {
-        const res = await fetch("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuInHkSC3c2OocYeTnhF2Sx-VGVCBiaQrizSjXcHl5lQ&s=10", {
-          headers: { "User-Agent": "Mozilla/5.0" }
-        })
+        const res = await fetch("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuInHkSC3c2OocYeTnhF2Sx-VGVCBiaQrizSjXcHl5lQ&s=10", { headers: { "User-Agent": "Mozilla/5.0" } })
         buffer = Buffer.from(await res.arrayBuffer())
       }
 
-      // 👇 MENSAJE CON IMAGEN + BOTON QUE LLEVA AL CANAL
-      await sock.sendMessage(jid, {
-        image: buffer,
-        caption: texto,
-        footer: "GOGETA BOT - By adánzx7 👑",
-        templateButtons: [
-          {
-            index: 1,
-            urlButton: {
-              displayText: "📢 UNIRSE AL CANAL",
-              url: CANAL
-            }
-          },
-          {
-            index: 2,
-            quickReplyButton: {
-              displayText: "⚡ VER COMANDOS",
-              id: ".menu"
-            }
+      // Preparar la imagen para el mensaje interactivo
+      const media = await prepareWAMessageMedia({ image: buffer }, { upload: sock.waUploadToServer })
+
+      const msg = generateWAMessageFromContent(jid, {
+        viewOnceMessage: {
+          message: {
+            messageContextInfo: {
+              deviceListMetadata: {},
+              deviceListMetadataVersion: 2
+            },
+            interactiveMessage: proto.Message.InteractiveMessage.create({
+              body: proto.Message.InteractiveMessage.Body.create({ text: texto }),
+              footer: proto.Message.InteractiveMessage.Footer.create({ text: "GOGETA BOT - By adánzx7 👑" }),
+              header: proto.Message.InteractiveMessage.Header.create({
+                title: "⚡ GOGETA BOT ⚡",
+                hasMediaAttachment: true,
+                ...media
+              }),
+              nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.create({
+                buttons: [
+                  {
+                    name: "cta_url",
+                    buttonParamsJson: JSON.stringify({
+                      display_text: "📢 UNIRSE AL CANAL",
+                      url: CANAL
+                    })
+                  },
+                  {
+                    name: "quick_reply",
+                    buttonParamsJson: JSON.stringify({
+                      display_text: "⚡ VER COMANDOS",
+                      id: ".menu"
+                    })
+                  }
+                ]
+              })
+            })
           }
-        ]
+        }
       }, { quoted: m })
 
+      await sock.relayMessage(jid, msg.message, { messageId: msg.key.id })
+
     } catch (e) {
-      console.log("Banner menu falló:", e.message)
-      // Si el botón falla, manda el menú normal con el link
-      await sock.sendMessage(jid, { text: texto + "\n\n📢 CANAL: " + CANAL }, { quoted: m })
+      console.log("Botón interactivo falló:", e.message)
+      // Fallback: imagen normal + link clicable
+      try {
+        const rutaBanner = path.resolve("./media/banner.jpg")
+        let buffer = fs.existsSync(rutaBanner) ? fs.readFileSync(rutaBanner) : null
+        if (buffer) {
+          await sock.sendMessage(jid, { image: buffer, caption: texto + "\n\n📢 CANAL: " + CANAL }, { quoted: m })
+        } else {
+          await sock.sendMessage(jid, { text: texto + "\n\n📢 CANAL: " + CANAL }, { quoted: m })
+        }
+      } catch {}
     }
   }
 }
