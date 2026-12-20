@@ -37,51 +37,54 @@ export default {
       otros: "✨"
     }
 
+    // Lista en 2 columnas estilo preview
     let lista = ""
     for (const cat of Object.keys(categorias)) {
       const icono = iconos[cat] || "✨"
-      lista += "┏━ " + icono + "  *" + cat.toUpperCase() + "*  ━━┓\n"
-      for (const c of categorias[cat]) {
-        lista += "┃ ✦  ." + c + "\n"
+      const cmds = [...categorias[cat]]
+      lista += "╭─ " + icono + "  *" + cat.toUpperCase() + "*\n"
+      for (let i = 0; i < cmds.length; i += 2) {
+        const izq = "✦ ." + cmds[i]
+        const der = cmds[i + 1] ? "✦ ." + cmds[i + 1] : ""
+        lista += "│  " + izq.padEnd(16, " ") + der + "\n"
       }
-      lista += "┗━━━━━━━━━━━━━━┛\n\n"
+      lista += "╰───────────────\n\n"
     }
 
     const texto =
-      "╔════════════════════╗\n" +
-      "║  ⚡ *GOGETA  BOT* ⚡  ║\n" +
-      "║  🔵 *SSJ BLUE MODE* 🔵  ║\n" +
-      "╚════════════════════╝\n\n" +
-      "┏━ 👤 *PERFIL* ━━━━━┓\n" +
-      "┃ " + saludo + " " + nombre + "\n" +
-      "┃ 🕒 Hora: " + hora + " 🇻🇪\n" +
-      "┃ 📅 Fecha: " + fecha + "\n" +
-      "┃ ⚡ Estado: En línea ✅\n" +
-      "┃ 🔤 Prefijo: [ . ]\n" +
-      "┗━━━━━━━━━━━━━━┛\n\n" +
-      "┏━ 📜 *MENÚ DE COMANDOS* ━┓\n" +
-      "┃\n" +
+      "✦・━━━━━━━━━━━━━━━・✦\n" +
+      "   ⚡ *GOGETA BOT* ⚡\n" +
+      "   🔵 *SSJ BLUE MODE* 🔵\n" +
+      "✦・━━━━━━━━━━━━━━━・✦\n\n" +
+      "╭─ 👤 *PERFIL* ───────╮\n" +
+      "│ " + saludo + " " + nombre + "\n" +
+      "│ 🕒 Hora: " + hora + " 🇻🇪\n" +
+      "│ 📅 Fecha: " + fecha + "\n" +
+      "│ ● En línea  •  Prefijo [ . ]\n" +
+      "│ ⚡ Bot Activo ✅\n" +
+      "╰─────────────────╯\n\n" +
+      "╭─ 📜 *MENÚ PRINCIPAL* ─╮\n" +
+      "│\n" +
       lista +
-      "┗━━━━━━━━━━━━━━━━┛\n\n" +
-      "┏━ ⚡ *SUB-BOTS* ━━━┓\n" +
-      "┃ ✦ .serbot 584...\n" +
-      "┃ ✦ .delsubbot 584...\n" +
-      "┃ Conecta tu número\n" +
-      "┃ y úsalo como bot ⚡\n" +
-      "┗━━━━━━━━━━━━━━┛\n\n" +
-      "┏━ 🤖 *IA GOGETA* ━━┓\n" +
-      "┃ .gogeta + pregunta\n" +
-      "┃ Ej: .gogeta quien\n" +
-      "┃ es el mas fuerte?\n" +
-      "┗━━━━━━━━━━━━━━┛\n\n" +
-      "╔════════════════════╗\n" +
-      "║  👑 *BY adánzx7* 👑  ║\n" +
-      "║  💥 *FUSIÓN PERFECTA* 💥  ║\n" +
-      "╚════════════════════╝\n" +
-      "> ✦ Escribe .menu para volver aquí\n" +
-      "> ✦ Dale con todo, guerrero 🔥"
+      "╰─────────────────╯\n\n" +
+      "╭─ ⚡ *SUB-BOTS* ──────╮\n" +
+      "│ ✦ .serbot 584...\n" +
+      "│ ✦ .delsubbot 584...\n" +
+      "│ Conecta tu número\n" +
+      "│ y úsalo como bot ⚡\n" +
+      "╰─────────────────╯\n\n" +
+      "╭─ 🤖 *IA GOGETA* ─────╮\n" +
+      "│ .gogeta + pregunta\n" +
+      "│ Ej: .gogeta quien\n" +
+      "│ es el mas fuerte?\n" +
+      "╰─────────────────╯\n\n" +
+      "✦・━━━━━━━━━━━━━━━・✦\n" +
+      "   👑 *BY adánzx7* 👑\n" +
+      "   💥 *FUSIÓN PERFECTA* 💥\n" +
+      "✦・━━━━━━━━━━━━━━━・✦\n" +
+      "> Dale con todo, guerrero 🔥"
 
-    // Banner SIN EDITAR - se manda tal cual está el archivo
+    // Banner SIN EDITAR - tal cual está el archivo
     try {
       const rutaBanner = path.resolve("./media/banner.jpg")
       const rutaPing = path.resolve("./media/ping.jpg")
@@ -96,7 +99,6 @@ export default {
         buffer = Buffer.from(await res.arrayBuffer())
       }
 
-      // Se manda directo, sin canvas, sin dibujar nada encima
       await sock.sendMessage(jid, { image: buffer, caption: texto }, { quoted: m })
     } catch (e) {
       console.log("Banner menu falló:", e.message)
