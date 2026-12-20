@@ -1,201 +1,192 @@
-import { makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } from "@whiskeysockets/baileys"
+import { makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, makeCacheableSignalKeyStore, jidNormalizedUser } from "@whiskeysockets/baileys"
 import pino from "pino"
 import fs from "fs"
 import path from "path"
-import { pathToFileURL } from "url"
+import { fileURLToPath } from "url"
+import qrcode from "qrcode-terminal"
+import { handleWelcome } from "./events/welcome.js"
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
+if (!fs.existsSync("./media")) fs.mkdirSync("./media", { recursive: true })
+if (!fs.existsSync("./database")) fs.mkdirSync("./database", { recursive: true })
+if (!fs.existsSync("./sessions")) fs.mkdirSync("./sessions", { recursive: true })
+if (!fs.existsSync("./sessions/subbots")) fs.mkdirSync("./sessions/subbots", { recursive: true })
 
 const comandos = new Map()
-const subbots = new Map()
-const subbotsPendientes = new Map()
 
 async function cargarComandos() {
-  const base = "./commands"
-  if (!fs.existsSync(base)) fs.mkdirSync(base, { recursive: true })
+  comandos.clear()
+  const base = path.join(__dirname, "commands")
+  if (!fs.existsSync(base)) {
+    console.log("⚠️ No existe carpeta commands/")
+    return
+  }
   const carpetas = fs.readdirSync(base)
   for (const carpeta of carpetas) {
     const rutaCarpeta = path.join(base, carpeta)
     if (!fs.statSync(rutaCarpeta).isDirectory()) continue
     const archivos = fs.readdirSync(rutaCarpeta).filter(f => f.endsWith(".js"))
     for (const archivo of archivos) {
-      const ruta = path.resolve(rutaCarpeta, archivo)
       try {
-        const mod = await import(pathToFileURL(ruta).href)
+        const rutaCompleta = path.join(rutaCarpeta, archivo)
+        const mod = await import(rutaCompleta + "?t=" + Date.now())
         const cmd = mod.default
-        if (!cmd?.name) continue
+        if (!cmd || !cmd.name) continue
         comandos.set(cmd.name, cmd)
-        if (cmd.alias) cmd.alias.forEach(a => comandos.set(a, cmd))
-        console.log(`✅ Comando cargado: ${cmd.name}`)
+        if (cmd.alias) {
+          for (const al of cmd.alias) comandos.set(al, cmd)
+        }
+        console.log("✅ Comando cargado: " + cmd.name + " [" + (cmd.category || carpeta) + "]")
       } catch (e) {
-        console.log("Error comando", archivo, e.message)
+        console.log("❌ Error cargando " + archivo + ":", e.message)
       }
     }
   }
+  console.log("📦 Total comandos: " + new Set([...comandos.values()].map(c => c.name)).size)
 }
 
-async function manejarMensaje(sock, msg, esSubBot = false) {
-  if (!msg.message) return
-  const texto = msg.message?.conversation || msg.message?.extendedTextMessage?.text || msg.message?.imageMessage?.caption || msg.message?.videoMessage?.caption || ""
-  if (!texto.startsWith(".")) return
-
-  const args = texto.slice(1).trim().split(/ +/)
-  const nombreCmd = args.shift().toLowerCase()
-  const cmd = comandos.get(nombreCmd)
-  if (!cmd) return
-
-  const jid = msg.key.remoteJid
+async function procesarMensaje(sock, m) {
   try {
-    await cmd.execute(sock, msg, { args, comandos, prefix: ".", esSubBot, subbots, iniciarSubBot })
+    if (!m.message) return
+    const texto =
+      m.message?.conversation ||
+      m.message?.extendedTextMessage?.text ||
+      m.message?.imageMessage?.caption ||
+      m.message?.videoMessage?.caption ||
+      ""
+
+    if (!texto) return
+    if (!texto.startsWith(".")) return
+
+    const args = texto.slice(1).trim().split(/ +/)
+    const comandoNombre = args.shift().toLowerCase()
+    const cmd = comandos.get(comandoNombre)
+    if (!cmd) return
+
+    const jid = m.key.remoteJid
+    const esGrupo = jid.endsWith("@g.us")
+    const sender = m.key.participant || m.key.remoteJid
+    const numeroSender = sender.split("@")[0]
+
+    let metadata = null
+    let isAdmin = false
+    let isBotAdmin = false
+    if (esGrupo) {
+      try {
+        metadata = await sock.groupMetadata(jid)
+        const participante = metadata.participants.find(p => p.id === sender)
+        isAdmin = participante?.admin === "admin" || participante?.admin === "superadmin"
+        const botId = jidNormalizedUser(sock.user.id)
+        const botPart = metadata.participants.find(p => p.id === botId)
+        isBotAdmin = botPart?.admin === "admin" || botPart?.admin === "superadmin"
+      } catch {}
+    }
+
+    const isOwner = m.key.fromMe
+
+    console.log("📩 Comando: " + comandoNombre + " | De: " + numeroSender + " | Grupo: " + esGrupo)
+
+    if (cmd.category === "owner" && !isOwner) {
+      await sock.sendMessage(jid, { text: "❌ Este comando solo lo puede usar el dueño 👑" }, { quoted: m })
+      return
+    }
+
+    if (cmd.category === "admin" && esGrupo && !isAdmin && !isOwner) {
+      await sock.sendMessage(jid, { text: "❌ Solo admins pueden usar esto 🛡️" }, { quoted: m })
+      return
+    }
+
+    await cmd.execute(sock, m, {
+      args,
+      comandos,
+      texto,
+      comandoNombre,
+      isOwner,
+      isAdmin,
+      isBotAdmin,
+      metadata,
+      prefix: ".",
+      botName: "GOGETA BOT",
+      creador: "adánzx7"
+    })
+
   } catch (e) {
-    console.log("Error en comando", nombreCmd, e)
-    await sock.sendMessage(jid, { text: "Hubo un error con ese comando 😅" }, { quoted: msg })
+    console.log("Error procesando mensaje:", e)
   }
 }
 
-async function borrarSubBotPorTiempo(id, sockPrincipal, jidQueLoPidio) {
-  const carpeta = path.join("./subbots", id)
-  try {
-    const subSock = subbots.get(id)
-    if (subSock) {
-      try { await subSock.logout().catch(() => {}) } catch {}
-      try { subSock.ws?.close() } catch {}
-    }
-    subbots.delete(id)
-    subbotsPendientes.delete(id)
-    if (fs.existsSync(carpeta)) fs.rmSync(carpeta, { recursive: true, force: true })
-    console.log(`🗑️ Sub-bot +${id} borrado por no vincular en 2 min`)
-    if (sockPrincipal && jidQueLoPidio) {
-      await sockPrincipal.sendMessage(jidQueLoPidio, { text: `⏰ Se acabaron los 2 minutos, se borró la sesión de +${id}.\nUsa .serbot ${id} de nuevo para otro código.` })
-    }
-  } catch (e) {
-    console.log("Error borrando subbot por tiempo:", e.message)
-  }
-}
-
-async function iniciarSubBot(sockPrincipal, m, numero) {
-  const id = numero.replace(/[^0-9]/g, "")
-  const carpeta = path.join("./subbots", id)
-  const jidQueLoPidio = m.key.remoteJid
-  const numeroQueLoPidio = m.key.participant || m.key.remoteJid.split("@")[0]
-
-  if (subbots.has(id)) return sockPrincipal.sendMessage(jidQueLoPidio, { text: "⚡ Ese número ya está conectado como sub-bot" }, { quoted: m })
-
-  if (subbotsPendientes.has(id)) {
-    clearTimeout(subbotsPendientes.get(id).timer)
-    await borrarSubBotPorTiempo(id, null, null)
-  }
-
-  if (!fs.existsSync(carpeta)) fs.mkdirSync(carpeta, { recursive: true })
-
-  const { state, saveCreds } = await useMultiFileAuthState(carpeta)
-  const { version } = await fetchLatestBaileysVersion()
-
-  const subSock = makeWASocket({
-    version,
-    auth: state,
-    logger: pino({ level: "silent" }),
-    printQRInTerminal: false,
-    browser: ["Gogeta SubBot", "Chrome", "1.0"]
-  })
-
-  subbots.set(id, subSock)
-  subSock.ev.on("creds.update", saveCreds)
-
-  const timer = setTimeout(() => {
-    if (subbots.has(id) && subbotsPendientes.has(id)) {
-      borrarSubBotPorTiempo(id, sockPrincipal, jidQueLoPidio)
-    }
-  }, 2 * 60 * 1000)
-
-  subbotsPendientes.set(id, { timer, jidQueLoPidio, numeroQueLoPidio })
-  console.log(`⏰ Sub-bot +${id} pedido por ${numeroQueLoPidio}, se borrará en 2 min si no se vincula`)
-
-  if (!subSock.authState.creds.registered) {
-    await new Promise(r => setTimeout(r, 2000))
-    try {
-      const code = await subSock.requestPairingCode(id)
-      await sockPrincipal.sendMessage(jidQueLoPidio, { text: `⚡ *CÓDIGO SUB-BOT*\n\nNúmero: +${id}\nPedido por: @${numeroQueLoPidio}\nCódigo: *${code}*\n\nWhatsApp > Dispositivos vinculados > Vincular con código\n⏰ Tienes 2 minutos, si no lo metes se borra solo.` }, { quoted: m })
-    } catch (e) {
-      console.log(e)
-      clearTimeout(timer)
-      await borrarSubBotPorTiempo(id, sockPrincipal, jidQueLoPidio)
-      await sockPrincipal.sendMessage(jidQueLoPidio, { text: "No pude generar el código, intenta de nuevo 😅" }, { quoted: m })
-    }
-  } else {
-    clearTimeout(timer)
-    subbotsPendientes.delete(id)
-  }
-
-  subSock.ev.on("messages.upsert", async ({ messages }) => {
-    for (const msg of messages) {
-      if (msg.key.fromMe) continue
-      await manejarMensaje(subSock, msg, true)
-    }
-  })
-
-  subSock.ev.on("connection.update", async (update) => {
-    const { connection, lastDisconnect } = update
-    if (connection === "open") {
-      if (subbotsPendientes.has(id)) {
-        clearTimeout(subbotsPendientes.get(id).timer)
-        subbotsPendientes.delete(id)
-      }
-      console.log(`✅ Sub-bot +${id} conectado`)
-      await sockPrincipal.sendMessage(jidQueLoPidio, { text: `✅ Sub-bot +${id} conectado correctamente ⚡\nYa no se borrará.` }, { quoted: m })
-    }
-    if (connection === "close") {
-      const reason = lastDisconnect?.error?.output?.statusCode
-      if (subbotsPendientes.has(id)) return
-      if (reason !== DisconnectReason.loggedOut) {
-        console.log(`Reconectando sub-bot ${id}...`)
-        subbots.delete(id)
-        setTimeout(() => iniciarSubBot(sockPrincipal, m, id), 3000)
-      } else {
-        subbots.delete(id)
-        if (fs.existsSync(carpeta)) fs.rmSync(carpeta, { recursive: true, force: true })
-        await sockPrincipal.sendMessage(jidQueLoPidio, { text: `❌ Sub-bot +${id} cerrado, usa .serbot de nuevo` }, { quoted: m })
-      }
-    }
-  })
-}
-
-async function iniciarBot() {
+async function conectarBot() {
   await cargarComandos()
-  if (!fs.existsSync("./subbots")) fs.mkdirSync("./subbots")
-  if (!fs.existsSync("./session")) fs.mkdirSync("./session")
-
-  const { state, saveCreds } = await useMultiFileAuthState("./session")
+  const { state, saveCreds } = await useMultiFileAuthState("./sessions/main")
   const { version } = await fetchLatestBaileysVersion()
 
   const sock = makeWASocket({
     version,
-    auth: state,
+    auth: {
+      creds: state.creds,
+      keys: makeCacheableSignalKeyStore(state.keys, pino({ level: "silent" }))
+    },
     logger: pino({ level: "silent" }),
-    printQRInTerminal: true,
-    browser: ["Gogeta Bot", "Chrome", "1.0"]
+    printQRInTerminal: false,
+    browser: ["GOGETA BOT", "Chrome", "1.0.0"],
+    markOnlineOnConnect: true,
+    syncFullHistory: false
   })
 
   sock.ev.on("creds.update", saveCreds)
 
-  sock.ev.on("messages.upsert", async ({ messages }) => {
-    for (const msg of messages) {
-      if (msg.key.fromMe) continue
-      await manejarMensaje(sock, msg, false)
-    }
-  })
-
   sock.ev.on("connection.update", async (update) => {
-    const { connection, lastDisconnect } = update
-    if (connection === "open") console.log("✅ BOT PRINCIPAL CONECTADO ⚡")
+    const { connection, lastDisconnect, qr } = update
+
+    if (qr) {
+      console.log("📱 ESCANEA EL QR:")
+      qrcode.generate(qr, { small: true })
+    }
+
     if (connection === "close") {
-      const reason = lastDisconnect?.error?.output?.statusCode
-      if (reason !== DisconnectReason.loggedOut) {
-        console.log("Reconectando bot principal...")
-        setTimeout(iniciarBot, 3000)
+      const code = lastDisconnect?.error?.output?.statusCode
+      const debeReconectar = code !== DisconnectReason.loggedOut
+      console.log("🔌 Conexión cerrada. Código:", code, "| Reconectar:", debeReconectar)
+      if (debeReconectar) {
+        setTimeout(() => conectarBot(), 3000)
       } else {
-        console.log("Sesión cerrada, borra la carpeta ./session y vuelve a vincular")
+        console.log("❌ Sesión cerrada. Borra ./sessions/main y vuelve a escanear.")
       }
     }
+
+    if (connection === "open") {
+      console.log("╔════════════════════════════╗")
+      console.log("║  ⚡ GOGETA BOT CONECTADO ⚡  ║")
+      console.log("║  👑 Creador: adánzx7       ║")
+      console.log("║  🔵 SSJ BLUE MODE          ║")
+      console.log("╚════════════════════════════╝")
+      console.log("✅ Bot listo. Escribe .menu")
+    }
   })
+
+  sock.ev.on("messages.upsert", async ({ messages }) => {
+    for (const m of messages) {
+      if (!m.message) continue
+      await procesarMensaje(sock, m)
+    }
+  })
+
+  sock.ev.on("group-participants.update", async (update) => {
+    await handleWelcome(sock, update)
+  })
+
+  sock.ev.on("error", (e) => console.log("Error sock:", e.message))
+
+  return sock
 }
 
-iniciarBot()
+conectarBot()
+
+setInterval(() => {
+  console.log("💓 Bot activo - " + new Date().toLocaleTimeString("es-VE", { timeZone: "America/Caracas" }))
+}, 1000 * 60 * 30)
+
+process.on("uncaughtException", (e) => console.log("Uncaught:", e.message))
+process.on("unhandledRejection", (e) => console.log("Unhandled:", e?.message))
