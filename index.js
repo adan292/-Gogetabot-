@@ -1,230 +1,186 @@
-import { makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, makeCacheableSignalKeyStore, jidNormalizedUser } from "@whiskeysockets/baileys"
+import makeWASocket, { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } from "@whiskeysockets/baileys"
 import pino from "pino"
 import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
-import { handleWelcome } from "./events/welcome.js"
-import { OWNER_NUMBER, BOT_NUMBER, BOT_NAME, CREADOR, PREFIX, CANAL, PIXABAY_API_KEY } from "./config.js"
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const PREFIX = "."
+const OWNER = ["639559603767@s.whatsapp.net"]
+const BOT_NUMERO = "639641354739" // 👈 TU NÚMERO DEL BOT, SIN + NI ESPACIOS
 
-// 🤖 NÚMERO DEL BOT - el que se vincula con código
-const NUMERO_PARA_VINCULAR = BOT_NUMBER // 639641354739
-
-if (!fs.existsSync("./media")) fs.mkdirSync("./media", { recursive: true })
-if (!fs.existsSync("./sessions")) fs.mkdirSync("./sessions", { recursive: true })
+let crearWelcome = null
+try {
+  const mod = await import("./utils/welcomeCard.js")
+  crearWelcome = mod.crearWelcome
+  console.log("✅ WelcomeCard cargado")
+} catch (e) {
+  console.log("⚠️ WelcomeCard NO cargado:", e.message)
+}
 
 const comandos = new Map()
+const aliasMap = new Map()
 
 async function cargarComandos() {
-  comandos.clear()
   const base = path.join(__dirname, "commands")
-  if (!fs.existsSync(base)) {
-    console.log("⚠️ No existe carpeta commands/")
-    return
-  }
-  const carpetas = fs.readdirSync(base)
-  for (const carpeta of carpetas) {
-    const rutaCarpeta = path.join(base, carpeta)
-    if (!fs.statSync(rutaCarpeta).isDirectory()) continue
-    const archivos = fs.readdirSync(rutaCarpeta).filter(f => f.endsWith(".js"))
+  if (!fs.existsSync(base)) fs.mkdirSync(base, { recursive: true })
+  const categorias = fs.readdirSync(base)
+  for (const cat of categorias) {
+    const carpeta = path.join(base, cat)
+    if (!fs.statSync(carpeta).isDirectory()) continue
+    const archivos = fs.readdirSync(carpeta).filter(f => f.endsWith(".js"))
     for (const archivo of archivos) {
       try {
-        const rutaCompleta = path.join(rutaCarpeta, archivo)
-        const mod = await import(rutaCompleta + "?t=" + Date.now())
+        const mod = await import(`./commands/${cat}/${archivo}`)
         const cmd = mod.default
-        if (!cmd || !cmd.name) continue
-        comandos.set(cmd.name, cmd)
-        if (cmd.alias) {
-          for (const al of cmd.alias) comandos.set(al, cmd)
-        }
-        console.log("✅ Comando cargado: " + cmd.name + " [" + (cmd.category || carpeta) + "]")
+        if (!cmd?.name || !cmd?.execute) continue
+        comandos.set(cmd.name, { ...cmd, category: cat })
+        if (cmd.alias) for (const a of cmd.alias) aliasMap.set(a, cmd.name)
+        console.log(`✅ Comando cargado: ${cmd.name} [${cat}]`)
       } catch (e) {
-        console.log("❌ Error cargando " + archivo + ":", e.message)
+        console.log(`❌ Error cargando ${archivo}:`, e.message)
       }
     }
   }
-  console.log("📦 Total comandos: " + new Set([...comandos.values()].map(c => c.name)).size)
+  console.log(`📦 Total comandos: ${comandos.size}`)
 }
 
-async function procesarMensaje(sock, m) {
+async function iniciar() {
+  console.log("🔄 Iniciando bot...")
   try {
-    if (!m.message) return
-    const texto =
-      m.message?.conversation ||
-      m.message?.extendedTextMessage?.text ||
-      m.message?.imageMessage?.caption ||
-      m.message?.videoMessage?.caption ||
-      ""
-
-    if (!texto) return
-    if (!texto.startsWith(PREFIX)) return
-
-    const args = texto.slice(1).trim().split(/ +/)
-    const comandoNombre = args.shift().toLowerCase()
-    const cmd = comandos.get(comandoNombre)
-    if (!cmd) return
-
-    const jid = m.key.remoteJid
-    const esGrupo = jid.endsWith("@g.us")
-    const sender = m.key.participant || m.key.remoteJid
-    const senderAlt = m.key.participantAlt || m.key.remoteJidAlt || ""
-    const numeroSender = sender.split("@")[0].replace(/[^0-9]/g, "")
-    const numeroSenderAlt = senderAlt ? senderAlt.split("@")[0].replace(/[^0-9]/g, "") : ""
-    const jidSender = m.key.remoteJid || ""
-
-    // 👑 DUEÑO - arreglo LID: WhatsApp a veces manda LID en vez de número
-    // Tu número: +63 955 960 3767
-    const isOwner = m.key.fromMe ||
-      numeroSender === OWNER_NUMBER ||
-      numeroSenderAlt === OWNER_NUMBER ||
-      sender.includes(OWNER_NUMBER) ||
-      senderAlt.includes(OWNER_NUMBER) ||
-      jidSender.includes(OWNER_NUMBER)
-
-    // Log para ver si te detecta bien
-    console.log("📩 Comando: " + comandoNombre + " | De: " + numeroSender + " | Alt: " + numeroSenderAlt + " | Grupo: " + esGrupo + " | Owner: " + isOwner)
-    if (comandoNombre === "update" || comandoNombre === "id") {
-      console.log("🔍 DEBUG DUEÑO | sender:", sender, "| alt:", senderAlt, "| remoteJid:", jidSender, "| pushName:", m.pushName, "| fromMe:", m.key.fromMe)
+    await cargarComandos()
+    console.log("🔑 Cargando sesión...")
+    const { state, saveCreds } = await useMultiFileAuthState("./session")
+    
+    let version = [2, 3000, 1027934701]
+    try {
+      const v = await Promise.race([
+        fetchLatestBaileysVersion(),
+        new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 8000))
+      ])
+      version = v.version
+      console.log("✅ Versión WA:", version.join("."))
+    } catch {
+      console.log("⚠️ Usando versión de respaldo:", version.join("."))
     }
 
-    let metadata = null
-    let isAdmin = false
-    let isBotAdmin = false
-    if (esGrupo) {
+    const sock = makeWASocket({
+      version,
+      auth: state,
+      logger: pino({ level: "silent" }),
+      printQRInTerminal: false, // 👈 SIN QR, SOLO CÓDIGO
+      browser: ["GOGETA BOT", "Chrome", "1.0"],
+      markOnlineOnConnect: true,
+    })
+    console.log("✅ Socket creado, esperando conexión...")
+
+    // 👇 CÓDIGO DE 8 DÍGITOS - SOLO SI NO ESTÁ REGISTRADO
+    if (!sock.authState.creds.registered) {
+      console.log("⏳ Esperando 3 segundos para pedir código...")
+      setTimeout(async () => {
+        try {
+          const code = await sock.requestPairingCode(BOT_NUMERO)
+          console.log(`╔══════════════════════════════════╗`)
+          console.log(`║  🔑 TU CÓDIGO: ${code}              ║`)
+          console.log(`║  Ponlo en WhatsApp en 30 seg    ║`)
+          console.log(`║  WhatsApp > Dispositivos         ║`)
+          console.log(`║  vinculados > Vincular con       ║`)
+          console.log(`║  número de teléfono             ║`)
+          console.log(`╚══════════════════════════════════╝`)
+          console.log(`🔑 CÓDIGO: ${code}`)
+        } catch (e) {
+          console.log("❌ Error pidiendo código:", e.message)
+          console.log("👉 Borra la carpeta session y reinicia de nuevo")
+        }
+      }, 3000)
+    }
+
+    sock.ev.on("creds.update", saveCreds)
+
+    sock.ev.on("connection.update", ({ connection, lastDisconnect }) => {
+      console.log("🔌 Estado conexión:", connection)
+      if (connection === "close") {
+        const code = lastDisconnect?.error?.output?.statusCode
+        const debeReconectar = code !== DisconnectReason.loggedOut
+        console.log("❌ Conexión cerrada, código:", code, "Reconectar:", debeReconectar, lastDisconnect?.error?.message)
+        if (!debeReconectar) {
+          console.log("🚨 SESIÓN CERRADA. BORRA LA CARPETA session Y REINICIA PARA PEDIR CÓDIGO NUEVO.")
+          return
+        }
+        setTimeout(() => iniciar(), 3000)
+      }
+      if (connection === "open") {
+        console.log(`╔════════════════════════════╗`)
+        console.log(`║  ⚡ GOGETA BOT CONECTADO ⚡  ║`)
+        console.log(`║  🤖 Bot: ${sock.user?.id?.split(":")[0]}       ║`)
+        console.log(`║  👑 Creador: adánzx7       ║`)
+        console.log(`╚════════════════════════════╝`)
+        console.log(`✅ Bot listo. Escribe .menu`)
+      }
+    })
+
+    // 👋 WELCOME
+    sock.ev.on("group-participants.update", async ({ id, participants, action }) => {
       try {
-        metadata = await sock.groupMetadata(jid)
-        const participante = metadata.participants.find(p => p.id === sender || p.id === senderAlt || p.lid === sender || p.lid === senderAlt)
-        isAdmin = participante?.admin === "admin" || participante?.admin === "superadmin"
-        const botId = jidNormalizedUser(sock.user.id)
-        const botPart = metadata.participants.find(p => p.id === botId)
-        isBotAdmin = botPart?.admin === "admin" || botPart?.admin === "superadmin"
-      } catch {}
-    }
+        if (!crearWelcome) return
+        let data = {}
+        if (fs.existsSync("./data/welcome.json")) data = JSON.parse(fs.readFileSync("./data/welcome.json"))
+        if (!data[id]) return
+        const metadata = await sock.groupMetadata(id)
+        const grupoNombre = metadata.subject || "el grupo"
+        for (const p of participants) {
+          const user = typeof p === "string" ? p : p.id
+          if (!user) continue
+          const userNum = user.split("@")[0]
+          if (action === "add" || action === "remove") {
+            const esBienvenida = action === "add"
+            const miembro = metadata.participants.find(x => (typeof x.id === "string" ? x.id : x.id?.id) === user)
+            let nombre = miembro?.name || userNum
+            let fotoBuffer = null
+            try {
+              const url = await sock.profilePictureUrl(user, "image")
+              const res = await fetch(url)
+              fotoBuffer = Buffer.from(await res.arrayBuffer())
+            } catch {}
+            const img = await crearWelcome({ nombre, fotoBuffer, grupoNombre, tipo: esBienvenida ? "bienvenida" : "adios" })
+            if (esBienvenida) {
+              await sock.sendMessage(id, { image: img, caption: `👋 *BIENVENIDO @${userNum}*\n\n💫 Bienvenido a *${grupoNombre}*\n📜 Lee las reglas\n👑 *GOGETA BOT*`, mentions: [user] })
+            } else {
+              await sock.sendMessage(id, { image: img, caption: `👋 Se fue @${userNum} de *${grupoNombre}*\n👑 *GOGETA BOT*`, mentions: [user] })
+            }
+          }
+        }
+      } catch (e) { console.log("Error welcome:", e.message) }
+    })
 
-    if (cmd.category === "owner" && !isOwner) {
-      await sock.sendMessage(jid, { text: "❌ Este comando solo lo puede usar el dueño 👑\n\nDueño: +63 955 960 3767\n\nTu ID: " + sender + "\nManda .id para ver tu ID real" }, { quoted: m })
-      return
-    }
-
-    if (cmd.category === "admin" && esGrupo && !isAdmin && !isOwner) {
-      await sock.sendMessage(jid, { text: "❌ Solo admins pueden usar esto 🛡️" }, { quoted: m })
-      return
-    }
-
-    await cmd.execute(sock, m, {
-      args,
-      comandos,
-      texto,
-      comandoNombre,
-      isOwner,
-      isAdmin,
-      isBotAdmin,
-      metadata,
-      prefix: PREFIX,
-      botName: BOT_NAME,
-      creador: CREADOR,
-      canal: CANAL,
-      pixabayKey: PIXABAY_API_KEY,
-      ownerNumber: OWNER_NUMBER,
-      botNumber: BOT_NUMBER
+    sock.ev.on("messages.upsert", async ({ messages }) => {
+      try {
+        const m = messages[0]
+        if (!m?.message) return
+        if (m.key.fromMe) return
+        const jid = m.key.remoteJid
+        const esGrupo = jid.endsWith("@g.us")
+        const texto = m.message.conversation || m.message.extendedTextMessage?.text || m.message.imageMessage?.caption || m.message.videoMessage?.caption || ""
+        if (!texto.startsWith(PREFIX)) return
+        const args = texto.slice(PREFIX.length).trim().split(/\s+/)
+        const nombreCmd = args.shift().toLowerCase()
+        const comandoNombre = comandos.has(nombreCmd) ? nombreCmd : aliasMap.get(nombreCmd)
+        if (!comandoNombre) return
+        const cmd = comandos.get(comandoNombre)
+        let senderJid = m.key.participant || m.key.remoteJid
+        if (!senderJid.includes("@")) senderJid = senderJid + "@s.whatsapp.net"
+        const esOwner = OWNER.includes(senderJid) || m.key.fromMe
+        console.log(`📩 Comando: ${comandoNombre} | De: ${m.key.id} | Alt: ${senderJid} | Grupo: ${esGrupo} | Owner: ${esOwner}`)
+        await cmd.execute(sock, m, { comandoNombre, args, texto, prefix: PREFIX, esGrupo, esOwner, senderJid, jid })
+      } catch (e) {
+        console.log("Error en mensaje:", e.message)
+      }
     })
 
   } catch (e) {
-    console.log("Error procesando mensaje:", e)
+    console.log("❌ ERROR FATAL AL INICIAR:", e)
+    setTimeout(() => iniciar(), 5000)
   }
 }
 
-async function conectarBot() {
-  await cargarComandos()
-  const { state, saveCreds } = await useMultiFileAuthState("./sessions/main")
-  const { version } = await fetchLatestBaileysVersion()
-
-  const sock = makeWASocket({
-    version,
-    auth: {
-      creds: state.creds,
-      keys: makeCacheableSignalKeyStore(state.keys, pino({ level: "silent" }))
-    },
-    logger: pino({ level: "silent" }),
-    printQRInTerminal: false,
-    browser: [BOT_NAME, "Chrome", "1.0.0"],
-    markOnlineOnConnect: true,
-    syncFullHistory: false
-  })
-
-  sock.ev.on("creds.update", saveCreds)
-
-  // ===== CODIGO DE 8 DIGITOS PARA EL BOT =====
-  if (!sock.authState.creds.registered) {
-    setTimeout(async () => {
-      try {
-        const code = await sock.requestPairingCode(NUMERO_PARA_VINCULAR)
-        console.log("╔══════════════════════════════╗")
-        console.log("║  🔑 TU CODIGO DE VINCULACION  ║")
-        console.log("║                                ║")
-        console.log("║  🤖 Bot: 639641354739         ║")
-        console.log("║  👉  " + code + "  👈  ║")
-        console.log("║                                ║")
-        console.log("║  Ponlo en WhatsApp del BOT >   ║")
-        console.log("║  Dispositivos vinculados >     ║")
-        console.log("║  Vincular con numero          ║")
-        console.log("╚══════════════════════════════╝")
-      } catch (e) {
-        console.log("❌ Error pidiendo codigo:", e.message)
-      }
-    }, 3000)
-  }
-
-  sock.ev.on("connection.update", async (update) => {
-    const { connection, lastDisconnect } = update
-
-    if (connection === "close") {
-      const code = lastDisconnect?.error?.output?.statusCode
-      const debeReconectar = code !== DisconnectReason.loggedOut
-      console.log("🔌 Conexión cerrada. Código:", code, "| Reconectar:", debeReconectar)
-      if (debeReconectar) {
-        setTimeout(() => conectarBot(), 3000)
-      } else {
-        console.log("❌ Sesión cerrada. Borra ./sessions/main y vuelve a vincular con codigo.")
-      }
-    }
-
-    if (connection === "open") {
-      console.log("╔════════════════════════════╗")
-      console.log("║  ⚡ " + BOT_NAME + " CONECTADO ⚡  ║")
-      console.log("║  🤖 Bot: 639641354739       ║")
-      console.log("║  👑 Dueño: +63 955 960 3767  ║")
-      console.log("║  👑 Creador: " + CREADOR + "       ║")
-      console.log("║  🔵 SSJ BLUE MODE          ║")
-      console.log("╚════════════════════════════╝")
-      console.log("✅ Bot listo. Escribe .menu")
-    }
-  })
-
-  sock.ev.on("messages.upsert", async ({ messages }) => {
-    for (const m of messages) {
-      if (!m.message) continue
-      await procesarMensaje(sock, m)
-    }
-  })
-
-  // ===== BIENVENIDA AUTOMATICA =====
-  sock.ev.on("group-participants.update", async (update) => {
-    await handleWelcome(sock, update)
-  })
-
-  sock.ev.on("error", (e) => console.log("Error sock:", e.message))
-
-  return sock
-}
-
-conectarBot()
-
-setInterval(() => {
-  console.log("💓 Bot activo - " + new Date().toLocaleTimeString("es-VE", { timeZone: "America/Caracas" }))
-}, 1000 * 60 * 30)
-
-process.on("uncaughtException", (e) => console.log("Uncaught:", e.message))
-process.on("unhandledRejection", (e) => console.log("Unhandled:", e?.message))
+iniciar()
